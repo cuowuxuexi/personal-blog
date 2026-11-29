@@ -135,7 +135,7 @@ export function readReportMeta(setDir) {
 }
 
 const STANCE_KEYWORDS = [
-  ['bear', ['看空', '回避', '卖出', '减持', '低配']],
+  ['bear', ['看空', '回避', '卖出', '减持', '低配', '无容错', '容错薄']],
   ['bull', ['看多', '买入', '进场', '增持', '超配']],
   ['neutral', ['中性', '观望', '持有', '观察']],
 ]

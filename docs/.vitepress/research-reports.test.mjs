@@ -261,6 +261,26 @@ test('stanceTone 把立场文字映射为 bear / bull / neutral', () => {
   }
 })
 
+test('stanceTone 认新短签并锁住已上架六家的旧徽标', () => {
+  const cases = [
+    ['看不懂 · 价格大致合理', 'neutral'],
+    ['看不懂 · 卡在还没发生的事上', 'neutral'],
+    ['看空 · 长期价值偏贵', 'bear'],
+    ['看空（长期价值）· 附周期条件', 'bear'],
+    ['有条件看多', 'bull'],
+    ['超出极限区 · 无容错', 'bear'],
+    ['超出极限区 · 容错薄', 'bear'],
+    ['极限区 · 容错薄', 'bear'],
+    ['理性区 · 有容错', 'neutral'],
+    ['底线区 · 容错厚', 'neutral'],
+    ['位置待定 · 等名单落地', 'neutral'],
+    ['并非无容错', 'neutral'],
+  ]
+  for (const [input, expected] of cases) {
+    assert.equal(stanceTone(input), expected, `stanceTone(${JSON.stringify(input)})`)
+  }
+})
+
 test('readReport 新布局：从页签「引言」指向的 intro.html 取元数据', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rr-intro-'))
   try {
