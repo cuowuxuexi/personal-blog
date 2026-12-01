@@ -32,6 +32,7 @@ docs/public/html/report-<slug>/
 - `blog-meta.json` 内容 `{"industry":"<行业>","updatedAt":"<落页时间>"}`；`updatedAt` 由 `land-report.mjs` 每次落页写入（北京时间 `YYYY-MM-DDTHH:mm:ss+08:00`），研报清单按它降序排，缺省时按价格时点排；这是博客侧唯一附加文件，研报文件本身不改。
 - 入口链接写显式文件名 `/html/report-<slug>/index.html`；构建不生成 `/html/report-<slug>.html` 同名副本。
 - 由 `scripts/land-report.mjs` 落页，`pnpm check:html` 的研报集检查把关。步骤见 `docs/agents/research-publishing.md` 的「研报集约定」。该标的旧页原样留在入口页「旧版」段，与研报并存。
+- 研报目录可带 `versions/v<n>/` 历史版本（整套老页面与 `assets/`）与 `versions/versions.json`，随落页整份带入；回链同样替换，页数只数根目录 `.html`，博客不另做归档。
 
 ## 怎么嵌进文章
 
@@ -83,5 +84,6 @@ docs/public/html/report-<slug>/
 | `report-300750-sz/` | 宁德时代研报（七页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-000858-sz/` | 五粮液研报（七页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-603259-sh/` | 药明康德研报（七页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
+| `report-600276-sh/` | 恒瑞医药研报（七页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 
 最后更新：2026-11-22
