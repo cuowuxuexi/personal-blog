@@ -1693,3 +1693,6 @@ body[data-width="wide"]   { --content-max: 1060px; --prose-max: 840px; }
 @media (max-width: 640px) {
   .dialogue-title { font-size: 22px; }
 }
+
+/* ---------- 版本记录页 ---------- */
+table.version-table td:last-child { white-space: nowrap; }

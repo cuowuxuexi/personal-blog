@@ -1,6 +1,6 @@
 (function () {
-  var WIDTH_KEY = 'mt600519-r07:width';
-  var DATA = window["MT_REPORT"] || {};
+  var WIDTH_KEY = 'mt600519-r09:width';
+  var DATA = window["MT_REPORT_V2"] || {};
 
   // 版宽切换：只存版宽
   function applyWidth(w) {
