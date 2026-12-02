@@ -1,0 +1,24 @@
+[
+ {
+  "版本": "v1",
+  "上架日": "2026-11-27",
+  "轮次": "R04",
+  "目录": "v1",
+  "文件": {
+   "assets/diag_01_valves.png": "7dab5cbb65bdaeb3eae51ee7d0f1a9bdd6803403b14123a8b230ec8da339d6b2",
+   "assets/diag_02_spring.png": "ccdca91ad143bcd74c3a314d6579e676a1fc28aa8e186597a64d4b29abd9a726",
+   "assets/report-data.js": "9a16f026f482d243a0bb517520a88c32367afe472b55d26b2e8880a5d552b215",
+   "assets/report.css": "6383980987cb62e7f174d1d8e1b53deca65c77d166cca757a65fc22d03322774",
+   "assets/report.js": "9ff393a9bc82c81a96db9bea7077964c19a2f776124dfdb207131b06cebccf7f",
+   "business.html": "4eb9598c9afc48a2da7e8ee772f88516fa6f8b370a269ec63f740469d534f382",
+   "fruit.html": "8f61e2263251770ce75a246a3dee9fd449d6e280d6306100b0fbb2f10c712689",
+   "index.html": "d3c17bfffa721d8597040536fe661ac0641aaba5053ebebd175c759c310481c3",
+   "intro.html": "c969426e3015f5197ce1087c76574f12b7a19d9dfce0386cdf99bd240499526a",
+   "ledger.html": "ff7d8645abeaa54ada6ad8598d0b9d836d90fea1283ea6c7c5aa573d9f6e838f",
+   "root.html": "e52496fbccfcf42896b7bc61e6f01edd000e1a97fc1ad69e8c15ad70c372922b",
+   "stem.html": "4fe8d1061054d2a942dcfd103b024a77c25b15f96ff92e868e793ee30177afb0"
+  },
+  "提示条": true,
+  "被取代日": "2026-12-02"
+ }
+]

@@ -1,6 +1,6 @@
 (function () {
-  var WIDTH_KEY = 'wly000858-r04:width';
-  var DATA = window["WLY_REPORT"] || {};
+  var WIDTH_KEY = 'wly000858-r06:width';
+  var DATA = window["WLY_REPORT_V2"] || {};
 
   // 版宽切换：只存版宽
   function applyWidth(w) {
