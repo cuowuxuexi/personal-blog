@@ -85,5 +85,6 @@ docs/public/html/report-<slug>/
 | `report-000858-sz/` | 五粮液研报（七页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-603259-sh/` | 药明康德研报（七页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-600276-sh/` | 恒瑞医药研报（七页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
+| `report-000568-sz/` | 泸州老窖研报（七页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 
 最后更新：2026-11-22
