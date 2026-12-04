@@ -199,9 +199,14 @@ function fmtMult(val, digits) {
   return `${Number(val).toFixed(digits)}×`
 }
 
+function samePair(pair) {
+  return Array.isArray(pair) && pair.length === 2 && pair[0] != null && pair[1] != null && Math.abs(Number(pair[0]) - Number(pair[1])) < 1e-6
+}
+
 function fmtMultRange(pair, digits) {
   if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
   if (Number(pair[0]) <= 0 || Number(pair[1]) <= 0) return '—'
+  if (samePair(pair)) return fmtMult(pair[0], digits)
   return `${Number(pair[0]).toFixed(digits)}–${Number(pair[1]).toFixed(digits)}×`
 }
 
@@ -212,6 +217,7 @@ function fmtPx(val) {
 
 function fmtPxRange(pair) {
   if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
+  if (samePair(pair)) return fmtPx(pair[0])
   return `${fmtNum(pair[0], 2)}–${fmtNum(pair[1], 2)} 元`
 }
 
@@ -222,16 +228,19 @@ function fmtYi(val) {
 
 function fmtYiRange(pair) {
   if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
+  if (samePair(pair)) return fmtYi(pair[0])
   return `${fmtNum(pair[0], 0)}–${fmtNum(pair[1], 0)}`
 }
 
 function fmtCagrRange(pair) {
   if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
+  if (samePair(pair)) return fmtSigned(pair[0], 1, '0.0%')
   return `${fmtSigned(pair[0], 1, '0.0%')} ~ ${fmtSigned(pair[1], 1, '0.0%')}`
 }
 
 function fmtPlainRange(pair) {
   if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
+  if (samePair(pair)) return fmtPlainPct(pair[0])
   return `${fmtPlainPct(pair[0])}–${fmtPlainPct(pair[1])}`
 }
 
@@ -242,6 +251,7 @@ function fmtVs(val) {
 
 function fmtVsRange(pair) {
   if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return ''
+  if (samePair(pair)) return fmtVs(pair[0])
   return `较现价 ${fmtSigned(pair[0], 0, '0%')} ~ ${fmtSigned(pair[1], 0, '0%')}`
 }
 
@@ -273,20 +283,52 @@ export function valuationView(dossier) {
   else if (close >= Number(best[0]) && close <= Number(best[1])) hit = 'best'
   const horizon = Number(va.implied.horizon_years) || 10
   const r = Number(va.implied.unified_r_pct)
+  const rStr = Number.isFinite(r) ? String(r).replace(/\.0$/, '') : ''
+  const isArithmetic = va.implied.ramp_shape === 'arithmetic' || va.implied.cagr_total_pct == null
   const cagrMain = va.implied.cagr_main_pct
   const e0 = va.implied.e0_total_yi
-  const headBits = [`${fmtSigned(va.implied.cagr_total_pct, 1, '0.0%')}`]
-  if (cagrMain != null) headBits.push(`主业 ${fmtSigned(cagrMain, 1, '0.0%')}`)
-  if (e0 != null) headBits.push(`起点 ${fmtYi(e0)} 亿`)
+  let head
+  if (isArithmetic) {
+    const arithBits = [`${horizon} 年从零等差爬坡`]
+    if (va.implied.multiple != null) arithBits.push(`${va.implied.multiple_label || '极限'}档 ${Number(va.implied.multiple).toFixed(2)}×`)
+    head = `${rStr}% 尺子现价押注：${fmtYi(va.implied.terminal_total_yi)} 亿元（${arithBits.join(' · ')}）`
+  } else {
+    const headBits = [`${fmtSigned(va.implied.cagr_total_pct, 1, '0.0%')}`]
+    if (cagrMain != null) headBits.push(`主业 ${fmtSigned(cagrMain, 1, '0.0%')}`)
+    if (e0 != null) headBits.push(`起点 ${fmtYi(e0)} 亿`)
+    head = `${rStr}% 尺子现价押注：${fmtYi(va.implied.terminal_total_yi)} 亿元（${horizon} 年净利年化 ${headBits.join(' · ')}）`
+  }
   const pe = fmtMult(va.price.pe_ttm, 2)
   const pb = fmtMult(va.price.pb, 2)
   const div = va.yields?.dividend_yield_pct
+  const pePbRow = (peVal, pbVal) => (peVal === '—' ? ['今日 PB', pbVal] : ['今日 PE / PB', `${peVal} / ${pbVal}`])
+  const floorRows = []
+  if (sc.floor.cagr_total_pct != null) floorRows.push([`${horizon} 年净利年化`, fmtSigned(sc.floor.cagr_total_pct, 1, '0.0%')])
+  floorRows.push(
+    [`今日 ${r}% 坐标价`, fmtPx(sc.floor.coord_price_yuan)],
+    pePbRow(fmtMult(sc.floor.coord_pe_ttm, 2), fmtMult(sc.floor.coord_pb, 2)),
+    [`${horizon} 年后价值价 (10×)`, fmtPx(sc.floor.terminal_price_yuan)],
+    [`现价持 ${horizon} 年年化`, fmtPlainPct(sc.floor.hold_irr_pct)],
+  )
+  const rangeRows = (tierSc) => {
+    const out = []
+    if (Array.isArray(tierSc.cagr_total_pct_range) && tierSc.cagr_total_pct_range[0] != null) {
+      out.push([`${horizon} 年净利年化`, fmtCagrRange(tierSc.cagr_total_pct_range)])
+    }
+    out.push(
+      [`今日 ${r}% 坐标价`, fmtPxRange(tierSc.coord_price_yuan_range)],
+      pePbRow(fmtMultRange(tierSc.coord_pe_ttm_range, 1), fmtMultRange(tierSc.coord_pb_range, 2)),
+      [`${horizon} 年后价值价 (10×)`, fmtPxRange(tierSc.terminal_price_yuan_range)],
+      [`现价持 ${horizon} 年年化`, fmtPlainRange(tierSc.hold_irr_pct_range)],
+    )
+    return out
+  }
   return {
     pe,
     pb,
     dividend: div == null ? '' : `${Number(div).toFixed(2)}%`,
     rewrite: String(dossier?.verdict?.rewrite_direction || ''),
-    head: `${Number.isFinite(r) ? String(r).replace(/\.0$/, '') : ''}% 尺子现价押注：${fmtYi(va.implied.terminal_total_yi)} 亿元（${horizon} 年净利年化 ${headBits.join(' · ')}）`,
+    head,
     zeroGrowth: va.yields?.zero_growth_return_pct == null ? '' : `${Number(va.yields.zero_growth_return_pct).toFixed(2)}%`,
     ruler: {
       floor: pct(floorPx),
@@ -303,13 +345,7 @@ export function valuationView(dossier) {
         aside: fmtVs(sc.floor.vs_price_pct),
         profit: fmtYi(sc.floor.terminal_total_yi),
         hit: hit === 'floor',
-        rows: [
-          [`${horizon} 年净利年化`, fmtSigned(sc.floor.cagr_total_pct, 1, '0.0%')],
-          [`今日 ${r}% 坐标价`, fmtPx(sc.floor.coord_price_yuan)],
-          ['今日 PE / PB', `${fmtMult(sc.floor.coord_pe_ttm, 2)} / ${fmtMult(sc.floor.coord_pb, 2)}`],
-          [`${horizon} 年后价值价 (10×)`, fmtPx(sc.floor.terminal_price_yuan)],
-          [`现价持 ${horizon} 年年化`, fmtPlainPct(sc.floor.hold_irr_pct)],
-        ],
+        rows: floorRows,
       },
       {
         key: 'likely',
@@ -317,13 +353,7 @@ export function valuationView(dossier) {
         aside: hit === 'likely' ? '现价落点' : fmtVsRange(sc.likely.vs_price_pct_range),
         profit: fmtYiRange(sc.likely.terminal_total_yi_range),
         hit: hit === 'likely',
-        rows: [
-          [`${horizon} 年净利年化`, fmtCagrRange(sc.likely.cagr_total_pct_range)],
-          [`今日 ${r}% 坐标价`, fmtPxRange(sc.likely.coord_price_yuan_range)],
-          ['今日 PE / PB', `${fmtMultRange(sc.likely.coord_pe_ttm_range, 1)} / ${fmtMultRange(sc.likely.coord_pb_range, 2)}`],
-          [`${horizon} 年后价值价 (10×)`, fmtPxRange(sc.likely.terminal_price_yuan_range)],
-          [`现价持 ${horizon} 年年化`, fmtPlainRange(sc.likely.hold_irr_pct_range)],
-        ],
+        rows: rangeRows(sc.likely),
       },
       {
         key: 'best',
@@ -331,13 +361,7 @@ export function valuationView(dossier) {
         aside: fmtVsRange(sc.best.vs_price_pct_range),
         profit: fmtYiRange(sc.best.terminal_total_yi_range),
         hit: hit === 'best',
-        rows: [
-          [`${horizon} 年净利年化`, fmtCagrRange(sc.best.cagr_total_pct_range)],
-          [`今日 ${r}% 坐标价`, fmtPxRange(sc.best.coord_price_yuan_range)],
-          ['今日 PE / PB', `${fmtMultRange(sc.best.coord_pe_ttm_range, 1)} / ${fmtMultRange(sc.best.coord_pb_range, 2)}`],
-          [`${horizon} 年后价值价 (10×)`, fmtPxRange(sc.best.terminal_price_yuan_range)],
-          [`现价持 ${horizon} 年年化`, fmtPlainRange(sc.best.hold_irr_pct_range)],
-        ],
+        rows: rangeRows(sc.best),
       },
     ],
   }

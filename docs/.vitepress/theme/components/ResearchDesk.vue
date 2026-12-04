@@ -187,8 +187,9 @@ const tocCols = (n: number) => (n <= 7 ? n : Math.ceil(n / Math.ceil(n / 6)))
           <dl class="research-desk__metrics">
             <div class="metric"><dt>{{ r.valuation ? '收盘价' : '终审价' }}</dt><dd>{{ r.finalPrice }}<small>{{ r.priceUnit }}</small></dd></div>
             <div class="metric"><dt>总市值</dt><dd>{{ r.marketCap }}<small>{{ r.capUnit }}</small></dd></div>
-            <div v-if="r.valuation && (r.valuation.pe !== '—' || r.valuation.dividend || r.valuation.rewrite)" class="sub-line">
+            <div v-if="r.valuation && (r.valuation.pe !== '—' || r.valuation.pb !== '—' || r.valuation.dividend || r.valuation.rewrite)" class="sub-line">
               <template v-if="r.valuation.pe !== '—'">PE(TTM) <b>{{ r.valuation.pe }}</b> · PB <b>{{ r.valuation.pb }}</b><br /></template>
+              <template v-else-if="r.valuation.pb !== '—'">PB <b>{{ r.valuation.pb }}</b><br /></template>
               <template v-if="r.valuation.dividend">股息 <b>{{ r.valuation.dividend }}</b></template>
               <template v-if="r.valuation.rewrite"> · 改写 <b>{{ r.valuation.rewrite }}</b></template>
             </div>

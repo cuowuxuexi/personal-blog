@@ -374,3 +374,56 @@ test('valuationView 把 dossier 收成首页三档，缺资产时为空', () => 
   assert.equal(view.pe, '11.54×')
   assert.equal(view.rewrite, '两边未分')
 })
+
+test('valuationView 支持单点情景、等差爬坡与无 PE（仅 PB）', () => {
+  const view = valuationView({
+    verdict: { rewrite_direction: '负向证伪更近' },
+    valuation_anchor: {
+      price: { close_yuan: 293.1, market_cap_yi: 4352.36, pe_ttm: null, pb: 11.02 },
+      implied: {
+        unified_r_pct: 10, horizon_years: 10, terminal_total_yi: 643.11,
+        ramp_shape: 'arithmetic', multiple: 1.36, multiple_label: '极限',
+        cagr_total_pct: null, cagr_main_pct: null, e0_total_yi: null,
+      },
+      yields: { dividend_yield_pct: 0, zero_growth_return_pct: null },
+      three_scenarios: {
+        floor: {
+          terminal_total_yi: 64.64, coord_price_yuan: 29.8, vs_price_pct: -89.83,
+          cagr_total_pct: null, coord_pe_ttm: null, coord_pb: 1.12,
+          terminal_price_yuan: 43.53, hold_irr_pct: -14.72,
+        },
+        likely: {
+          terminal_total_yi_range: [257.32, 257.32],
+          coord_price_yuan_range: [117.5, 117.5],
+          cagr_total_pct_range: [null, null],
+          vs_price_pct_range: [-59.91, -59.91],
+          coord_pe_ttm_range: [null, null],
+          coord_pb_range: [4.42, 4.42],
+          terminal_price_yuan_range: [173.29, 173.29],
+          hold_irr_pct_range: [-0.95, -0.95],
+        },
+        best: {
+          terminal_total_yi_range: [472.24, 472.24],
+          coord_price_yuan_range: [215.32, 215.32],
+          cagr_total_pct_range: [null, null],
+          vs_price_pct_range: [-26.54, -26.54],
+          coord_pe_ttm_range: [null, null],
+          coord_pb_range: [8.1, 8.1],
+          terminal_price_yuan_range: [318.02, 318.02],
+          hold_irr_pct_range: [6.1, 6.1],
+        },
+      },
+    },
+  })
+  assert.equal(view.pe, '—')
+  assert.equal(view.pb, '11.02×')
+  assert.equal(view.head, '10% 尺子现价押注：643.11 亿元（10 年从零等差爬坡 · 极限档 1.36×）')
+  assert.equal(view.tiers[1].profit, '257.32')
+  assert.equal(view.tiers[1].aside, '较现价 −60%')
+  assert.deepEqual(view.tiers[1].rows, [
+    ['今日 10% 坐标价', '117.50 元'],
+    ['今日 PB', '4.42×'],
+    ['10 年后价值价 (10×)', '173.29 元'],
+    ['现价持 10 年年化', '−0.95%'],
+  ])
+})
