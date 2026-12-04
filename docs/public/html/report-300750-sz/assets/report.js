@@ -1,6 +1,6 @@
 (function () {
-  var WIDTH_KEY = 'catl300750-r03:width';
-  var DATA = window["CATL_REPORT"] || {};
+  var WIDTH_KEY = 'catl300750-v2:width';
+  var DATA = window["CATL300750_V2"] || {};
 
   // 版宽切换：只存版宽
   function applyWidth(w) {

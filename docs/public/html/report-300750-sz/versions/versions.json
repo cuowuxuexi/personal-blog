@@ -1,0 +1,27 @@
+[
+ {
+  "版本": "v1",
+  "上架日": "2026-11-26",
+  "轮次": "R03",
+  "目录": "v1",
+  "文件": {
+   "assets/diag_01_volume_pricing.png": "b46713c4bc0e511e3db96e1d0cbc0aa191bad7861dabf95102a4523fef4fe4cc",
+   "assets/diag_02_lead_sources.png": "b248e619da16949599a997ffd828417f775a9b5dcde7f48b1acc82e24136d39d",
+   "assets/diag_03_fork_in_road.png": "8ff8969a4539257cc48dba734780d35021d8760dea140e1ecdc9264c44dd0d8d",
+   "assets/report-data.js": "068c31426e2e97e46d4ac929b196035e60fed68c16bbdc445aabcf5cecb981f7",
+   "assets/report-qa.js": "e9e0305406c656227997b1dbdd1b839818c199bd59748faab4af69d53bfc7cda",
+   "assets/report.css": "c4b1de7b49058b059990e2882e90830a949c288f3fdbde28f5e233f501cb58ad",
+   "assets/report.js": "9cce1daaca3fdf780d9b17d84f485c55fabe54fe2f88790912743e8aa64ab8b3",
+   "business.html": "db1394871868d016541254cb01043b8de7f110d5467faa272b309f90cbd46007",
+   "fruit.html": "e083be5a97f1a6e058f2df30beff71fd6e84b2278d85e0ab43ea3fc7555cf334",
+   "index.html": "b5190cabca2c00b44889297d0ad6611816851d09ef78b68b1c1f2ccbcdfa258b",
+   "intro.html": "38d2230478e0dc140424827052d4eeb69b7fe554fef77c0aa27a4bb7d5bb16d2",
+   "ledger.html": "607bbc8873288a4e339472c95dcf521c06416ff9f172d8bcc3d391c512484fde",
+   "qa.html": "742bd28a3f27d6b45ed5a56f36072cabb8d0dd775c27cb5ad100685dd9d09d25",
+   "root.html": "149e81a782ef935bdbcb262564363fc2b7211d951a2ef6c3a99cfc474fef47df",
+   "stem.html": "5eb0972ecfbd5f28da9afedbe0f978080e27e448b049c67f07b68afb1fd9897b"
+  },
+  "提示条": true,
+  "被取代日": "2026-12-04"
+ }
+]
