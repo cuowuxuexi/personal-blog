@@ -1,6 +1,6 @@
 (function () {
-  var WIDTH_KEY = 'bg688235-r03:width';
-  var DATA = window["BG_REPORT"] || {};
+  var WIDTH_KEY = 'beone688235-v2:width';
+  var DATA = window["BEONE688235_V2"] || {};
 
   // 版宽切换：只存版宽
   function applyWidth(w) {

@@ -1,0 +1,25 @@
+[
+ {
+  "版本": "v1",
+  "上架日": "2026-12-03",
+  "轮次": "R03",
+  "目录": "v1",
+  "文件": {
+   "assets/diag_biz_model.png": "aec3587926212b34a431782209641c33bc983236388ae19e769ce97fe5769b0f",
+   "assets/diag_moat_wall.png": "2b34a19797719f04a4c1e80f4be0211612221d4ba3921eb0170d56996a9eda00",
+   "assets/diag_pay_rhythm.png": "6d2eafb30564e5d8ccb662279c798b686a97737584781e804dd9fc275d128edf",
+   "assets/report-data.js": "89a7166128b7fa3852104a3ca86b5fe4e1db98a15ce6936cfd013d2e7ffc0ef6",
+   "assets/report.css": "6383980987cb62e7f174d1d8e1b53deca65c77d166cca757a65fc22d03322774",
+   "assets/report.js": "3ac0d3afd223bbb963aadb21c6555b6b24e543593c9b1de14210c67813a5d3f7",
+   "business.html": "91958b599c88c6789ee02d90579d8cc5ba28647b919a99a928a00c9edb0a598f",
+   "fruit.html": "d6ccc92bc309236cdee69e815178020d99878fb84d11e526ee5e48a146214a40",
+   "index.html": "366911bab4d90516d98305f09abe8bbc6c92b26286cb1a1e4caedf16f0407c50",
+   "intro.html": "13249b669bc390a02104736366f4248a5f928443a461c14b04258b4dea74b4e3",
+   "ledger.html": "d2cff87376335d999eb88c45f4c41cb026c69deb9fcc50d877c23d5b06f35a0d",
+   "root.html": "e5729f2893f75114c65a959b3d6dbe591212ef8864e21d1231ef4f85379d2d5e",
+   "stem.html": "99126ac2272dd43d98eea541fa2fcd096b325f25f13fdac0c44f02a8ecdb7690"
+  },
+  "提示条": true,
+  "被取代日": "2026-12-04"
+ }
+]
