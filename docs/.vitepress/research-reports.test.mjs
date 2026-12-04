@@ -13,6 +13,7 @@ import {
   siteTokenCss,
   sortReports,
   stanceTone,
+  valuationView,
 } from './research-reports.mjs'
 
 const INTRO = `<!DOCTYPE html><html><body>
@@ -318,7 +319,58 @@ test('readReport 老布局：index.html 就是引言页', () => {
     const r = readReport(set)
     assert.equal(r.finalPrice, '44.85')
     assert.equal(r.pages.length, 2)
+    assert.equal(r.valuation, null)
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('valuationView 把 dossier 收成首页三档，缺资产时为空', () => {
+  assert.equal(valuationView(null), null)
+  assert.equal(valuationView({}), null)
+  const view = valuationView({
+    verdict: { rewrite_direction: '两边未分' },
+    valuation_anchor: {
+      price: { close_yuan: 218.8, market_cap_yi: 10124.42, pe_ttm: 11.54, pb: 2.62 },
+      implied: {
+        unified_r_pct: 10, horizon_years: 10, terminal_total_yi: 1217.93,
+        cagr_total_pct: 6.56, cagr_main_pct: 6.96, e0_total_yi: 645.08,
+      },
+      yields: { dividend_yield_pct: 3.5657, zero_growth_return_pct: 7.08 },
+      three_scenarios: {
+        floor: {
+          terminal_total_yi: 645.08, coord_price_yuan: 139.41, vs_price_pct: -36.28,
+          cagr_total_pct: 0, coord_pe_ttm: 7.35, coord_pb: 1.67,
+          terminal_price_yuan: 139.41, hold_irr_pct: 3.24,
+        },
+        likely: {
+          terminal_total_yi_range: [1100, 1350],
+          coord_price_yuan_range: [202.98, 236.29],
+          cagr_total_pct_range: [5.48, 7.66],
+          vs_price_pct_range: [-7.23, 7.99],
+          coord_pe_ttm_range: [10.71, 12.46],
+          coord_pb_range: [2.43, 2.83],
+          terminal_price_yuan_range: [237.72, 291.75],
+          hold_irr_pct_range: [8.89, 11.13],
+        },
+        best: {
+          terminal_total_yi_range: [1800, 2100],
+          coord_price_yuan_range: [294.52, 332.47],
+          cagr_total_pct_range: [10.81, 12.53],
+          vs_price_pct_range: [34.61, 51.95],
+          coord_pe_ttm_range: [15.53, 17.54],
+          coord_pb_range: [3.53, 3.98],
+          terminal_price_yuan_range: [389, 453.83],
+          hold_irr_pct_range: [14.36, 16.13],
+        },
+      },
+    },
+  })
+  assert.equal(view.tiers[0].rows[4][1], '3.24%')
+  assert.equal(view.tiers[1].hit, true)
+  assert.equal(view.tiers[1].rows[2][1], '10.7–12.5× / 2.43–2.83×')
+  assert.equal(view.tiers[1].rows[4][1], '8.89%–11.13%')
+  assert.equal(view.tiers[0].aside, '较现价 −36%')
+  assert.equal(view.pe, '11.54×')
+  assert.equal(view.rewrite, '两边未分')
 })

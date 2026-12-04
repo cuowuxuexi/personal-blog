@@ -23,6 +23,25 @@ interface Report {
   capUnit: string
   thesis: string
   pages: ReportPage[]
+  valuation: Valuation | null
+}
+interface ValTier {
+  key: string
+  name: string
+  aside: string
+  profit: string
+  hit: boolean
+  rows: [string, string][]
+}
+interface Valuation {
+  pe: string
+  pb: string
+  dividend: string
+  rewrite: string
+  head: string
+  zeroGrowth: string
+  ruler: { floor: number; likelyLeft: number; likelyWidth: number; bestLeft: number; bestWidth: number; now: number }
+  tiers: ValTier[]
 }
 interface Item {
   kind: string
@@ -41,6 +60,7 @@ interface Item {
   tone: string
   thesis: string
   pages: ReportPage[]
+  valuation: Valuation | null
 }
 
 withDefaults(defineProps<{ title?: string }>(), { title: '' })
@@ -66,6 +86,7 @@ const items: Item[] = reports
     tone: r.tone,
     thesis: r.thesis,
     pages: r.pages,
+    valuation: r.valuation,
   }))
 
 const industries = (() => {
@@ -164,10 +185,37 @@ const tocCols = (n: number) => (n <= 7 ? n : Math.ceil(n / Math.ceil(n / 6)))
             <p class="judge">{{ r.thesis }}</p>
           </div>
           <dl class="research-desk__metrics">
-            <div class="metric"><dt>终审价</dt><dd>{{ r.finalPrice }}<small>{{ r.priceUnit }}</small></dd></div>
+            <div class="metric"><dt>{{ r.valuation ? '收盘价' : '终审价' }}</dt><dd>{{ r.finalPrice }}<small>{{ r.priceUnit }}</small></dd></div>
             <div class="metric"><dt>总市值</dt><dd>{{ r.marketCap }}<small>{{ r.capUnit }}</small></dd></div>
+            <div v-if="r.valuation && (r.valuation.pe !== '—' || r.valuation.dividend || r.valuation.rewrite)" class="sub-line">
+              <template v-if="r.valuation.pe !== '—'">PE(TTM) <b>{{ r.valuation.pe }}</b> · PB <b>{{ r.valuation.pb }}</b><br /></template>
+              <template v-if="r.valuation.dividend">股息 <b>{{ r.valuation.dividend }}</b></template>
+              <template v-if="r.valuation.rewrite"> · 改写 <b>{{ r.valuation.rewrite }}</b></template>
+            </div>
           </dl>
         </div>
+        <section v-if="r.valuation" class="research-desk__val" aria-label="估值坐标与三档情景对照">
+          <div class="val-head">
+            <span>{{ r.valuation.head }}</span>
+            <span v-if="r.valuation.zeroGrowth" class="meta-r">零增长现价回报 {{ r.valuation.zeroGrowth }}</span>
+          </div>
+          <div class="val-ruler">
+            <div class="line"></div>
+            <div class="d-floor" :style="{ left: r.valuation.ruler.floor + '%' }"></div>
+            <div class="b-likely" :style="{ left: r.valuation.ruler.likelyLeft + '%', width: r.valuation.ruler.likelyWidth + '%' }"></div>
+            <div class="b-best" :style="{ left: r.valuation.ruler.bestLeft + '%', width: r.valuation.ruler.bestWidth + '%' }"></div>
+            <div class="p-now" :style="{ left: r.valuation.ruler.now + '%' }"></div>
+          </div>
+          <div class="val-grid">
+            <div v-for="tier in r.valuation.tiers" :key="tier.key" class="val-tier" :class="{ 'is-hit': tier.hit }">
+              <div class="val-tier__top"><b>{{ tier.name }}</b><span :class="{ 'val-hit-pill': tier.aside === '现价落点' }">{{ tier.aside }}</span></div>
+              <div class="val-tier__profit">{{ tier.profit }}<small>亿元/年</small></div>
+              <div v-for="(row, i) in tier.rows" :key="tier.key + i" class="val-row" :class="{ 'is-ret': i === tier.rows.length - 1 }">
+                <span>{{ row[0] }}</span><span class="v">{{ row[1] }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
         <nav class="research-desk__toc" aria-label="各页直达" :style="{ '--toc-cols': tocCols(r.pages.length) }">
           <a v-for="(p, n) in r.pages" :key="p.href" :href="reportHref(r.slug, p.href)" :title="p.text"><span>{{ pad2(n + 1) }}</span>{{ p.text }}</a>
         </nav>

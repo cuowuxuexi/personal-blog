@@ -175,6 +175,186 @@ function readIntroHtml(setDir, indexHtml, slug) {
   return indexHtml
 }
 
+function fmtNum(val, digits) {
+  if (val === null || val === undefined || Number.isNaN(Number(val))) return null
+  return Number(val).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+}
+
+function fmtSigned(val, digits, zeroText) {
+  if (val === null || val === undefined || Number.isNaN(Number(val))) return '—'
+  const n = Number(val)
+  if (Math.abs(n) < 0.5 * 10 ** -digits) return zeroText
+  const sign = n > 0 ? '+' : '−'
+  return `${sign}${Math.abs(n).toFixed(digits)}%`
+}
+
+function fmtPlainPct(val) {
+  if (val === null || val === undefined || Number.isNaN(Number(val))) return '—'
+  const n = Number(val)
+  return `${n < 0 ? '−' : ''}${Math.abs(n).toFixed(2)}%`
+}
+
+function fmtMult(val, digits) {
+  if (val === null || val === undefined || Number(val) <= 0) return '—'
+  return `${Number(val).toFixed(digits)}×`
+}
+
+function fmtMultRange(pair, digits) {
+  if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
+  if (Number(pair[0]) <= 0 || Number(pair[1]) <= 0) return '—'
+  return `${Number(pair[0]).toFixed(digits)}–${Number(pair[1]).toFixed(digits)}×`
+}
+
+function fmtPx(val) {
+  const n = fmtNum(val, 2)
+  return n == null ? '—' : `${n} 元`
+}
+
+function fmtPxRange(pair) {
+  if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
+  return `${fmtNum(pair[0], 2)}–${fmtNum(pair[1], 2)} 元`
+}
+
+function fmtYi(val) {
+  const n = fmtNum(val, 2)
+  return n == null ? '—' : n
+}
+
+function fmtYiRange(pair) {
+  if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
+  return `${fmtNum(pair[0], 0)}–${fmtNum(pair[1], 0)}`
+}
+
+function fmtCagrRange(pair) {
+  if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
+  return `${fmtSigned(pair[0], 1, '0.0%')} ~ ${fmtSigned(pair[1], 1, '0.0%')}`
+}
+
+function fmtPlainRange(pair) {
+  if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
+  return `${fmtPlainPct(pair[0])}–${fmtPlainPct(pair[1])}`
+}
+
+function fmtVs(val) {
+  if (val === null || val === undefined) return ''
+  return `较现价 ${fmtSigned(val, 0, '0%')}`
+}
+
+function fmtVsRange(pair) {
+  if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return ''
+  return `较现价 ${fmtSigned(pair[0], 0, '0%')} ~ ${fmtSigned(pair[1], 0, '0%')}`
+}
+
+/** 有 assets/dossier.json 时抽出首页卡用的估值带；没有或不合用则返回 null，老研报保持原卡片。 */
+export function valuationView(dossier) {
+  const va = dossier?.valuation_anchor
+  const sc = va?.three_scenarios
+  if (!va?.price || !va?.implied || !sc?.floor || !sc?.likely || !sc?.best) return null
+  const close = Number(va.price.close_yuan)
+  const floorPx = Number(sc.floor.coord_price_yuan)
+  const likely = sc.likely.coord_price_yuan_range || []
+  const best = sc.best.coord_price_yuan_range || []
+  if (!(close > 0) || !(floorPx > 0) || likely.length !== 2 || best.length !== 2) return null
+  const pts = [close, floorPx, ...likely, ...best].map(Number).filter((v) => v > 0)
+  const pMin = Math.min(...pts)
+  const pMax = Math.max(...pts)
+  const span = Math.max(pMax - pMin, 1)
+  const lo = Math.max(0, pMin - span * 0.14)
+  const hi = pMax + span * 0.14
+  const tot = Math.max(hi - lo, 1)
+  const pct = (v) => Math.round(Math.min(97, Math.max(3, ((v - lo) / tot) * 100)) * 100) / 100
+  const pLo = pct(Number(likely[0]))
+  const pHi = pct(Number(likely[1]))
+  const bLo = pct(Number(best[0]))
+  const bHi = pct(Number(best[1]))
+  let hit = ''
+  if (close <= floorPx) hit = 'floor'
+  else if (close >= Number(likely[0]) && close <= Number(likely[1])) hit = 'likely'
+  else if (close >= Number(best[0]) && close <= Number(best[1])) hit = 'best'
+  const horizon = Number(va.implied.horizon_years) || 10
+  const r = Number(va.implied.unified_r_pct)
+  const cagrMain = va.implied.cagr_main_pct
+  const e0 = va.implied.e0_total_yi
+  const headBits = [`${fmtSigned(va.implied.cagr_total_pct, 1, '0.0%')}`]
+  if (cagrMain != null) headBits.push(`主业 ${fmtSigned(cagrMain, 1, '0.0%')}`)
+  if (e0 != null) headBits.push(`起点 ${fmtYi(e0)} 亿`)
+  const pe = fmtMult(va.price.pe_ttm, 2)
+  const pb = fmtMult(va.price.pb, 2)
+  const div = va.yields?.dividend_yield_pct
+  return {
+    pe,
+    pb,
+    dividend: div == null ? '' : `${Number(div).toFixed(2)}%`,
+    rewrite: String(dossier?.verdict?.rewrite_direction || ''),
+    head: `${Number.isFinite(r) ? String(r).replace(/\.0$/, '') : ''}% 尺子现价押注：${fmtYi(va.implied.terminal_total_yi)} 亿元（${horizon} 年净利年化 ${headBits.join(' · ')}）`,
+    zeroGrowth: va.yields?.zero_growth_return_pct == null ? '' : `${Number(va.yields.zero_growth_return_pct).toFixed(2)}%`,
+    ruler: {
+      floor: pct(floorPx),
+      likelyLeft: pLo,
+      likelyWidth: Math.round(Math.max(1.8, pHi - pLo) * 100) / 100,
+      bestLeft: bLo,
+      bestWidth: Math.round(Math.max(1.8, bHi - bLo) * 100) / 100,
+      now: pct(close),
+    },
+    tiers: [
+      {
+        key: 'floor',
+        name: '底线（最稳妥）',
+        aside: fmtVs(sc.floor.vs_price_pct),
+        profit: fmtYi(sc.floor.terminal_total_yi),
+        hit: hit === 'floor',
+        rows: [
+          [`${horizon} 年净利年化`, fmtSigned(sc.floor.cagr_total_pct, 1, '0.0%')],
+          [`今日 ${r}% 坐标价`, fmtPx(sc.floor.coord_price_yuan)],
+          ['今日 PE / PB', `${fmtMult(sc.floor.coord_pe_ttm, 2)} / ${fmtMult(sc.floor.coord_pb, 2)}`],
+          [`${horizon} 年后价值价 (10×)`, fmtPx(sc.floor.terminal_price_yuan)],
+          [`现价持 ${horizon} 年年化`, fmtPlainPct(sc.floor.hold_irr_pct)],
+        ],
+      },
+      {
+        key: 'likely',
+        name: '理性（最可能）',
+        aside: hit === 'likely' ? '现价落点' : fmtVsRange(sc.likely.vs_price_pct_range),
+        profit: fmtYiRange(sc.likely.terminal_total_yi_range),
+        hit: hit === 'likely',
+        rows: [
+          [`${horizon} 年净利年化`, fmtCagrRange(sc.likely.cagr_total_pct_range)],
+          [`今日 ${r}% 坐标价`, fmtPxRange(sc.likely.coord_price_yuan_range)],
+          ['今日 PE / PB', `${fmtMultRange(sc.likely.coord_pe_ttm_range, 1)} / ${fmtMultRange(sc.likely.coord_pb_range, 2)}`],
+          [`${horizon} 年后价值价 (10×)`, fmtPxRange(sc.likely.terminal_price_yuan_range)],
+          [`现价持 ${horizon} 年年化`, fmtPlainRange(sc.likely.hold_irr_pct_range)],
+        ],
+      },
+      {
+        key: 'best',
+        name: '极限（最好）',
+        aside: fmtVsRange(sc.best.vs_price_pct_range),
+        profit: fmtYiRange(sc.best.terminal_total_yi_range),
+        hit: hit === 'best',
+        rows: [
+          [`${horizon} 年净利年化`, fmtCagrRange(sc.best.cagr_total_pct_range)],
+          [`今日 ${r}% 坐标价`, fmtPxRange(sc.best.coord_price_yuan_range)],
+          ['今日 PE / PB', `${fmtMultRange(sc.best.coord_pe_ttm_range, 1)} / ${fmtMultRange(sc.best.coord_pb_range, 2)}`],
+          [`${horizon} 年后价值价 (10×)`, fmtPxRange(sc.best.terminal_price_yuan_range)],
+          [`现价持 ${horizon} 年年化`, fmtPlainRange(sc.best.hold_irr_pct_range)],
+        ],
+      },
+    ],
+  }
+}
+
+function readValuation(setDir) {
+  const file = path.join(setDir, 'assets', 'dossier.json')
+  if (!fs.existsSync(file)) return null
+  let dossier
+  try {
+    dossier = JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (err) {
+    throw new Error(`${path.basename(setDir)}: assets/dossier.json 不是合法 JSON（${err.message}）`)
+  }
+  return valuationView(dossier)
+}
+
 export function readReport(setDir) {
   const slug = path.basename(setDir)
   const indexFile = path.join(setDir, 'index.html')
@@ -184,7 +364,8 @@ export function readReport(setDir) {
   const { company, code, stance, priceDate, finalPrice, priceUnit, marketCap, capUnit, thesis, pages } = fields
   const { industry, updatedAt } = readReportMeta(setDir)
   const updatedDate = updatedAt ? updatedAt.slice(0, 10) : priceDate
-  return { slug, company, code, industry, stance, tone: stanceTone(stance), priceDate, updatedAt, updatedDate, finalPrice, priceUnit, marketCap, capUnit, thesis, pages }
+  const valuation = readValuation(setDir)
+  return { slug, company, code, industry, stance, tone: stanceTone(stance), priceDate, updatedAt, updatedDate, finalPrice, priceUnit, marketCap, capUnit, thesis, pages, valuation }
 }
 
 const sortKey = (r) => r.updatedAt || `${r.priceDate}T00:00:00+08:00`
