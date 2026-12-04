@@ -25,7 +25,8 @@ const hermesDiaryNav = hermesSidebarItems(loadHermesDiaryPostsFromFs())
 const { cssVars } = loadReports()
 const siteTokens = siteTokenCss(cssVars)
 const hasVideos = loadVideos().length > 0
-const themeColor = cssVars.find(([name]) => name === '--primary')?.[1] || '#2949a4'
+const themeColor = cssVars.find(([name]) => name === '--primary')?.[1] || '#1d4ed8'
+const siteBase = (process.env.VITEPRESS_BASE || '/').replace(/\/?$/, '/')
 
 function pageClassFor(relativePath: string): string {
   if (['index.md', '投资/index.md', '归档.md', '视频/index.md'].includes(relativePath)) return 'site-list'
@@ -87,6 +88,7 @@ export default defineConfig({
 
   head: [
     ['meta', { name: 'theme-color', content: themeColor }],
+    ['link', { rel: 'stylesheet', href: `${siteBase}fonts/source-han-serif/result.css` }],
     ...(siteTokens ? [['style', { id: 'site-tokens' }, siteTokens] as [string, Record<string, string>, string]] : []),
   ],
 

@@ -9,6 +9,15 @@ import { fileURLToPath } from 'node:url'
  */
 
 const PUBLIC_HTML_DIR = path.resolve(fileURLToPath(new URL('../public/html', import.meta.url)))
+const CARD_COPY_FILE = path.resolve(fileURLToPath(new URL('./report-card-copy.json', import.meta.url)))
+
+function loadCardCopyMap() {
+  try {
+    return JSON.parse(fs.readFileSync(CARD_COPY_FILE, 'utf8'))
+  } catch {
+    return {}
+  }
+}
 
 function decodeEntities(text) {
   return text
@@ -131,7 +140,8 @@ export function readReportMeta(setDir) {
     }
     updatedAt = meta.updatedAt
   }
-  return { industry, updatedAt }
+  const cardThesis = typeof meta?.cardThesis === 'string' ? meta.cardThesis.trim() : ''
+  return { industry, updatedAt, cardThesis }
 }
 
 const STANCE_KEYWORDS = [
@@ -255,7 +265,158 @@ function fmtVsRange(pair) {
   return `较现价 ${fmtSigned(pair[0], 0, '0%')} ~ ${fmtSigned(pair[1], 0, '0%')}`
 }
 
-/** 有 assets/dossier.json 时抽出首页卡用的估值带；没有或不合用则返回 null，老研报保持原卡片。 */
+function fmtShortPx(val) {
+  if (val === null || val === undefined || Number.isNaN(Number(val))) return '—'
+  const n = Number(val)
+  return n >= 100 ? n.toFixed(1).replace(/\.0$/, '') : n.toFixed(1)
+}
+
+function fmtShortPxRange(pair) {
+  if (!Array.isArray(pair) || pair.length !== 2 || pair[0] == null || pair[1] == null) return '—'
+  if (samePair(pair)) return fmtShortPx(pair[0])
+  return `${Math.round(Number(pair[0]))}–${Math.round(Number(pair[1]))}`
+}
+
+function fmtRatio(impliedYi, tierYi) {
+  const imp = Number(impliedYi)
+  const t = Number(tierYi)
+  if (!(imp > 0) || !(t > 0)) return ''
+  return `现价押其 ${(imp / t).toFixed(2)}×`
+}
+
+function fmtRatioRange(impliedYi, pair) {
+  const imp = Number(impliedYi)
+  if (!(imp > 0) || !Array.isArray(pair) || pair.length !== 2 || !(Number(pair[0]) > 0) || !(Number(pair[1]) > 0)) return ''
+  if (samePair(pair)) return fmtRatio(imp, pair[0])
+  const lo = imp / Number(pair[1])
+  const hi = imp / Number(pair[0])
+  return `现价押其 ${lo.toFixed(2)}–${hi.toFixed(2)}×`
+}
+
+function extraNum(extras, keys) {
+  if (!Array.isArray(extras)) return null
+  for (const key of keys) {
+    const item = extras.find((e) => e?.key === key)
+    if (item && item.value !== null && item.value !== undefined && !Number.isNaN(Number(item.value))) {
+      return Number(item.value)
+    }
+  }
+  return null
+}
+
+function extractDualListing(dossier) {
+  const hkCode = String(dossier?.identity?.hk_code || '').trim()
+  const va = dossier?.valuation_anchor
+  const extras = dossier?.extras || []
+  const close = Number(va?.price?.close_yuan)
+  const cap = Number(va?.price?.market_cap_yi)
+  const hkPrice = extraNum(extras, ['港股收盘价', 'H股收盘价'])
+  const premiumPct = extraNum(extras, ['A对港溢价', 'AH折价', 'AH溢价'])
+  if (!hkCode || premiumPct === null) return null
+
+  const factor = 1 + premiumPct / 100
+  if (!(factor > 0)) return null
+  const hkCapRaw = extraNum(extras, ['总市值_港', 'H股总市值']) ?? (cap > 0 ? cap / factor : null)
+  const hkCloseYuan = close > 0 ? Math.round((close / factor) * 100) / 100 : null
+  const hkImpliedYi = extraNum(extras, ['押的含息_港_10'])
+
+  let floorRet = extraNum(extras, ['底线_回报_港'])
+  let likelyRet = extraNum(extras, ['理性_回报_港'])
+  let bestRet = extraNum(extras, ['极限_回报_港'])
+  const summary = String(dossier?.verdict?.one_line_summary || '')
+  const retMatch = summary.match(/港股\s*([\d.]+)%\s*\/\s*([\d.]+)%\s*\/\s*([\d.]+)%/)
+  if (retMatch) {
+    if (floorRet === null) floorRet = Number(retMatch[1])
+    if (likelyRet === null) likelyRet = Number(retMatch[2])
+    if (bestRet === null) bestRet = Number(retMatch[3])
+  }
+
+  let premiumNote = ''
+  if (cap > 0 && hkCapRaw > 0) {
+    const diff = Math.round(Math.abs(cap - hkCapRaw))
+    const diffStr = diff.toLocaleString('en-US')
+    premiumNote = cap >= hkCapRaw ? `A 股贵 ${diffStr} 亿元` : `A 股折价 ${diffStr} 亿元`
+  }
+
+  return {
+    hkCode,
+    hkPrice: hkPrice != null ? fmtNum(hkPrice, 2) : '—',
+    hkMarketCap: hkCapRaw != null ? fmtNum(hkCapRaw, 2) : '—',
+    premiumPct,
+    premiumText: fmtSigned(premiumPct, 2, '0.00%'),
+    premiumNote,
+    hkCloseYuan,
+    hkImpliedYi: hkImpliedYi != null ? fmtYi(hkImpliedYi) : '',
+    hkImpliedRaw: hkImpliedYi,
+    hkReturns: {
+      floor: floorRet != null ? `港股 ${fmtPlainPct(floorRet)}` : '',
+      likely: likelyRet != null ? `港股 ${fmtPlainPct(likelyRet)}` : '',
+      best: bestRet != null ? `港股 ${fmtPlainPct(bestRet)}` : '',
+    },
+  }
+}
+
+function buildAutoAnchors(dossier, valuation) {
+  const v = dossier?.verdict || {}
+  const imp = dossier?.valuation_anchor?.implied || {}
+  const pillars = Array.isArray(dossier?.hypothesis?.pillars) ? dossier.hypothesis.pillars : []
+  const signals = Array.isArray(dossier?.signals) ? dossier.signals : []
+  const fragile = pillars.find((p) => p?.fragile) || pillars[0]
+  const sig = signals[0]
+
+  const firstClause = (text, maxLen = 28) => {
+    const s = String(text || '').replace(/（[^）]*）/g, '').trim()
+    const part = s.split(/[。；;\n]/)[0].trim()
+    return part.length > maxLen ? `${part.slice(0, maxLen)}…` : part
+  }
+
+  const impYi = Number(imp.terminal_total_yi)
+  const impRound = impYi > 0 ? Math.round(impYi).toLocaleString('en-US') : '—'
+  const dual = valuation?.dual
+  let betV = `${impRound} 亿 · ${v.position_tag || '统一尺子'}`
+  let betD = ''
+  if (dual?.hkImpliedRaw > 0) {
+    const hkRound = Math.round(dual.hkImpliedRaw).toLocaleString('en-US')
+    betV = `A 股 ${impRound} 亿 · 港股 ${hkRound} 亿`
+    const bestHi = Number(dossier?.valuation_anchor?.three_scenarios?.best?.terminal_total_yi_range?.[1])
+    if (bestHi > 0) {
+      betD = `分别为极限档的 ${(impYi / bestHi).toFixed(2)}× / ${(dual.hkImpliedRaw / bestHi).toFixed(2)}×`
+    }
+  } else if (imp.multiple_vs_e0_main != null && imp.cagr_total_pct != null) {
+    betD = `起点 ${Number(imp.multiple_vs_e0_main).toFixed(2)}× · 净利年化 ${fmtSigned(imp.cagr_total_pct, 1, '0.0%')}`
+  } else {
+    betD = `${Number(imp.horizon_years) || 10} 年从零等差爬坡`
+  }
+
+  const fragileV = fragile?.name ? String(fragile.name).trim() : '核心前提'
+  const fragileD = fragile?.risk ? firstClause(fragile.risk, 26) : ''
+
+  const rewriteV = String(v.rewrite_direction || '待观测')
+  const rewriteD = sig ? `${String(sig.window || '').split('（')[0].trim()} · ${firstClause(sig.indicator, 18)}` : ''
+
+  return [
+    { k: '现价押注（10% 尺子）', v: betV, d: betD },
+    { k: '最脆弱支柱', v: fragileV, d: fragileD },
+    { k: '改写与近端窗口', v: rewriteV, d: rewriteD },
+  ]
+}
+
+function defaultCardThesis(dossier, fallbackThesis) {
+  const explicit = String(dossier?.verdict?.card_thesis || '').trim()
+  if (explicit) return explicit
+  const conflict = String(dossier?.verdict?.core_conflict || '').trim()
+  if (conflict) {
+    const first = conflict.split('。')[0].trim()
+    if (first && first.length <= 120) return `${first}。`
+  }
+  return fallbackThesis
+}
+
+/**
+ * 第一性纯净永续 DCF 估值带（有 assets/dossier.json 时抽出；老研报返回 null）。
+ * 砍掉硬编码 10× 退出价与扭曲的 hold_irr_pct，每档统一四列对称口径：
+ * 情景档位 → 10 年后稳态利润 → 10% 尺子坐标价（与偏离）→ 现价长期回报（纯净永续 DCF）。
+ */
 export function valuationView(dossier) {
   const va = dossier?.valuation_anchor
   const sc = va?.three_scenarios
@@ -265,118 +426,177 @@ export function valuationView(dossier) {
   const likely = sc.likely.coord_price_yuan_range || []
   const best = sc.best.coord_price_yuan_range || []
   if (!(close > 0) || !(floorPx > 0) || likely.length !== 2 || best.length !== 2) return null
-  const pts = [close, floorPx, ...likely, ...best].map(Number).filter((v) => v > 0)
-  const pMin = Math.min(...pts)
-  const pMax = Math.max(...pts)
+
+  const dual = extractDualListing(dossier)
+  const pts = [close, floorPx, ...likely, ...best]
+  if (dual?.hkCloseYuan > 0) pts.push(dual.hkCloseYuan)
+  const validPts = pts.map(Number).filter((v) => v > 0)
+  const pMin = Math.min(...validPts)
+  const pMax = Math.max(...validPts)
   const span = Math.max(pMax - pMin, 1)
   const lo = Math.max(0, pMin - span * 0.14)
   const hi = pMax + span * 0.14
   const tot = Math.max(hi - lo, 1)
-  const pct = (v) => Math.round(Math.min(97, Math.max(3, ((v - lo) / tot) * 100)) * 100) / 100
+  const pct = (v) => Math.round(Math.min(94, Math.max(6, ((v - lo) / tot) * 100)) * 100) / 100
+
   const pLo = pct(Number(likely[0]))
   const pHi = pct(Number(likely[1]))
   const bLo = pct(Number(best[0]))
   const bHi = pct(Number(best[1]))
+  const likelyIsPoint = samePair(likely)
+  const bestIsPoint = samePair(best)
+  const nowPos = pct(close)
+  const hkPos = dual?.hkCloseYuan > 0 ? pct(dual.hkCloseYuan) : null
+
   let hit = ''
   if (close <= floorPx) hit = 'floor'
   else if (close >= Number(likely[0]) && close <= Number(likely[1])) hit = 'likely'
   else if (close >= Number(best[0]) && close <= Number(best[1])) hit = 'best'
+
   const horizon = Number(va.implied.horizon_years) || 10
   const r = Number(va.implied.unified_r_pct)
-  const rStr = Number.isFinite(r) ? String(r).replace(/\.0$/, '') : ''
+  const rNum = Number.isFinite(r) ? r : 10
+  const rStr = Number.isFinite(r) ? String(r).replace(/\.0$/, '') : '10'
   const isArithmetic = va.implied.ramp_shape === 'arithmetic' || va.implied.cagr_total_pct == null
+  const impYi = Number(va.implied.terminal_total_yi)
   const cagrMain = va.implied.cagr_main_pct
   const e0 = va.implied.e0_total_yi
+  const qVal = va.implied.q_primary != null ? Number(va.implied.q_primary).toFixed(2) : ''
+
   let head
   if (isArithmetic) {
-    const arithBits = [`${horizon} 年从零等差爬坡`]
-    if (va.implied.multiple != null) arithBits.push(`${va.implied.multiple_label || '极限'}档 ${Number(va.implied.multiple).toFixed(2)}×`)
-    head = `${rStr}% 尺子现价押注：${fmtYi(va.implied.terminal_total_yi)} 亿元（${arithBits.join(' · ')}）`
+    const arithBits = [`从零等差 ${horizon} 年`]
+    if (qVal) arithBits.push(`q=${qVal}`)
+    const mult = va.implied.multiple ?? va.implied.multiple_vs_e0_main
+    if (!dual?.hkImpliedYi && mult != null) arithBits.push(`${va.implied.multiple_label || '极限'}档 ${Number(mult).toFixed(2)}×`)
+    const betPart = dual?.hkImpliedYi
+      ? `A 股 ${fmtYi(impYi)} 亿元 · 港股 ${dual.hkImpliedYi} 亿元`
+      : `${fmtYi(impYi)} 亿元`
+    head = `${rStr}% 统一尺子现价押注：${betPart}（${arithBits.join(' · ')}）`
   } else {
-    const headBits = [`${fmtSigned(va.implied.cagr_total_pct, 1, '0.0%')}`]
-    if (cagrMain != null) headBits.push(`主业 ${fmtSigned(cagrMain, 1, '0.0%')}`)
+    const headBits = []
     if (e0 != null) headBits.push(`起点 ${fmtYi(e0)} 亿`)
-    head = `${rStr}% 尺子现价押注：${fmtYi(va.implied.terminal_total_yi)} 亿元（${horizon} 年净利年化 ${headBits.join(' · ')}）`
+    headBits.push(`${horizon} 年净利年化 ${fmtSigned(va.implied.cagr_total_pct, 1, '0.0%')}`)
+    if (cagrMain != null) headBits.push(`主业 ${fmtSigned(cagrMain, 1, '0.0%')}`)
+    head = `${rStr}% 统一尺子现价押注：${fmtYi(impYi)} 亿元（${headBits.join(' · ')}）`
   }
+
+  const cashYi = va.implied.excess_cash_yi != null ? Math.round(Number(va.implied.excess_cash_yi)).toLocaleString('en-US') : ''
+  const metaRight = cashYi
+    ? `超额现金 ${cashYi} 亿永留`
+    : va.yields?.zero_growth_return_pct != null
+      ? `零增长现价回报 ${Number(va.yields.zero_growth_return_pct).toFixed(2)}%`
+      : ''
+
   const pe = fmtMult(va.price.pe_ttm, 2)
   const pb = fmtMult(va.price.pb, 2)
   const div = va.yields?.dividend_yield_pct
-  const pePbRow = (peVal, pbVal) => (peVal === '—' ? ['今日 PB', pbVal] : ['今日 PE / PB', `${peVal} / ${pbVal}`])
-  const floorRows = []
-  if (sc.floor.cagr_total_pct != null) floorRows.push([`${horizon} 年净利年化`, fmtSigned(sc.floor.cagr_total_pct, 1, '0.0%')])
-  floorRows.push(
-    [`今日 ${r}% 坐标价`, fmtPx(sc.floor.coord_price_yuan)],
-    pePbRow(fmtMult(sc.floor.coord_pe_ttm, 2), fmtMult(sc.floor.coord_pb, 2)),
-    [`${horizon} 年后价值价 (10×)`, fmtPx(sc.floor.terminal_price_yuan)],
-    [`现价持 ${horizon} 年年化`, fmtPlainPct(sc.floor.hold_irr_pct)],
-  )
-  const rangeRows = (tierSc) => {
-    const out = []
-    if (Array.isArray(tierSc.cagr_total_pct_range) && tierSc.cagr_total_pct_range[0] != null) {
-      out.push([`${horizon} 年净利年化`, fmtCagrRange(tierSc.cagr_total_pct_range)])
+  const divBuyback = va.yields?.dividend_buyback_yield_pct
+
+  const floorRetNum = sc.floor.implied_return_pct != null ? Number(sc.floor.implied_return_pct) : null
+  const likelyRetPair = sc.likely.implied_return_pct_range || []
+  const bestRetPair = sc.best.implied_return_pct_range || []
+
+  const isLowRet = (val) => {
+    if (Array.isArray(val)) {
+      const hiVal = val[1] ?? val[0]
+      return hiVal != null && Number(hiVal) < rNum - 0.5
     }
-    out.push(
-      [`今日 ${r}% 坐标价`, fmtPxRange(tierSc.coord_price_yuan_range)],
-      pePbRow(fmtMultRange(tierSc.coord_pe_ttm_range, 1), fmtMultRange(tierSc.coord_pb_range, 2)),
-      [`${horizon} 年后价值价 (10×)`, fmtPxRange(tierSc.terminal_price_yuan_range)],
-      [`现价持 ${horizon} 年年化`, fmtPlainRange(tierSc.hold_irr_pct_range)],
-    )
-    return out
+    return val != null && Number(val) < rNum - 0.5
   }
-  return {
+
+  const tiers = [
+    {
+      key: 'floor',
+      name: '底线 · 最稳妥',
+      hit: hit === 'floor',
+      posNote: hit === 'floor' ? '现价落点' : fmtRatio(impYi, sc.floor.terminal_total_yi),
+      profit: fmtYi(sc.floor.terminal_total_yi),
+      profitSub: sc.floor.cagr_total_pct != null ? `${horizon} 年年化 ${fmtSigned(sc.floor.cagr_total_pct, 1, '0.0%')}` : `从零等差 ${horizon} 年`,
+      coordPrice: fmtPx(sc.floor.coord_price_yuan),
+      vsPrice: fmtVs(sc.floor.vs_price_pct),
+      returnPct: fmtPlainPct(floorRetNum),
+      returnLow: isLowRet(floorRetNum),
+      hkReturn: dual?.hkReturns?.floor || '',
+    },
+    {
+      key: 'likely',
+      name: '理性 · 最可能',
+      hit: hit === 'likely',
+      posNote: hit === 'likely' ? '现价落点' : fmtRatioRange(impYi, sc.likely.terminal_total_yi_range),
+      profit: fmtYiRange(sc.likely.terminal_total_yi_range),
+      profitSub:
+        Array.isArray(sc.likely.cagr_total_pct_range) && sc.likely.cagr_total_pct_range[0] != null
+          ? `年化 ${fmtCagrRange(sc.likely.cagr_total_pct_range)}`
+          : `从零等差 ${horizon} 年`,
+      coordPrice: fmtPxRange(sc.likely.coord_price_yuan_range),
+      vsPrice: fmtVsRange(sc.likely.vs_price_pct_range),
+      returnPct: fmtPlainRange(likelyRetPair),
+      returnLow: isLowRet(likelyRetPair),
+      hkReturn: dual?.hkReturns?.likely || '',
+    },
+    {
+      key: 'best',
+      name: '极限 · 最好',
+      hit: hit === 'best',
+      posNote: hit === 'best' ? '现价落点' : fmtRatioRange(impYi, sc.best.terminal_total_yi_range),
+      profit: fmtYiRange(sc.best.terminal_total_yi_range),
+      profitSub:
+        Array.isArray(sc.best.cagr_total_pct_range) && sc.best.cagr_total_pct_range[0] != null
+          ? `年化 ${fmtCagrRange(sc.best.cagr_total_pct_range)}`
+          : `从零等差 ${horizon} 年`,
+      coordPrice: fmtPxRange(sc.best.coord_price_yuan_range),
+      vsPrice: fmtVsRange(sc.best.vs_price_pct_range),
+      returnPct: fmtPlainRange(bestRetPair),
+      returnLow: isLowRet(bestRetPair),
+      hkReturn: dual?.hkReturns?.best || '',
+    },
+  ]
+
+  const result = {
     pe,
     pb,
     dividend: div == null ? '' : `${Number(div).toFixed(2)}%`,
+    dividendBuyback: divBuyback == null ? '' : `${Number(divBuyback).toFixed(1)}%`,
     rewrite: String(dossier?.verdict?.rewrite_direction || ''),
     head,
+    metaRight,
     zeroGrowth: va.yields?.zero_growth_return_pct == null ? '' : `${Number(va.yields.zero_growth_return_pct).toFixed(2)}%`,
+    horizon,
+    rStr,
+    dual,
     ruler: {
       floor: pct(floorPx),
+      floorLabel: `底线 ${fmtShortPx(floorPx)}`,
       likelyLeft: pLo,
       likelyWidth: Math.round(Math.max(1.8, pHi - pLo) * 100) / 100,
+      likelyMid: Math.round(((pLo + pHi) / 2) * 100) / 100,
+      likelyIsPoint,
+      likelyLabel: `理性 ${fmtShortPxRange(likely)}`,
       bestLeft: bLo,
       bestWidth: Math.round(Math.max(1.8, bHi - bLo) * 100) / 100,
-      now: pct(close),
+      bestMid: Math.round(((bLo + bHi) / 2) * 100) / 100,
+      bestIsPoint,
+      bestLabel: `极限 ${fmtShortPxRange(best)}`,
+      now: nowPos,
+      nowLabel: `${dual ? 'A 现价' : '现价'} ${fmtShortPx(close)}`,
+      nowAboveBest: close > Number(best[1]),
+      hkPos,
+      hkLabel: dual?.hkCloseYuan > 0 ? `H 折算 ${fmtShortPx(dual.hkCloseYuan)}` : '',
     },
-    tiers: [
-      {
-        key: 'floor',
-        name: '底线（最稳妥）',
-        aside: fmtVs(sc.floor.vs_price_pct),
-        profit: fmtYi(sc.floor.terminal_total_yi),
-        hit: hit === 'floor',
-        rows: floorRows,
-      },
-      {
-        key: 'likely',
-        name: '理性（最可能）',
-        aside: hit === 'likely' ? '现价落点' : fmtVsRange(sc.likely.vs_price_pct_range),
-        profit: fmtYiRange(sc.likely.terminal_total_yi_range),
-        hit: hit === 'likely',
-        rows: rangeRows(sc.likely),
-      },
-      {
-        key: 'best',
-        name: '极限（最好）',
-        aside: fmtVsRange(sc.best.vs_price_pct_range),
-        profit: fmtYiRange(sc.best.terminal_total_yi_range),
-        hit: hit === 'best',
-        rows: rangeRows(sc.best),
-      },
-    ],
+    tiers,
   }
+  return result
 }
 
-function readValuation(setDir) {
+function readDossier(setDir) {
   const file = path.join(setDir, 'assets', 'dossier.json')
   if (!fs.existsSync(file)) return null
-  let dossier
   try {
-    dossier = JSON.parse(fs.readFileSync(file, 'utf8'))
+    return JSON.parse(fs.readFileSync(file, 'utf8'))
   } catch (err) {
     throw new Error(`${path.basename(setDir)}: assets/dossier.json 不是合法 JSON（${err.message}）`)
   }
-  return valuationView(dossier)
 }
 
 export function readReport(setDir) {
@@ -386,10 +606,44 @@ export function readReport(setDir) {
   const indexHtml = fs.readFileSync(indexFile, 'utf8')
   const fields = extractReportFields(readIntroHtml(setDir, indexHtml, slug), slug)
   const { company, code, stance, priceDate, finalPrice, priceUnit, marketCap, capUnit, thesis, pages } = fields
-  const { industry, updatedAt } = readReportMeta(setDir)
+  const { industry, updatedAt, cardThesis: metaCardThesis } = readReportMeta(setDir)
   const updatedDate = updatedAt ? updatedAt.slice(0, 10) : priceDate
-  const valuation = readValuation(setDir)
-  return { slug, company, code, industry, stance, tone: stanceTone(stance), priceDate, updatedAt, updatedDate, finalPrice, priceUnit, marketCap, capUnit, thesis, pages, valuation }
+  const dossier = readDossier(setDir)
+  const valuation = dossier ? valuationView(dossier) : null
+  const copyMap = loadCardCopyMap()
+  const copyOverride = copyMap[slug] || null
+  const cardThesis =
+    String(dossier?.verdict?.card_thesis || '').trim() ||
+    metaCardThesis ||
+    String(copyOverride?.cardThesis || '').trim() ||
+    defaultCardThesis(dossier, thesis)
+  const anchors = dossier
+    ? Array.isArray(copyOverride?.anchors) && copyOverride.anchors.length === 3
+      ? copyOverride.anchors
+      : buildAutoAnchors(dossier, valuation)
+    : []
+  const hkCode = valuation?.dual?.hkCode || String(dossier?.identity?.hk_code || '').trim()
+  return {
+    slug,
+    company,
+    code,
+    hkCode,
+    industry,
+    stance,
+    tone: stanceTone(stance),
+    priceDate,
+    updatedAt,
+    updatedDate,
+    finalPrice,
+    priceUnit,
+    marketCap,
+    capUnit,
+    thesis,
+    cardThesis,
+    anchors,
+    pages,
+    valuation,
+  }
 }
 
 const sortKey = (r) => r.updatedAt || `${r.priceDate}T00:00:00+08:00`

@@ -1,23 +1,10 @@
 /**
  * 误君在脑海里放烟花 — 阅读骨架样式
- * 布局/质感：VitePress 三栏 + 周刊式阅读手法（磨砂顶栏、橙链、引用条、大纲高亮）
- * 字体：全量思源宋体 CN VF（~10MB，对齐参考周刊）+ FiraCode 自托管
- * 品牌独立：不包含评论/订阅/第三方周刊资产
+ * 色系：冷石纸 × 墨黛蓝（Architectural Cool Stone & Ink Slate）
+ * 字体：cn-font-split 分包思源宋体（/fonts/source-han-serif/result.css）+ FiraCode 自托管
  */
 
 /* ---------- Typography ---------- */
-
-@font-face {
-  font-family: "SourceHanSerifCN";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src:
-    local("Source Han Serif CN"),
-    local("Source Han Serif SC"),
-    local("Noto Serif SC"),
-    url("/fonts/SourceHanSerifCN-VF.woff2") format("woff2");
-}
 
 @font-face {
   font-family: "FiraCode";
@@ -30,34 +17,20 @@
     url("/fonts/FiraCode-VF.woff2") format("woff2");
 }
 
-/* 首页 Hero 仍可用轻量子集；正文已切全量思源时亦可回退到 SourceHanSerifCN */
-@font-face {
-  font-family: "NotoSerifSC-Hero";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/NotoSerifSC-Bold-hero.woff2") format("woff2");
-}
-
 /**
- * Colors — light blue / dark yellow brand pair
+ * Colors — Architectural Cool Stone & Ink Blue
  * -------------------------------------------------------------------------- */
 
 :root {
-  --vp-c-blue-1: #2949a4;
-  --vp-c-blue-2: #0749ff;
-  --vp-c-blue-3: #7494ec;
-  --vp-c-blue-soft: rgba(110, 156, 190, 0.14);
+  --vp-c-blue-1: #1d4ed8;
+  --vp-c-blue-2: #1e40af;
+  --vp-c-blue-3: #60a5fa;
+  --vp-c-blue-soft: rgba(29, 78, 216, 0.10);
 
-  --vp-c-yellow-1: #aa9100;
-  --vp-c-yellow-2: #d5b811;
-  --vp-c-yellow-3: #ecce23;
-  --vp-c-yellow-soft: rgba(186, 186, 186, 0.14);
-
-  --blog-link: #e66700;
-  --blog-link-visited: #c48a3a;
-  --blog-cat-invest: #2949a4;
-  --blog-cat-life: #0d7a5f;
+  --blog-link: #1d4ed8;
+  --blog-link-visited: #1e3a8a;
+  --blog-cat-invest: #1d4ed8;
+  --blog-cat-life: #0f766e;
 }
 
 :root {
@@ -66,27 +39,29 @@
   --vp-c-brand-3: var(--vp-c-blue-3);
   --vp-c-brand-soft: var(--vp-c-blue-soft);
 
-  /* 与参考周刊一致：全站正文/标题用思源宋体 CN VF */
   --vp-font-family-base:
-    "SourceHanSerifCN", "Source Han Serif SC", "Noto Serif SC", "Songti SC",
-    "STSong", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
-    "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
   --vp-font-family-mono:
-    "FiraCode", "Fira Code", "Cascadia Code", "JetBrains Mono", "SF Mono",
-    Consolas, "Liberation Mono", monospace;
+    "FiraCode", "Fira Code", "JetBrains Mono", "Cascadia Mono",
+    SFMono-Regular, Consolas, monospace;
 }
 
 .dark {
-  --vp-c-bg: #1c1b1f;
-  --vp-c-bg-alt: #18171b;
-  --vp-c-bg-soft: #252429;
-  --vp-c-bg-elv: #232227;
-  --vp-c-brand-1: var(--vp-c-yellow-1);
-  --vp-c-brand-2: var(--vp-c-yellow-2);
-  --vp-c-brand-3: var(--vp-c-yellow-3);
-  --vp-c-brand-soft: var(--vp-c-yellow-soft);
-  --blog-cat-invest: #8aa4f0;
-  --blog-cat-life: #4ec9a8;
+  --vp-c-bg: #131720;
+  --vp-c-bg-alt: #0f131b;
+  --vp-c-bg-soft: #1b2230;
+  --vp-c-bg-elv: #19202d;
+  --vp-c-divider: #283244;
+  --vp-c-border: #334155;
+  --vp-c-brand-1: #60a5fa;
+  --vp-c-brand-2: #93c5fd;
+  --vp-c-brand-3: #3b82f6;
+  --vp-c-brand-soft: rgba(96, 165, 250, 0.14);
+  --blog-link: #60a5fa;
+  --blog-link-visited: #93c5fd;
+  --blog-cat-invest: #60a5fa;
+  --blog-cat-life: #34d399;
 }
 
 /* 顶栏未配置社交链接时，隐藏主题切换按钮右侧多余的 1px 竖线 */
@@ -371,17 +346,27 @@
 .vp-doc {
   font-size: 16px;
   line-height: 1.84;
+  font-kerning: normal;
+  hanging-punctuation: allow-end;
+  text-spacing-trim: space-all;
 }
 
 .vp-doc h1,
 .vp-doc h2,
 .vp-doc h3 {
-  font-family: var(--font-serif, inherit);
-  font-weight: 500;
+  font-family: var(--font-serif, "SourceHanSerifCN", "Noto Serif SC", serif);
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
-.vp-doc p {
-  margin: 1em 0;
+/* 抬高特异性，压过 VitePress 默认主题 .vp-doc p { line-height: 28px } */
+.VPDoc .vp-doc p {
+  margin: 1.05em 0;
+  line-height: 1.84;
+}
+
+.VPDoc .vp-doc li {
+  line-height: 1.8;
 }
 
 .vp-doc h2 {
@@ -3451,62 +3436,69 @@
   }
 }
 
-/* ===== 首页 C 版（头条式）：页头、研报区、视频区，挂在 .research-desk 页面类下 ===== */
-/* 研报区色彩变量：研报变量只注入在浅色模式，暗色给显式值 */
+/* ===== 首页与研报台：冷石纸 × 墨黛蓝（Architectural Cool Stone & Ink Blue） ===== */
 .research-desk {
-  --desk-bear-fg: var(--primary, #991b1b);
-  --desk-bear-bg: var(--primary-soft, #fef2f2);
-  --desk-bear-line: var(--primary-border, #fecaca);
-  --desk-bull-fg: #065f46;
+  --desk-bear-fg: #b91c1c;
+  --desk-bear-bg: #fef2f2;
+  --desk-bear-line: #fecaca;
+  --desk-bull-fg: #047857;
   --desk-bull-bg: #ecfdf5;
   --desk-bull-line: #a7f3d0;
-  --desk-neutral-fg: var(--slate, #475569);
-  --desk-neutral-bg: var(--slate-soft, #f1f5f9);
-  --desk-neutral-line: var(--slate-border, #cbd5e1);
-  --desk-amber-fg: var(--amber, #b45309);
-  --desk-amber-bg: var(--amber-soft, #fffbeb);
-  --desk-amber-line: var(--amber-border, #fde68a);
-  --desk-card-bg: var(--vp-c-bg-elv, #ffffff);
-  --desk-card-head: #fcfcfb;
-  --desk-card-side: #fdfdfc;
-  --desk-card-foot: #f8f7f4;
-  --desk-card-line: var(--vp-c-divider, #e4e4e7);
-  --desk-card-line-soft: #efede8;
-  --desk-toc-hover: #f2efe9;
-  --desk-judge-fg: var(--fg-secondary, #3f3f46);
-  --desk-val-bg: #faf8f4;
+  --desk-neutral-fg: #334155;
+  --desk-neutral-bg: #f1f5f9;
+  --desk-neutral-line: #cbd5e1;
+  --desk-amber-fg: #334155;
+  --desk-amber-bg: #edf2f7;
+  --desk-amber-line: #cbd5e1;
+  --desk-card-bg: #ffffff;
+  --desk-card-head: #f8fafc;
+  --desk-card-side: #f8fafc;
+  --desk-card-foot: #f4f6f9;
+  --desk-card-line: #dce3ec;
+  --desk-card-line-soft: #e6ebf2;
+  --desk-toc-hover: #eaf0f8;
+  --desk-judge-fg: #0f172a;
+  --desk-val-bg: #f8fafc;
   --desk-tier-bg: #ffffff;
-  --desk-tier-hit-bg: #fffbeb;
-  --desk-tier-hit-line: #d97706;
-  --desk-ruler-line: #e5dfd5;
+  --desk-tier-hit-bg: #f0f6ff;
+  --desk-tier-hit-line: #2563eb;
+  --desk-ruler-line: #dbe3ee;
+  --desk-likely-bg: rgba(37, 99, 235, 0.14);
+  --desk-likely-line: #2563eb;
+  --desk-best-bg: rgba(100, 116, 139, 0.14);
+  --desk-best-line: #64748b;
 }
 
 .dark .research-desk {
-  --desk-bear-fg: var(--vp-c-brand-1, #e58686);
-  --desk-bear-bg: rgba(220, 38, 38, 0.14);
-  --desk-bear-line: rgba(248, 113, 113, 0.35);
-  --desk-bull-fg: #6ee7b7;
+  --desk-bear-fg: #f87171;
+  --desk-bear-bg: rgba(239, 68, 68, 0.14);
+  --desk-bear-line: rgba(248, 113, 113, 0.34);
+  --desk-bull-fg: #34d399;
   --desk-bull-bg: rgba(16, 185, 129, 0.12);
-  --desk-bull-line: rgba(52, 211, 153, 0.35);
+  --desk-bull-line: rgba(52, 211, 153, 0.34);
   --desk-neutral-fg: #cbd5e1;
   --desk-neutral-bg: rgba(148, 163, 184, 0.12);
-  --desk-neutral-line: rgba(148, 163, 184, 0.35);
-  --desk-amber-fg: #fcd34d;
-  --desk-amber-bg: rgba(245, 158, 11, 0.12);
-  --desk-amber-line: rgba(252, 211, 77, 0.35);
-  --desk-card-bg: #222126;
-  --desk-card-head: #27262c;
-  --desk-card-side: #25242a;
-  --desk-card-foot: #28272e;
-  --desk-card-line: #3e3d45;
-  --desk-card-line-soft: #313038;
-  --desk-toc-hover: #33323b;
-  --desk-judge-fg: rgba(255, 255, 245, 0.88);
-  --desk-val-bg: #1e1d23;
-  --desk-tier-bg: #26252b;
-  --desk-tier-hit-bg: rgba(245, 158, 11, 0.10);
-  --desk-tier-hit-line: rgba(252, 211, 77, 0.55);
-  --desk-ruler-line: #3e3d45;
+  --desk-neutral-line: rgba(148, 163, 184, 0.30);
+  --desk-amber-fg: #cbd5e1;
+  --desk-amber-bg: rgba(148, 163, 184, 0.12);
+  --desk-amber-line: rgba(148, 163, 184, 0.28);
+  --desk-card-bg: #19202d;
+  --desk-card-head: #1e2736;
+  --desk-card-side: #1d2534;
+  --desk-card-foot: #161c27;
+  --desk-card-line: #2b3648;
+  --desk-card-line-soft: #232d3d;
+  --desk-toc-hover: #253044;
+  --desk-judge-fg: #f1f5f9;
+  --desk-val-bg: #161c27;
+  --desk-tier-bg: #1c2433;
+  --desk-tier-hit-bg: rgba(59, 130, 246, 0.14);
+  --desk-tier-hit-line: #60a5fa;
+  --desk-ruler-line: #2d3a4f;
+  --desk-likely-bg: rgba(96, 165, 250, 0.22);
+  --desk-likely-line: #60a5fa;
+  --desk-best-bg: rgba(148, 163, 184, 0.18);
+  --desk-best-line: #94a3b8;
 }
 
 /* 版心：1160px 含左右各 40px 内边距（≤760px 为 20px），内容 1080px；--content-max 不改，归档仍为 900 */
@@ -3529,7 +3521,7 @@
   margin-right: auto;
 }
 
-/* 首页刊头：全宽柔炭暖灰背板，内层 .hero 承接 1080 版心；底线随品牌色明暗一致 */
+/* 首页刊头：保持原有柔炭暖灰背板、烟花暖金高亮与深红底线 */
 .research-desk .site-masthead {
   box-sizing: border-box;
   width: 100%;
@@ -3538,7 +3530,7 @@
   padding: 0;
   overflow: hidden;
   background: linear-gradient(125deg, #2b292d 0%, #343238 55%, #3d3a40 100%);
-  border-bottom: 3px solid var(--vp-c-brand-1, #991b1b);
+  border-bottom: 3px solid #991b1b;
   color: #fafaf9;
 }
 
@@ -3571,7 +3563,7 @@
 .research-desk .site-masthead .art-stage {
   position: absolute;
   left: -16px;
-  bottom: -31px;           /* 图底 7.5% 是透明留白，下移后手臂刚好落在红线上 */
+  bottom: -31px;
   width: 416px;
   height: 416px;
   isolation: isolate;
@@ -3657,7 +3649,7 @@
   .research-desk .site-masthead h1 { font-size: 42px; }
 }
 
-/* 竖排：文字在上，烟花在下，居中偏左平衡构图，手臂落在红线上 */
+/* 竖排：文字在上，烟花在下，居中偏左平衡构图 */
 @media (max-width: 899px) {
   .research-desk .site-masthead .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .research-desk .site-masthead .hero-text { grid-column: 1; grid-row: 1; padding: 36px 0 4px; }
@@ -3673,7 +3665,7 @@
   .research-desk .site-masthead .hero { width: calc(100% - 40px); }
 }
 
-/* 首页专属（只挂 .home-masthead）：顶栏与刊头同一块柔炭，靠重定义 token 让站名、链接、搜索、汉堡、移动菜单一起跟上 */
+/* 首页专属（只挂 .home-masthead）：顶栏与刊头保持原有柔炭与微金 */
 .Layout.home-masthead .VPNav {
   --vp-c-bg: #2c2a2e;
   --vp-c-bg-alt: #343238;
@@ -3690,24 +3682,19 @@
   --vp-c-brand-3: #fde68a;
   --vp-nav-bg-color: #2c2a2e;
   --vp-nav-screen-bg-color: #2c2a2e;
-  /* 明暗开关圆钮用 neutral-inverse（浅色模式默认白），图标是浅色 text-2 会白上白；统一成暗钮，与暗色模式一致 */
   --vp-c-neutral-inverse: #1c1b1e;
-  /* :442 的 .VPNav a:link { color: inherit } 让链接继承祖先字色、绕过 token；这里给 .VPNav 本身定浅色（取样张 #d4d4d8） */
   color: var(--vp-c-text-2);
 }
-/* 移动菜单面板链接字号大、要更亮（定稿 V11：亮度 > 0.7） */
 .Layout.home-masthead .VPNavScreen {
   color: var(--vp-c-text-1);
 }
 
-/* 压过 :102 / :108 的毛玻璃（均为 (0,3,0)/(0,4,0) + !important）：首页顶栏实色、不透底 */
 .Layout.home-masthead .VPNav .content .content-body {
   background-color: #2c2a2e !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
-/* 当前项：白字 + 只盖住文字宽度的微金下划线（VPNavBarMenuLink 左右 padding 各 12px，已核对） */
 .Layout.home-masthead .VPNavBarMenuLink.active {
   color: #ffffff;
   background: linear-gradient(#fde68a, #fde68a) no-repeat center bottom / calc(100% - 24px) 2px;
@@ -3729,7 +3716,7 @@
   padding: 0 0 12px;
   border: 0;
   font: 600 24px var(--font-serif, serif);
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
 }
 
 .research-desk .sec-head .count {
@@ -3766,7 +3753,7 @@
 }
 
 .dark .research-desk .filters .label {
-  color: rgba(235, 235, 245, 0.56);
+  color: rgba(203, 213, 225, 0.56);
 }
 
 .research-desk .filters button {
@@ -3801,7 +3788,7 @@
   outline-offset: 2px;
 }
 
-/* 研报卡：/ 与 /投资/ 共用；视觉基准 scratch/style-prototype/entry-opt-1-card.html */
+/* 研报卡：通栏对称简报 + 第一性宽轨估值条 */
 .research-desk .research-desk__list {
   display: flex;
   flex-direction: column;
@@ -3812,20 +3799,22 @@
 .research-desk .research-desk__entry {
   --card-tone: var(--desk-neutral-fg);
   overflow: hidden;
+  border-radius: 6px;
   background: var(--desk-card-bg);
   border: 1px solid var(--desk-card-line);
-  border-top: 2px solid var(--card-tone);
+  border-top: 2.5px solid var(--card-tone);
+  box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.08);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .research-desk .research-desk__entry:hover {
-  border-color: var(--vp-c-border, #d4d4d8);
+  border-color: var(--vp-c-border, #cbd5e1);
   border-top-color: var(--card-tone);
-  box-shadow: 0 8px 24px -16px rgba(24, 24, 27, 0.16);
+  box-shadow: 0 10px 26px -16px rgba(15, 23, 42, 0.16);
 }
 .dark .research-desk .research-desk__entry:hover {
-  border-color: #52515c;
+  border-color: #475569;
   border-top-color: var(--card-tone);
-  box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.5);
 }
 .research-desk .research-desk__entry.is-bear { --card-tone: var(--desk-bear-fg); }
 .research-desk .research-desk__entry.is-bull { --card-tone: var(--desk-bull-fg); }
@@ -3837,7 +3826,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
-  padding: 13px 28px;
+  padding: 11px 28px;
   border-bottom: 1px solid var(--desk-card-line-soft);
   background: var(--desk-card-head);
 }
@@ -3851,7 +3840,7 @@
   color: var(--vp-c-text-3);
 }
 .dark .research-desk .research-desk__meta {
-  color: rgba(235, 235, 245, 0.64);
+  color: rgba(203, 213, 225, 0.68);
 }
 .research-desk .research-desk__meta .sep { margin-right: 10px; color: var(--desk-card-line); }
 .research-desk .research-desk__meta .date { white-space: nowrap; }
@@ -3860,71 +3849,77 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 行业标签：浅琥珀方签（选择器特异性与旧规则相同，压得过 .vp-doc a） */
+/* 行业标签：冷石板方签（零浅黄） */
 .research-desk .research-desk__meta a.ind,
 .research-desk .research-desk__meta a.ind:visited {
   display: inline-block;
   padding: 1px 9px;
   border: 1px solid var(--desk-amber-line);
-  border-radius: 0;
+  border-radius: 4px;
   background: var(--desk-amber-bg);
   font-size: 12px;
-  line-height: 1.75;
+  font-weight: 500;
+  line-height: 1.7;
   color: var(--desk-amber-fg);
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .research-desk .research-desk__meta a.ind:hover {
-  border-color: var(--desk-amber-fg);
-  background: var(--desk-amber-line);
-  color: var(--desk-amber-fg);
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
 }
 
-/* 立场：方形徽章 + 6px 实心方点 */
+/* 立场徽章 */
 .research-desk .research-desk__entry .stance {
   --tone-fg: var(--desk-neutral-fg);
   --tone-bg: var(--desk-neutral-bg);
   --tone-line: var(--desk-neutral-line);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   max-width: 100%;
   margin: 0;
-  padding: 3px 10px;
+  padding: 2px 10px;
   border: 1px solid var(--tone-line);
-  border-radius: 0;
+  border-radius: 4px;
   background: var(--tone-bg);
   color: var(--tone-fg);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.6;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
 }
 .research-desk .research-desk__entry .stance--bear { --tone-fg: var(--desk-bear-fg); --tone-bg: var(--desk-bear-bg); --tone-line: var(--desk-bear-line); }
 .research-desk .research-desk__entry .stance--bull { --tone-fg: var(--desk-bull-fg); --tone-bg: var(--desk-bull-bg); --tone-line: var(--desk-bull-line); }
-.research-desk .research-desk__entry .stance .dot { flex: none; width: 6px; height: 6px; background: currentColor; }
+.research-desk .research-desk__entry .stance .dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
-/* 中段：左判断 + 右参数（整块可点进研报） */
+/* 中段：通栏结构化简报（整块可点进研报） */
 .research-desk .research-desk__body {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 248px;
-}
-.research-desk .research-desk__main {
-  min-width: 0;
-  padding: 26px 32px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 28px 22px;
 }
 .research-desk .research-desk__title {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 14px;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+.research-desk .research-desk__title-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
 }
 .research-desk .research-desk__entry h3 {
   position: static;
   margin: 0;
   padding: 0;
   border: 0;
-  font: 600 32px/1.2 var(--font-serif, serif);
+  font: 700 28px/1.22 var(--font-serif, serif);
   letter-spacing: 0.01em;
 }
 .research-desk .research-desk__entry h3 a,
@@ -3940,77 +3935,127 @@
 }
 .research-desk .research-desk__body:hover h3 a { color: var(--vp-c-brand-1); }
 .research-desk .research-desk__title .code {
-  font: 400 13.5px/1.6 var(--font-mono, monospace);
-  letter-spacing: 0.05em;
+  font: 400 13px/1.6 var(--font-mono, monospace);
+  letter-spacing: 0.03em;
   color: var(--vp-c-text-3);
 }
 .research-desk .research-desk__title .read-cue {
-  margin-left: auto;
-  font-size: 12.5px;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.6;
   color: var(--vp-c-brand-1);
-  opacity: 0;
-  transform: translateX(-4px);
+  opacity: 0.78;
   transition: opacity 0.18s, transform 0.18s;
 }
 .research-desk .research-desk__body:hover .read-cue,
 .research-desk .research-desk__body:focus-within .read-cue {
   opacity: 1;
-  transform: translateX(0);
-}
-.research-desk .research-desk__entry .judge {
-  max-width: 38em;
-  margin: 14px 0 0;
-  font: 400 17.5px/1.75 var(--font-serif, serif);
-  color: var(--desk-judge-fg);
+  transform: translateX(3px);
 }
 
-.research-desk .research-desk__metrics {
+/* 严格对称参数带（4 格 / 2 格） */
+.research-desk .research-desk__stats {
+  display: grid;
+  margin: 0;
+  border: 1px solid var(--desk-card-line-soft);
+  border-radius: 6px;
+  background: var(--desk-card-side);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.research-desk .research-desk__stats.is-4col {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.research-desk .research-desk__stats.is-2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.research-desk .research-desk__stats .stat-cell {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  margin: 0;
-  padding: 24px 28px;
-  border-left: 1px solid var(--desk-card-line-soft);
-  background: var(--desk-card-side);
+  gap: 3px;
+  padding: 11px 16px;
+  border-right: 1px solid var(--desk-card-line-soft);
+  min-width: 0;
 }
-.research-desk .research-desk__metrics .metric { display: flex; flex-direction: column; gap: 2px; }
-.research-desk .research-desk__metrics .metric + .metric {
-  padding-top: 14px;
-  border-top: 1px dashed var(--desk-card-line);
+.research-desk .research-desk__stats .stat-cell:last-child {
+  border-right: 0;
 }
-.research-desk .research-desk__metrics dt {
+.research-desk .research-desk__stats dt {
   font-size: 11.5px;
-  line-height: 1.6;
-  letter-spacing: 0.04em;
+  line-height: 1.4;
   color: var(--vp-c-text-3);
+  white-space: nowrap;
 }
-.research-desk .research-desk__metrics dd {
+.research-desk .research-desk__stats dd {
   margin: 0;
-  font: 600 21px/1.25 var(--font-mono, monospace);
-  font-variant-numeric: tabular-nums;
+  font: 700 18px/1.25 var(--font-mono, monospace);
   font-feature-settings: "tnum" 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
+  white-space: nowrap;
 }
-.research-desk .research-desk__metrics dd small {
-  margin-left: 4px;
-  font: 400 12.5px var(--font-sans, sans-serif);
+.research-desk .research-desk__stats dd small {
+  margin-left: 3px;
+  font: 500 12px var(--font-sans, sans-serif);
   letter-spacing: 0;
   color: var(--vp-c-text-3);
 }
-.research-desk .research-desk__metrics .sub-line {
-  padding-top: 10px;
-  border-top: 1px dashed var(--desk-card-line);
-  font-size: 12px;
-  line-height: 1.6;
+.research-desk .research-desk__stats dd.is-premium { color: var(--desk-bear-fg); }
+.research-desk .research-desk__stats dd.is-discount { color: var(--desk-bull-fg); }
+.research-desk .research-desk__stats .stat-sub {
+  font: 400 11.5px/1.45 var(--font-mono, monospace);
   color: var(--vp-c-text-3);
-  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.research-desk .research-desk__metrics .sub-line b { color: var(--vp-c-text-2); font-weight: 600; }
+
+/* 凝练的一句核心陈述（清晰无衬线体，与研报正文气质统一） */
+.research-desk .research-desk__entry .judge {
+  margin: 0;
+  max-width: none;
+  font: 500 15.5px/1.72 var(--font-sans, sans-serif);
+  letter-spacing: 0.005em;
+  color: var(--desk-judge-fg);
+}
+
+/* 严格对称 3 列结构锚点（等宽等高、统一无色差细线分隔） */
+.research-desk .research-desk__anchors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: 14px;
+  border-top: 1px solid var(--desk-card-line-soft);
+}
+.research-desk .research-desk__anchors .anchor-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 18px;
+  border-right: 1px solid var(--desk-card-line-soft);
+  min-width: 0;
+}
+.research-desk .research-desk__anchors .anchor-col:first-child { padding-left: 0; }
+.research-desk .research-desk__anchors .anchor-col:last-child { padding-right: 0; border-right: 0; }
+.research-desk .research-desk__anchors .anchor-k {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--vp-c-text-3);
+}
+.research-desk .research-desk__anchors .anchor-v {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+  color: var(--vp-c-text-1);
+}
+.research-desk .research-desk__anchors .anchor-d {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+/* 第一性估值区：标注式标尺 + 4 列宽轨横向条 */
 .research-desk .research-desk__val {
-  padding: 14px 28px 18px;
+  padding: 16px 28px 20px;
   border-top: 1px solid var(--desk-card-line-soft);
   background: var(--desk-val-bg);
   font-variant-numeric: tabular-nums;
@@ -4021,54 +4066,172 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 6px 16px;
-  margin-bottom: 10px;
-  font-size: 12.5px;
+  margin-bottom: 12px;
+  font-size: 13px;
   color: var(--vp-c-text-2);
 }
-.research-desk .val-head .meta-r { color: var(--vp-c-text-3); font-size: 12px; }
-.research-desk .val-ruler { position: relative; height: 18px; margin: 2px 2px 12px; }
+.research-desk .val-head .meta-r {
+  color: var(--vp-c-text-3);
+  font: 12px/1.5 var(--font-mono, monospace);
+}
+
+/* 标注式标尺盒 */
+.research-desk .val-ruler-box {
+  margin-bottom: 14px;
+  padding: 10px 18px 9px;
+  background: var(--desk-tier-bg);
+  border: 1px solid var(--desk-card-line-soft);
+  border-radius: 6px;
+}
+.research-desk .val-ruler-top {
+  position: relative;
+  height: 18px;
+  margin-bottom: 3px;
+}
+.research-desk .val-ruler-top .r-tag {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 650 11.5px/1.4 var(--font-mono, monospace);
+  color: var(--vp-c-brand-1);
+}
+.research-desk .val-ruler-top .r-tag.is-bear { color: var(--desk-bear-fg); }
+.research-desk .val-ruler-top .r-tag.is-hk { color: var(--vp-c-text-3); font-weight: 600; }
+
+.research-desk .val-ruler { position: relative; height: 16px; }
 .research-desk .val-ruler .line {
-  position: absolute; top: 7px; left: 0; right: 0; height: 4px;
-  background: var(--desk-ruler-line); border-radius: 2px;
+  position: absolute; top: 6px; left: 0; right: 0; height: 4px;
+  background: var(--desk-ruler-line); border-radius: 999px;
 }
 .research-desk .val-ruler .b-likely,
 .research-desk .val-ruler .b-best {
-  position: absolute; top: 3px; height: 12px; border-radius: 2px; border-width: 1.5px; border-style: solid;
+  position: absolute; top: 2px; height: 12px; border-radius: 3px; border-width: 1.5px; border-style: solid;
 }
-.research-desk .val-ruler .b-likely { background: rgba(217, 119, 6, 0.24); border-color: #d97706; }
-.research-desk .val-ruler .b-best { background: rgba(120, 113, 108, 0.16); border-color: #78716c; }
-.research-desk .val-ruler .d-floor {
-  position: absolute; top: 4px; width: 10px; height: 10px; margin-left: -5px;
-  border-radius: 50%; background: #71717a; border: 2px solid var(--desk-val-bg);
+.research-desk .val-ruler .b-likely { background: var(--desk-likely-bg); border-color: var(--desk-likely-line); }
+.research-desk .val-ruler .b-best { background: var(--desk-best-bg); border-color: var(--desk-best-line); }
+.research-desk .val-ruler .d-floor,
+.research-desk .val-ruler .d-likely,
+.research-desk .val-ruler .d-best {
+  position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px;
+  border-radius: 50%; border: 2px solid var(--desk-tier-bg);
+}
+.research-desk .val-ruler .d-floor { background: #64748b; }
+.research-desk .val-ruler .d-likely { background: var(--desk-likely-line); }
+.research-desk .val-ruler .d-best { background: #475569; }
+.research-desk .val-ruler .p-hk {
+  position: absolute; top: 1px; width: 2px; height: 14px; margin-left: -1px;
+  background: #64748b; border-radius: 1px;
 }
 .research-desk .val-ruler .p-now {
-  position: absolute; top: 0; width: 3px; height: 18px; margin-left: -1.5px;
-  background: var(--vp-c-brand-1); border-radius: 1.5px;
+  position: absolute; top: -1px; width: 3px; height: 18px; margin-left: -1.5px;
+  background: var(--vp-c-brand-1); border-radius: 2px;
 }
-.research-desk .val-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.research-desk .val-tier { background: var(--desk-tier-bg); border: 1px solid var(--desk-card-line-soft); padding: 11px 14px; }
-.research-desk .val-tier.is-hit { background: var(--desk-tier-hit-bg); border-color: var(--desk-tier-hit-line); }
-.research-desk .val-tier__top {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 4px; font-size: 11.5px; color: var(--vp-c-text-3);
-}
-.research-desk .val-tier__top b { font-size: 12.5px; color: var(--vp-c-text-1); }
-.research-desk .val-hit-pill {
-  font-size: 10.5px; font-weight: 700; color: #92400e; background: #fde68a; padding: 0 6px; border-radius: 2px;
-}
-.research-desk .val-tier__profit {
-  font: 700 17px/1.3 var(--font-mono, monospace); color: var(--vp-c-text-1);
-  padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px dashed var(--desk-card-line);
-}
-.research-desk .val-tier__profit small { margin-left: 3px; font: 400 11.5px var(--font-sans, sans-serif); color: var(--vp-c-text-3); }
-.research-desk .val-row {
-  display: flex; justify-content: space-between; align-items: baseline;
-  font-size: 12px; line-height: 1.75; color: var(--vp-c-text-3);
-}
-.research-desk .val-row .v { font-family: var(--font-mono, monospace); font-weight: 600; color: var(--vp-c-text-1); }
-.research-desk .val-row.is-ret .v { color: var(--vp-c-brand-1); }
+.research-desk .val-ruler .p-now.is-bear { background: var(--desk-bear-fg); }
 
-/* 底栏目录：按页数等分；每格画上线和右线，容器右移 1px 由卡片 overflow 裁掉最右一条，换行后线条照样成立 */
+.research-desk .val-ruler-bot {
+  position: relative;
+  height: 17px;
+  margin-top: 5px;
+}
+.research-desk .val-ruler-bot span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 11px/1.4 var(--font-mono, monospace);
+  color: var(--vp-c-text-3);
+}
+
+/* 4 列宽轨横向条（方案 B） */
+.research-desk .val-strip-head {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1.15fr) minmax(0, 1.15fr) 168px;
+  gap: 12px;
+  padding: 0 18px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--vp-c-text-3);
+}
+.research-desk .val-strip-head span:nth-child(2),
+.research-desk .val-strip-head span:nth-child(3),
+.research-desk .val-strip-head span:nth-child(4) { text-align: right; }
+
+.research-desk .val-strips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.research-desk .val-strip {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1.15fr) minmax(0, 1.15fr) 168px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--desk-tier-bg);
+  border: 1px solid var(--desk-card-line-soft);
+  border-radius: 6px;
+}
+.research-desk .val-strip.is-hit {
+  background: var(--desk-tier-hit-bg);
+  border-color: var(--desk-tier-hit-line);
+  box-shadow: inset 3px 0 0 var(--desk-tier-hit-line);
+}
+.research-desk .vs-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.research-desk .vs-tier b {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--vp-c-text-1);
+}
+.research-desk .vs-tier span {
+  font: 11.5px/1.45 var(--font-mono, monospace);
+  color: var(--vp-c-text-3);
+}
+.research-desk .vs-tier .val-hit-pill {
+  display: inline-block;
+  width: fit-content;
+  padding: 0 7px;
+  border-radius: 3px;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #ffffff;
+  background: var(--desk-tier-hit-line);
+}
+.research-desk .vs-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+  min-width: 0;
+}
+.research-desk .vs-col b {
+  font: 700 15.5px/1.3 var(--font-mono, monospace);
+  color: var(--vp-c-text-1);
+  white-space: nowrap;
+}
+.research-desk .vs-col b small {
+  margin-left: 3px;
+  font: 500 11.5px var(--font-sans, sans-serif);
+  color: var(--vp-c-text-3);
+}
+.research-desk .vs-col span {
+  font: 11.5px/1.45 var(--font-mono, monospace);
+  color: var(--vp-c-text-3);
+  white-space: nowrap;
+}
+.research-desk .vs-col.is-ret b {
+  font-size: 16px;
+  color: var(--vp-c-brand-1);
+}
+.research-desk .vs-col.is-ret.is-low b {
+  color: var(--desk-bear-fg);
+}
+
+/* 底栏目录：按页数等分 */
 .research-desk .research-desk__toc {
   display: grid;
   grid-template-columns: repeat(var(--toc-cols, 6), minmax(0, 1fr));
@@ -4093,7 +4256,7 @@
 .research-desk .research-desk__toc a span {
   margin-right: 6px;
   font: 11px var(--font-mono, monospace);
-  color: var(--desk-amber-fg);
+  color: var(--vp-c-brand-1);
   opacity: 0.82;
 }
 .research-desk .research-desk__toc a:hover {
@@ -4101,9 +4264,14 @@
   color: var(--vp-c-brand-1);
 }
 
-/* 平板：目录 3 列 */
+/* 平板：目录 3 列、宽轨列宽微调防止表头折行 */
 @media (max-width: 1023px) {
   .research-desk .research-desk__toc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .research-desk .val-strip-head,
+  .research-desk .val-strip {
+    grid-template-columns: 126px minmax(0, 1fr) minmax(0, 1fr) 156px;
+    gap: 8px;
+  }
 }
 
 .research-desk .video-shelf .facts,
@@ -4161,9 +4329,11 @@
   display: grid;
   grid-template-columns: 356px minmax(0, 1fr);
   overflow: hidden;
+  border-radius: 6px;
   background: var(--desk-card-bg);
   border: 1px solid var(--desk-card-line);
-  border-top: 2px solid var(--vp-c-text-1);
+  border-top: 2.5px solid var(--vp-c-brand-1);
+  box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.08);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -4216,10 +4386,11 @@
   display: inline-block;
   padding: 1px 9px;
   border: 1px solid var(--desk-amber-line);
-  border-radius: 0;
+  border-radius: 4px;
   background: var(--desk-amber-bg);
   font-size: 12px;
-  line-height: 1.75;
+  font-weight: 500;
+  line-height: 1.7;
   color: var(--desk-amber-fg);
 }
 
@@ -4436,28 +4607,47 @@
   .research-desk .research-desk__head { padding: 11px 16px; }
   .research-desk .research-desk__meta { gap: 4px 12px; }
   .research-desk .research-desk__meta .sep { display: none; }
-  .research-desk .research-desk__body { grid-template-columns: minmax(0, 1fr); }
-  .research-desk .research-desk__main { padding: 20px 16px 18px; }
+  .research-desk .research-desk__body { padding: 18px 16px 16px; gap: 14px; }
   .research-desk .research-desk__title .read-cue { display: none; }
-  .research-desk .research-desk__entry h3 { font-size: 28px; }
-  .research-desk .research-desk__entry .judge { font-size: 16.5px; }
-  .research-desk .research-desk__metrics {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
-    padding: 0;
-    border-left: 0;
-    border-top: 1px solid var(--desk-card-line-soft);
+  .research-desk .research-desk__entry h3 { font-size: 24px; }
+  .research-desk .research-desk__entry .judge { font-size: 15px; }
+  .research-desk .research-desk__stats.is-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .research-desk .research-desk__stats .stat-cell {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--desk-card-line-soft);
   }
-  .research-desk .research-desk__metrics .metric { padding: 14px 16px; }
-  .research-desk .research-desk__metrics .metric + .metric {
-    padding-top: 14px;
-    border-top: 0;
-    border-left: 1px dashed var(--desk-card-line);
-  }
-  .research-desk .research-desk__metrics .sub-line { grid-column: 1 / -1; margin: 0 16px 14px; }
+  .research-desk .research-desk__stats.is-4col .stat-cell:nth-child(2n) { border-right: 0; }
+  .research-desk .research-desk__stats.is-4col .stat-cell:nth-last-child(-n+2) { border-bottom: 0; }
+  .research-desk .research-desk__stats.is-2col .stat-cell { border-bottom: 0; }
+  .research-desk .research-desk__stats dd { font-size: 16px; }
+  .research-desk .research-desk__anchors { grid-template-columns: 1fr; gap: 10px; }
+  .research-desk .research-desk__anchors .anchor-col { padding: 0; border-right: 0; }
   .research-desk .research-desk__val { padding: 14px 16px 16px; }
-  .research-desk .val-grid { grid-template-columns: 1fr; }
+  .research-desk .val-ruler-box { padding: 9px 12px; }
+  .research-desk .val-ruler-top {
+    position: static;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 12px;
+    margin-bottom: 6px;
+  }
+  .research-desk .val-ruler-top .r-tag {
+    position: static;
+    transform: none;
+    left: auto !important;
+    font-size: 11px;
+  }
+  .research-desk .val-ruler-bot span { font-size: 10px; }
+  .research-desk .val-strip-head { display: none; }
+  .research-desk .val-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    padding: 12px 14px;
+  }
+  .research-desk .vs-col { text-align: left; }
+  .research-desk .vs-col:nth-child(2n) { text-align: right; }
   .research-desk .research-desk__toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .research-desk .research-desk__toc a { padding: 10px 12px; }
 

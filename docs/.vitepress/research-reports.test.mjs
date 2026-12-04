@@ -325,105 +325,126 @@ test('readReport 老布局：index.html 就是引言页', () => {
   }
 })
 
-test('valuationView 把 dossier 收成首页三档，缺资产时为空', () => {
+test('valuationView 把 dossier 收成第一性纯净永续 DCF 三档，缺资产时为空', () => {
   assert.equal(valuationView(null), null)
   assert.equal(valuationView({}), null)
   const view = valuationView({
+    identity: { hk_code: '03750.HK' },
     verdict: { rewrite_direction: '两边未分' },
     valuation_anchor: {
       price: { close_yuan: 218.8, market_cap_yi: 10124.42, pe_ttm: 11.54, pb: 2.62 },
       implied: {
         unified_r_pct: 10, horizon_years: 10, terminal_total_yi: 1217.93,
         cagr_total_pct: 6.56, cagr_main_pct: 6.96, e0_total_yi: 645.08,
+        excess_cash_yi: 1700.46,
       },
-      yields: { dividend_yield_pct: 3.5657, zero_growth_return_pct: 7.08 },
+      yields: { dividend_yield_pct: 3.5657, dividend_buyback_yield_pct: 4.0, zero_growth_return_pct: 7.08 },
       three_scenarios: {
         floor: {
           terminal_total_yi: 645.08, coord_price_yuan: 139.41, vs_price_pct: -36.28,
-          cagr_total_pct: 0, coord_pe_ttm: 7.35, coord_pb: 1.67,
-          terminal_price_yuan: 139.41, hold_irr_pct: 3.24,
+          cagr_total_pct: 0, implied_return_pct: 6.37,
         },
         likely: {
           terminal_total_yi_range: [1100, 1350],
           coord_price_yuan_range: [202.98, 236.29],
           cagr_total_pct_range: [5.48, 7.66],
           vs_price_pct_range: [-7.23, 7.99],
-          coord_pe_ttm_range: [10.71, 12.46],
-          coord_pb_range: [2.43, 2.83],
-          terminal_price_yuan_range: [237.72, 291.75],
-          hold_irr_pct_range: [8.89, 11.13],
+          implied_return_pct_range: [9.35, 10.68],
         },
         best: {
           terminal_total_yi_range: [1800, 2100],
           coord_price_yuan_range: [294.52, 332.47],
           cagr_total_pct_range: [10.81, 12.53],
           vs_price_pct_range: [34.61, 51.95],
-          coord_pe_ttm_range: [15.53, 17.54],
-          coord_pb_range: [3.53, 3.98],
-          terminal_price_yuan_range: [389, 453.83],
-          hold_irr_pct_range: [14.36, 16.13],
+          implied_return_pct_range: [12.72, 13.89],
         },
       },
     },
+    extras: [
+      { key: 'H股收盘价', value: 320.8 },
+      { key: 'AH折价', value: -20.37 },
+    ],
   })
-  assert.equal(view.tiers[0].rows[4][1], '3.24%')
+  assert.equal(view.tiers[0].returnPct, '6.37%')
+  assert.equal(view.tiers[0].posNote, '现价押其 1.89×')
+  assert.equal(view.tiers[0].vsPrice, '较现价 −36%')
   assert.equal(view.tiers[1].hit, true)
-  assert.equal(view.tiers[1].rows[2][1], '10.7–12.5× / 2.43–2.83×')
-  assert.equal(view.tiers[1].rows[4][1], '8.89%–11.13%')
-  assert.equal(view.tiers[0].aside, '较现价 −36%')
+  assert.equal(view.tiers[1].posNote, '现价落点')
+  assert.equal(view.tiers[1].coordPrice, '202.98–236.29 元')
+  assert.equal(view.tiers[1].returnPct, '9.35%–10.68%')
+  assert.equal(view.tiers[2].posNote, '现价押其 0.58–0.68×')
+  assert.equal(view.tiers[2].returnPct, '12.72%–13.89%')
   assert.equal(view.pe, '11.54×')
   assert.equal(view.rewrite, '两边未分')
+  assert.equal(view.dual.hkCode, '03750.HK')
+  assert.equal(view.dual.hkPrice, '320.80')
+  assert.equal(view.dual.hkMarketCap, '12,714.33')
+  assert.equal(view.dual.premiumText, '−20.37%')
+  assert.equal(view.ruler.likelyIsPoint, false)
+  assert.ok(view.ruler.hkPos > view.ruler.now)
 })
 
-test('valuationView 支持单点情景、等差爬坡与无 PE（仅 PB）', () => {
+test('valuationView 支持单点情景、等差爬坡、两地并列与无 PE（仅 PB）', () => {
   const view = valuationView({
-    verdict: { rewrite_direction: '负向证伪更近' },
+    identity: { hk_code: '06160.HK' },
+    verdict: {
+      rewrite_direction: '负向证伪更近',
+      one_line_summary: 'A 股现价回报 1.40% / 4.83% / 7.90%（港股 1.82% / 6.09% / 9.78%），股息率 0.00%。',
+    },
     valuation_anchor: {
       price: { close_yuan: 293.1, market_cap_yi: 4352.36, pe_ttm: null, pb: 11.02 },
       implied: {
         unified_r_pct: 10, horizon_years: 10, terminal_total_yi: 643.11,
         ramp_shape: 'arithmetic', multiple: 1.36, multiple_label: '极限',
         cagr_total_pct: null, cagr_main_pct: null, e0_total_yi: null,
+        q_primary: 1.0, excess_cash_yi: 309.32,
       },
       yields: { dividend_yield_pct: 0, zero_growth_return_pct: null },
       three_scenarios: {
         floor: {
           terminal_total_yi: 64.64, coord_price_yuan: 29.8, vs_price_pct: -89.83,
-          cagr_total_pct: null, coord_pe_ttm: null, coord_pb: 1.12,
-          terminal_price_yuan: 43.53, hold_irr_pct: -14.72,
+          cagr_total_pct: null, implied_return_pct: 1.4,
         },
         likely: {
           terminal_total_yi_range: [257.32, 257.32],
           coord_price_yuan_range: [117.5, 117.5],
           cagr_total_pct_range: [null, null],
           vs_price_pct_range: [-59.91, -59.91],
-          coord_pe_ttm_range: [null, null],
-          coord_pb_range: [4.42, 4.42],
-          terminal_price_yuan_range: [173.29, 173.29],
-          hold_irr_pct_range: [-0.95, -0.95],
+          implied_return_pct_range: [4.83, 4.83],
         },
         best: {
           terminal_total_yi_range: [472.24, 472.24],
           coord_price_yuan_range: [215.32, 215.32],
           cagr_total_pct_range: [null, null],
           vs_price_pct_range: [-26.54, -26.54],
-          coord_pe_ttm_range: [null, null],
-          coord_pb_range: [8.1, 8.1],
-          terminal_price_yuan_range: [318.02, 318.02],
-          hold_irr_pct_range: [6.1, 6.1],
+          implied_return_pct_range: [7.9, 7.9],
         },
       },
     },
+    extras: [
+      { key: '港股收盘价', value: 259.2 },
+      { key: '总市值_港', value: 3293.75 },
+      { key: 'A对港溢价', value: 32.14 },
+      { key: '押的含息_港_10', value: 486.48 },
+      { key: '理性_回报_港', value: 6.09 },
+      { key: '极限_回报_港', value: 9.78 },
+    ],
   })
   assert.equal(view.pe, '—')
   assert.equal(view.pb, '11.02×')
-  assert.equal(view.head, '10% 尺子现价押注：643.11 亿元（10 年从零等差爬坡 · 极限档 1.36×）')
+  assert.equal(view.head, '10% 统一尺子现价押注：A 股 643.11 亿元 · 港股 486.48 亿元（从零等差 10 年 · q=1.00）')
+  assert.equal(view.dual.hkMarketCap, '3,293.75')
+  assert.equal(view.dual.premiumText, '+32.14%')
+  assert.equal(view.ruler.likelyIsPoint, true)
+  assert.equal(view.ruler.bestIsPoint, true)
+  assert.equal(view.tiers[0].hkReturn, '港股 1.82%')
   assert.equal(view.tiers[1].profit, '257.32')
-  assert.equal(view.tiers[1].aside, '较现价 −60%')
-  assert.deepEqual(view.tiers[1].rows, [
-    ['今日 10% 坐标价', '117.50 元'],
-    ['今日 PB', '4.42×'],
-    ['10 年后价值价 (10×)', '173.29 元'],
-    ['现价持 10 年年化', '−0.95%'],
-  ])
+  assert.equal(view.tiers[1].profitSub, '从零等差 10 年')
+  assert.equal(view.tiers[1].posNote, '现价押其 2.50×')
+  assert.equal(view.tiers[1].coordPrice, '117.50 元')
+  assert.equal(view.tiers[1].vsPrice, '较现价 −60%')
+  assert.equal(view.tiers[1].returnPct, '4.83%')
+  assert.equal(view.tiers[1].hkReturn, '港股 6.09%')
+  assert.equal(view.tiers[2].returnPct, '7.90%')
+  assert.equal(view.tiers[2].hkReturn, '港股 9.78%')
 })

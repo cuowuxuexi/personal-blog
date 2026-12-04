@@ -11,7 +11,8 @@
 | `content-catalog-adapter.mjs` | 站点窄 adapter：recent 可见性 + `siteManagedPostsFromGlob`（无 fs） |
 | `managed-sidebar-fs.mjs` | Node-only：config 受管 sidebar 投影；勿进客户端 |
 | `standalone-html.mjs` | 开发/预览/构建直出 `public/html/` 与 `public/journey-guides/` 下的独立 HTML；投研档案根 `publicHref` 覆盖到对应标的 URL |
-| `research-reports.mjs` | Node-only：构建期从研报 `index.html` 与 `blog-meta.json` 提取 `/投资/` 入口元数据；缺字段即抛错 |
+| `research-reports.mjs` | Node-only：构建期从研报 `index.html`、`dossier.json`、`blog-meta.json` 与 `report-card-copy.json` 提取首页与 `/投资/` 入口结构化元数据与第一性永续 DCF 估值带；缺字段即抛错 |
+| `report-card-copy.json` | 首页研报卡的凝练一句陈述与对称 3 列结构锚点（按 slug 覆盖，不被 `land-report` 刷新覆盖） |
 | `research-reports.data.mjs` | VitePress 数据加载器，调用 `research-reports.mjs` 并监听研报文件 |
 | `research-reports.test.mjs` | 研报元数据提取、排序与样式变量测试 |
 | `videos.mjs` | Node-only：读取并校验 `docs/视频/videos.json`（`normalizeVideos` / `loadVideos`），补关联研报；不合规即抛错 |
@@ -71,4 +72,4 @@
 - 内容合同 / 最近更新 / 投影对等：`pnpm test:content`
 - 归一化定向测试：`node --test docs/.vitepress/normalize-math.test.mjs docs/.vitepress/normalize-weekly-headings.test.mjs`
 
-最后更新：2026-11-21
+最后更新：2026-12-04
