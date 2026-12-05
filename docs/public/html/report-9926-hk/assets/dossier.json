@@ -1,0 +1,917 @@
+{
+  "schema_version": "dossier.v2",
+  "generated_from": "R03_底表.json",
+  "identity": {
+    "code": "9926.HK",
+    "hk_code": "09926.HK",
+    "name": "康方生物",
+    "industry": "创新药与双抗研发",
+    "version": "v1",
+    "valuation_date": "2026-12-04",
+    "decided_date": "2026-12-04"
+  },
+  "verdict": {
+    "position_tag": "极限区",
+    "tolerance_tag": "容错薄",
+    "short_badge": "极限区 · 容错薄",
+    "rewrite_direction": "两边未分",
+    "allocation_note": "无",
+    "one_line_summary": "估值日 2026-12-04 纯港股收盘 86.85 港元（折人民币总市值 699.65 亿元），按统一 10% 尺子、从零等差爬坡 10 年、稳态现金转化主口径 1.00 及中报校准净现金 34.38 亿元永远不分反算，现价押十年后含息年利润 102.92 亿元（不含息纯生意 101.69 亿元），高于理性 64.71 亿元（坐标价 54.79 港元 / 现价回报 7.00%）达 59.1%，距极限 138.00 亿元（坐标价 116.28 港元 / 现价回报 12.39%）余 34.1%（分子开口），且无正利润底线（仅记海外归零国内保底参照 15.68 亿元 / 坐标价 13.65 港元 / 现价回报 2.06%，股息率 0.00%），定为极限区 · 容错薄，改写方向两边未分（永续读数隐含 2039–2041 年核心专利与提成到期后由后续管线接棒维持等额利润的条件）。",
+    "core_conflict": "现价 86.85 港元已押注依沃西海外过审并做成百亿美元级大单品以填补国内自营之上的主要利润缺口，但 2027 年上半年 HARMONi-3 鳞癌独立期中 OS、非鳞癌队列（约 1,000 例）PFS 及出血安全性明细与 FDA 沟通结果尚未揭晓；同时许可协议第 7.3.1 条单数低双位数提成、第 7.3.2 条「四者孰早」截断条款、BNT327 与 SSGJ-707 压窄后的商业先发窗口（均按竞品预计主完成日加 1 年推算：按 2027-11-30 上市 2.13–2.25 年、按 2027-07-01 年中上市 2.54–2.66 年、按 2028-07-01 等 OS 上市 1.54–1.66 年）及无正利润底线（海外归零国内保底参照仅 13.65 港元，占现价 15.72%）令容错极薄；近端另须在 2026 年报核验国内毛利率（2026H1 为 74.24%，含存货撇减压力模拟 70.73%）与烧钱稀释节奏。"
+  },
+  "hypothesis": {
+    "version": "H2",
+    "main_proposition": "按 2026-12-04 港股收盘 86.85 港元（全部股本 9.4114 亿股、汇率 0.85596、折人民币总市值 699.65 亿元）、统一 10% 回报尺子、从零等差爬坡 10 年、稳态现金转化主口径 1.00、中报校准净现金 34.38 亿元永远不分（年税后息 1.23 亿元）反算，现价押康方生物从 2025 年归母净利 −11.13 亿元（校准 −7.77 亿元）、2026H1 纯商业主业经营损益 −4.00 亿元、当期自由现金流 −1.05 亿元（计入股份支付后 −2.16 亿元）且海外商业提成为 0 的起点，十年后成长为每年稳定赚取含息利润 102.92 亿元（不含息纯生意 101.69 亿元，按 6.70 汇率合 15.4 亿美元，为极限档 0.75 倍）并在 2036 年及 2039–2041 年专利与提成到期后靠后续管线接棒守住的全球创新药企。放回双腿算式，现价要求国内自营十年后逼近上沿（约 150–180 亿元、净赚约 27–36.72 亿元），同时依沃西海外获批并顶着跨国追兵与 K 药双防线卖到约 120–140 亿美元（按低双位数提成与 60%–70% 留存叠加其他海外及 Summit 股权净赚约 65–75 亿元）。",
+    "alternative_reading": "若终局仅做到理性档 64.71 亿元（国内 22.10 亿元 + 依沃西海外 80 亿美元 × 11% × 60% 得 35.38 亿元 + 其他海外及股权 6.00 亿元 + 现金年息 1.23 亿元），现价买入者接受约 7.00% 长期年化回报；做到双开关偏紧极限（依沃西压至 110 亿美元且其他海外及股权归零）99.86 亿元（坐标价 84.28 港元）时回报约 9.78%（单开关保留极限档 10.00 亿元其他海外及股权时为 109.86 亿元 / 坐标价 92.67 港元 / 回报 10.50%）；做到极限档 138.00 亿元时约 12.39%；若海外归零退回国内保底参照 15.68 亿元则仅约 2.06%。现价并未为极乐观 500 亿美元叙事买单，高出理性的部分既可能押海外站上百亿美元以上，也可能包含部分资金按 7%–8% 偏低资金成本与高胜率定价。",
+    "pillars": [
+      {
+        "id": "P1",
+        "name": "依沃西海外获批、放量与提成天花板",
+        "required": "依沃西须顺利获 FDA 批准并顶住约 2 年先发窗口与 K 药双防线，海外终端净销售做到 120–140 亿美元（理性 80 亿美元 / 极限 160 亿美元），按低双位数单数提成（理性 11% / 极限 12%）与留存净利率（理性 60% / 极限 70%）叠加其他海外与 Summit 持股（理性 6.00 亿元 / 极限 10.00 亿元），填补国内自营之上的主要利润缺口（按 6.70 汇率配国内 30 亿元纯生意时，160 亿美元在 11%×60% 下仍差 0.94 亿元，130 亿美元在 12%×60% 下仍缺 8.98 亿元；在单数低双位数提成内，须达 130 亿美元配 12%×70%［合计 103.16 亿元］或 160 亿美元配 11%×70% / 12%×60% 及以上，方能稳过纯生意门槛 101.69 亿元）。",
+        "current": "海外商业提成当前为 0，已收首付 5.15 亿美元、里程碑已付 0（剩余上限 45.55 亿美元）；2026-11-16 二线 HARMONi 因缺乏统计学显著 OS（HR=0.79，p=0.057）收 FDA CRL；一线 HARMONi-3 鳞癌（n=603 例）头对头 K 药 PFS 显著阳性（HR=0.70，mPFS 延长 4.0 个月），但鳞癌独立期中 OS 与非鳞癌（约 1,000 例）PFS 均待 2027H1 读出，且依沃西组相关 SAE 为 30.6%（K 药 23.1%）、相关致死率 5.1%（K 药 4.1%），咯血出血明细未披露。Summit 截至 2025 末全司仅 265 人（研发 71%、行政 29%，未单列商业化销售团队）；阿斯利康 20 亿美元入股（18.3561 美元/股，转股后占 11.99%，康方摊薄至 3.53%、全稀释 3.13%），SPA 第 5.16(f) 条就并购通知条款明文排除 ROFR/ROFO/匹配权/否决权、公开备案未见赋予董事席位，且 ADC 备忘录无约束力。",
+        "bull_case": "HARMONi-3 鳞癌 PFS 在亚裔与西方人群方向一致显著胜出且期中 OS 呈积极趋势（限定「积极趋势」，未披露成熟度与 p 值）；阿斯利康以 18.3561 美元/股（按 6.70 汇率合康方账面单价 15.77 倍）溢价 10% 入股 Summit 并探索多 ADC 联用；全球免疫肿瘤头号大药 K 药两剂型 2025 年营收达 316.80 亿美元，为新一代双抗提供高天花板参照。",
+        "risk": "三大硬钉子同时卡住上限：① 2027H1 HARMONi-3 鳞癌独立期中 OS、千例非鳞癌 PFS 或咯血出血明细未达 FDA 门槛，重演二线 CRL 致海外归零；② 许可协议第 7.3.1 条为单数提成率（未见阶梯向上）且第 7.3.2 条按四者孰早截止提成；③ BNT327（7 项含美全球 III 期，pComp 2029-01 且单主终点 PFS）与 SSGJ-707（6 项，pComp 2029-02）将先发窗口（均按竞品预计主完成日加 1 年推算）压在按 2027-11-30 上市 2.13–2.25 年、按 2027-07-01 年中上市 2.54–2.66 年（若拖至 2028-07-01 等 OS 上市缩至 1.54–1.66 年），叠加皮下 K 药 Qlex 2026Q3 全球卖 8.30 亿美元（美国份额 13.29%）与 2028 年底 K 药专利到期，若海外被压至 110 亿美元且其他海外及股权归零（双开关偏紧极限 99.86 亿元 / 84.28 港元 / 回报 9.78%），现价即失守 10% 尺子（单开关保留极限档 10.00 亿元其他海外及股权时为 109.86 亿元 / 92.67 港元 / 回报 10.50%）。",
+        "fragile": true
+      },
+      {
+        "id": "P2",
+        "name": "国内自营商业化放量与医保定价",
+        "required": "十年后国内自营营收扩至 130–180 亿元（理性 130 亿元贡献 22.10 亿元净利，极限 180 亿元贡献 36.72 亿元净利）；在海外归零压力情景 B 下至少守住 100 亿元营收与 14.45 亿元纯生意净利。",
+        "current": "2025 年总收入 30.56 亿元（商业销售净额 30.33 亿元），2026H1 总收入 18.06 亿元（商业销售净额 18.03 亿元，同比增 28.65%，年化约 36 亿元）；5 款上市药 12 项适应症全执新版国家医保价；全国基本医保 2025 年总收入 35,921 亿元、总支出 30,055 亿元、支出同比增速仅 1.0%。",
+        "bull_case": "国内商业化团队已扩至 1,600 余人、覆盖 3,000 余家医院，肿瘤双抗院内放量保持两位数增长；依若奇、古莫奇、曼多奇三款自免管线打开肿瘤之外的新品类。",
+        "risk": "国家医保简易续约对超预算大单品阶梯加降，卡度尼利与依沃西中国专利分别于 2036 年与 2038 年到期；自免三药深处诺华、赛诺菲、恒瑞、康诺亚低价红海；即便做到国内保底参照 15.68 亿元（坐标价 13.65 港元），亦仅占现价 15.72%，无法单腿托住现价。",
+        "fragile": false
+      },
+      {
+        "id": "P3",
+        "name": "利润率爬坡与费用率摊薄",
+        "required": "国内自营稳态净利率须达到 17.0%–20.4%（15% 税率，保底参照为 14.45%），海外提成稳态留存净利率守住 60%–70%；对应模型内等效收入纯生意净利率理性 31.9%、极限 42.4%（注：因 Summit 3.53% 股权属权益法核算不并收入，仅作量级参照，不与成熟药企会计合并净利率直接等同；剔除该项纯并表收入口径约 30.4% / 41.1%）。",
+        "current": "合并毛利率连续下滑，由 2024 年 86.39% 至 2025 年 78.66% 再至 2026H1 74.24%（新增分销成本 6,266 万元拉低 0.87 个百分点，剔除分销扣减前商业毛利率变动占 -4.18 个百分点，系医保降价、品种结构与折旧爬坡的混合净变动，中报附注未单拆销售成本内折旧额，各自贡献待核）；另有 6,335 万元不明原因存货撇减计入其他开支，若视同成本则模拟毛利率为 70.73%。2026H1 销售费率 43.56%（按商业净额）、研发费率 43.38%、行政费率 9.4%，纯商业主业经营损益为 −4.00 亿元（2025 年 −9.27 亿元）。",
+        "bull_case": "剔除授权首付波动后，按商业销售净额口径销售费率已由 2023 年 55.53% 缓降至 2026H1 的 43.56%、研发费率同步收敛；对照授权龙头 Genmab（2025 营收 37.20 亿美元、毛利率 93.60%、净利率 25.89%）与自营龙头默沙东（2025 营收 650.11 亿美元、净利率 28.08%），高毛利海外提成放量后具备显著利润率弹性。",
+        "risk": "可比同行信达生物 2025 全年营收 130.42 亿元（毛利率 86.54%）时销售费率仍达 43.81%，至 2026H1 营收 86.18 亿元（年化约 172 亿元）时总收入口径降至 37.55%（注：2025H1 同期已为 39.9%，产品收入口径由 45.4% 降至 39.5%），并靠研发费率压至 19.54% 挤出 14.54% IFRS 净利率；若康方国内毛利率跌破 70% 或销售费率滞留 38% 以上，国内盈利腿将缩水近半。",
+        "fragile": false
+      },
+      {
+        "id": "P4",
+        "name": "现金转化、股权稀释与再投资纪律",
+        "required": "终局稳态现金转化率按跨公司统一尺子维持主口径 1.00，11 万升产能建成后资本开支回落至维护性水平，并逐步停止高频折价配售与高额股份支付净稀释。",
+        "current": "账面无造假嫌疑：2026-06-30 货币资金及流动理财 91.60 亿元、有息负债 49.85 亿元、校准净现金 34.38 亿元（备考净现金 50.26 亿元），2025 末 97.27% 现金存于开曼免税母公司且零借款，存款税前收益率 3.58%、年税后息 1.23 亿元；2025 末硬资产原值 45.75 亿元（对照恒瑞 134.22 亿元、百济 141.64 亿元）。但当期仍在净烧钱：2026H1 OCF 2.90 亿元含应付款增加 3.49 亿元，实际资本开支 3.26 亿元（折旧的 2.11 倍），当期自由现金流为 −1.05 亿元、计入股份支付 1.11 亿元（占收入 6.13%）后为 −2.16 亿元；已订约资本承诺反弹 112.9% 至 5.60 亿元，2024–2026 四轮配售累计稀释股本 11.90%，公司声明近期不预期分红（股息率 0.00%）。",
+        "bull_case": "11 万升大基地产能基本成型、账面现金储备充裕无短期断粮风险；海外提成起量后几乎不耗新增厂房资本开支；经济通一致预期指向 2027E 归母净利 4.95 亿元、2028E 18.87 亿元（2026E 为 −4.75 亿元）。",
+        "risk": "若资本开支维持折旧两倍以上、商业扭亏前继续配售增发或高额 SBC 持续摊薄，令真实稳态现金转化率落至 0.85 或 0.70，现价在 10% 尺子下要求的终局含息利润将跃升至 120.87 亿元或 146.51 亿元；同时 3 个月以上贸易应收占比升至 12.61% 亦加剧营运占款。",
+        "fragile": false
+      },
+      {
+        "id": "P5",
+        "name": "保护期与管线接棒",
+        "required": "依沃西美欧日核心专利与独占期须稳覆 2036 年十年起点，且在 2039–2041 年专利、监管独占期与海外提成到期后，后续管线须成功接棒以维持永续读数隐含的等额利润水平。",
+        "current": "依沃西美欧日基础专利到期日为 2039–2040 年（美国 PTE 上限至 2041–2043 年），美国 BPCIA 12 年生物制品数据独占期按 2027–2029 获批对应 2039–2041 年，IRA 政府议价生效为 2040–2042 年，均跨过 2036 年起点；中国基础专利卡度尼利 2036 年、依沃西 2038 年到期（均未计可能延长）。",
+        "bull_case": "公司在研管线逾 50 款、逾 30 款进入临床（含多款双抗、多抗与双抗 ADC），有望借海外提成窗口期投入研发并推进卡度尼利或双抗 ADC 新授权，培育 2039 年之后的第二代利润支柱。",
+        "risk": "许可协议第 7.3.2 条明文按首销 20 年、监管独占期、最后有效专利或生物类似药上市「四者孰早」截止提成，字面上存在随 12 年独占期提前 2 年截断风险；欧洲核心专利 EP3882275B1 自 2025-06 起遭匿名第三方 EPO 异议审理；归母净资产仅 84.86 亿元（市净率 8.24 倍，对应零增长稳态 ROE 需 82.4%，远超历史最高 55.4%），一旦单品到期而无新管线接棒，永续估值坐标将被显著收窄。",
+        "fragile": false
+      }
+    ]
+  },
+  "attributions": [
+    {
+      "item": "估值日 2026-12-04 港股收盘价 86.85 港元、汇率 0.85596、全部股本 9.4114 亿股、折人民币总市值 699.65 亿元（817.38 亿港元）与股息率 0.00%",
+      "category": "事实",
+      "basis": "Yahoo 与腾讯双源收盘一致、国家外汇管理局中间价、港交所 2026-11 月报表及 2020–2026 历期财报"
+    },
+    {
+      "item": "2025 年总收入 30.56 亿元（归母净利 −11.13 亿元）、2026H1 商业销售净额 18.03 亿元、毛利率 74.24%、销售费率 43.56%、货币资金及理财 91.60 亿元、有息负债 49.85 亿元、归母净资产 84.86 亿元（市净率 8.24 倍）、资本承诺 5.60 亿元与四轮配售累计稀释 11.90%",
+      "category": "事实",
+      "basis": "康方生物 2025 年报、2026 中报原表及附注与 2024–2026 四份配售公告"
+    },
+    {
+      "item": "Summit 已收首付 5.15 亿美元与剩余里程碑上限 45.55 亿美元（已付 0）、员工 265 人（未单列商业销售队）、AZ 20 亿美元按 18.3561 美元/股入股占 11.99%（SPA 第 5.16(f) 条就并购通知条款排除 ROFR/ROFO/匹配权/否决权，公开备案未见董事席位）、HARMONi CRL（OS HR=0.79，p=0.057）、HARMONi-3 鳞癌（n=603）PFS HR=0.70（mPFS 延长 4.0 个月）及 SAE 30.6% vs 23.1% / 致死 5.1% vs 4.1%、BNT327 7 项与 SSGJ-707 6 项含美全球 III 期、Qlex 2026Q3 全球 8.30 亿美元（美国份额 13.29%）",
+      "category": "事实",
+      "basis": "Summit SEC 10-K/10-Q/8-K 与 EX-10.1 许可协议原件、ClinicalTrials.gov 登记库与 Merck 2026Q3 10-Q"
+    },
+    {
+      "item": "统一回报尺子 10%、从零等差爬坡 10 年、稳态现金转化主口径 1.00、中报校准净现金 34.38 亿元永远不分及海外折算主口径汇率 6.70",
+      "category": "用户定",
+      "basis": "2026-12-04 终审定案，与已研究医药同行保持统一可比尺子"
+    },
+    {
+      "item": "三个数定案与终审结论：无正利润底线（海外归零国内保底参照 15.68 亿元）、理性 64.71 亿元、极限 138.00 亿元；短签「极限区 · 容错薄」、改写方向「两边未分」、配置备注「无」",
+      "category": "用户定",
+      "basis": "2026-12-04 终审定案，2026-12-05 带读确认维持不变"
+    },
+    {
+      "item": "统一 10% 尺子下现价押含息终局 102.92 亿元（纯生意 101.69 亿元，高于理性 59.1%，距极限余 34.1%，为极限档 0.75 倍）；理性坐标价 54.79 港元（回报 7.00%）、极限坐标价 116.28 港元（回报 12.39%）、国内保底参照坐标价 13.65 港元（回报 2.06%）",
+      "category": "模型读数",
+      "basis": "十年从零等差爬坡后永续反算模型（隐含 2039–2041 年专利与提成到期后由后续管线接棒维持等额利润的条件）"
+    },
+    {
+      "item": "敏感性边界：回报尺子 8%/12% 对应 76.77/131.96 亿元；年限 5/15/0 年对应 83.65/124.46/69.96 亿元；现金转化率 0.85/0.70 对应 120.87/146.51 亿元；中报净现金立刻分完端 98.43 亿元（两端差幅 −4.37%）",
+      "category": "模型读数",
+      "basis": "单开关反算敏感性对照"
+    },
+    {
+      "item": "2025 校准归母 −7.77 亿元、2026H1 校准归母 −3.67 亿元（TTM −7.58 亿元）、2026H1 纯商业主业经营损益 −4.00 亿元、当期自由现金流 −1.05 亿元（计入 SBC 后 −2.16 亿元）、校准净现金 34.38 亿元与年税后息 1.23 亿元、含撇减模拟毛利率 70.73%、双开关偏紧极限 99.86 亿元（84.28 港元 / 9.78%）及模型内等效收入纯生意净利率 31.9% / 42.4%",
+      "category": "推算",
+      "basis": "依经审计/审阅财报附注逐笔校准与场景组合推算（合并净利率含权益法不并收入之 Summit 股权，仅作量级参照）"
+    },
+    {
+      "item": "依沃西相对头号竞品商业先发窗口：按 2027-11-30 上市 2.13–2.25 年、按 2027-07-01 年中上市 2.54–2.66 年、按 2028-07-01 等 OS 上市 1.54–1.66 年",
+      "category": "推算",
+      "basis": "按竞品 ClinicalTrials.gov 预计主完成日加 1 年审评周期推算上市日之差（事件驱动终点自然浮动 6–12 个月）"
+    },
+    {
+      "item": "许可协议第 7.3.1 条涂黑提成率按 11%–12% 及留存净利率 60%–70% 测算、美元即期对照汇率 7.10、开曼生息现金暂按 0% 税率工作假设与 2039–2041 年后管线接棒维持等额利润条件",
+      "category": "假设",
+      "basis": "SEC 商业保密涂黑边界与跨公司统一永续比较工作假设"
+    }
+  ],
+  "premises": [
+    {
+      "id": "PR-1",
+      "category": "物理与制度约束",
+      "reusable_for_industry": false,
+      "statement": "依沃西海外分钱方式由 Summit 许可协议锁死在单数低双位数净销售提成（未见阶梯向上），且第 7.3.2 条按「首销 20 年 / 监管独占期 / 最后有效专利 / 生物类似药上市」四者孰早截止提成；康方供货属过渡性且须应 Summit 书面要求免费转移生产技术；阿斯利康 20 亿美元入股（占 11.99%）SPA 第 5.16(f) 条就并购通知条款排除 ROFR/ROFO/匹配权/否决权、公开备案未见赋予董事席位，Summit 全司仅 265 人（未单列商业化销售团队）。",
+      "evidence_boundary": "许可协议第 7.3.1 条精确提成率、第 7.3.3 条第三方扣减上下限与附表 9.1 最低采购比例均被 SEC 依规定涂黑；阿斯利康未来是否改签具约束力商业化或并购协议无法排除。",
+      "supports": "P1 依沃西海外提成天花板与 P5 提成久期边界（理性 11% / 极限 12% 与 2039–2041 接棒条件）",
+      "falsification_text": "公开披露实际提成率低于 10% 或欧洲核心专利被撤销叠加第 7.3.2 条提前截断，压缩海外净利与久期；反之若双方修订提成或跨国巨头正式接手 Summit 欧美商业化，则上修海外弹性。",
+      "thresholds": [
+        {
+          "metric": "依沃西海外提成率",
+          "op": "<",
+          "value": 10.0,
+          "unit": "%",
+          "key": null,
+          "window": "后续SEC披露"
+        }
+      ],
+      "evidence_keys": [
+        "Summit首付已收",
+        "Summit剩余里程碑",
+        "AZ入股金额",
+        "AZ转股占比",
+        "康方持Summit_转股后",
+        "Summit员工数",
+        "理性_海外提成率",
+        "极限_海外提成率"
+      ]
+    },
+    {
+      "id": "PR-2",
+      "category": "物理与制度约束",
+      "reusable_for_industry": true,
+      "statement": "美国 FDA 对晚期肺癌重磅肿瘤药审评高度强调总生存期（OS）与获益-风险比（二线 HARMONi 因 OS HR=0.79、p=0.057 遭 CRL 拒批）；同时美国 BPCIA 赋予生物制品 12 年数据独占期、Hatch-Waxman PTE 延长期使获批后专利剩余不超 14 年、IRA 于上市满 11 年入选并在第 13 年生效最高公平价上限。",
+      "evidence_boundary": "FDA 对特定一线头对头优效数据的审评弹性属个案判断，HARMONi CRL 公告既未提及亦未排除 CMC 检查项；IRA 与 Part B 定价规则存在政策变动可能。",
+      "supports": "P1 海外获批硬门槛与 P5 美国保护期时间轴（2039–2043 年跨过 2036 起点）",
+      "falsification_text": "HARMONi-3 鳞癌独立期中 OS 未达统计显著、非鳞癌 PFS/OS 失利，或咯血出血等严重不良事件（鳞癌相关 SAE 30.6% vs K 药 23.1%、致死 5.1% vs 4.1%）招致 FDA 拒批或严卡，海外价值趋近归零。",
+      "thresholds": [
+        {
+          "metric": "HARMONi-3 OS 风险比",
+          "op": ">=",
+          "value": 0.85,
+          "unit": "HR",
+          "key": null,
+          "window": "2027H1"
+        }
+      ],
+      "evidence_keys": [
+        "HARMONi_OS_HR",
+        "HARMONi_OS_P",
+        "HARMONi3_鳞癌样本",
+        "HARMONi3_鳞癌PFS_HR",
+        "HARMONi3_依沃西SAE",
+        "HARMONi3_K药SAE",
+        "HARMONi3_依沃西致死",
+        "HARMONi3_K药致死"
+      ]
+    },
+    {
+      "id": "PR-3",
+      "category": "研究假设",
+      "reusable_for_industry": false,
+      "statement": "依沃西海外商业化处于约 2 年先发窗口与老药王防线夹击之下：均按竞品预计主完成日加 1 年推算上市，依沃西按 2027-11-30 上市领先 BNT327（7 项含美全球 III 期）与 SSGJ-707（6 项）2.13–2.25 年、按 2027-07-01 年中上市领先 2.54–2.66 年（若拖至 2028-07-01 等 OS 上市缩至 1.54–1.66 年），同时皮下 K 药 Qlex 2026Q3 占美国 K 药家族 13.29%（全球单季 8.30 亿美元）且 K 药原研专利 2028 年底到期；在此格局下，2036 年依沃西海外峰值落于理性 80 亿美元至极限 160 亿美元之间。",
+      "evidence_boundary": "竞品主完成日期均为 ClinicalTrials.gov 预计值（事件驱动终点自然浮动约 6–12 个月），且 BNT327 与 SSGJ-707 全球 III 期最终疗效与出血安全性尚未读出。",
+      "supports": "P1 海外终端天花板与偏紧极限对照（双开关 99.86 亿元 / 84.28 港元 / 回报 9.78%；单开关保留极限档 10.00 亿元其他海外及股权为 109.86 亿元 / 92.67 港元 / 10.50%）",
+      "falsification_text": "依沃西因等最终 OS 推迟至 2028 年以后上市且 BNT327/SSGJ-707 提前读出更优疗效或安全性，使先发窗口缩至 1.5 年以内、海外终端被压至 110 亿美元以下；反之若追兵折戟且依沃西多冷肿瘤 III 期全胜，则打开 160 亿美元以上开口。",
+      "thresholds": [
+        {
+          "metric": "依沃西商业先发窗口",
+          "op": "<",
+          "value": 1.5,
+          "unit": "年",
+          "key": "先发窗2028_下沿",
+          "window": "2027H1-2029Q1"
+        }
+      ],
+      "evidence_keys": [
+        "BNT327全球三期数",
+        "SSGJ707全球三期数",
+        "先发窗2027_下沿",
+        "先发窗2027_上沿",
+        "先发窗2028_下沿",
+        "Qlex_26Q3全球",
+        "Qlex_26Q3美国份额",
+        "K药营收_2025",
+        "理性_海外终端",
+        "极限_海外终端",
+        "偏紧极限_含息"
+      ]
+    },
+    {
+      "id": "PR-4",
+      "category": "物理与制度约束",
+      "reusable_for_industry": true,
+      "statement": "中国国家基本医保基金是国内创新药单一最大买方（2025 年总收入 35,921 亿元、总支出 30,055 亿元、支出同比增速仅 1.0%），谈判准入与两年期简易续约对超预算大单品按 15/30/60 亿元台阶阶梯加降 4/6/10 个百分点，刚性压制国内单品价格天花板与毛利空间。",
+      "evidence_boundary": "国内商业健康险创新药目录尚处早期培育期、缺乏大规模实付数据；派安普利与伊努西医保支付标准标保密未公开。",
+      "supports": "P2 国内收入上限（130–180 亿元）与 P3 国内毛利率中枢约束",
+      "falsification_text": "国内商保创新药目录长成数千亿元独立自由定价支付池并显著抬升双抗净价，或医保续约砍价斜率加严导致合并毛利率跌破 70%。",
+      "thresholds": [
+        {
+          "metric": "合并毛利率",
+          "op": "<",
+          "value": 70.0,
+          "unit": "%",
+          "key": "毛利率_26H1",
+          "window": "2026年报"
+        }
+      ],
+      "evidence_keys": [
+        "全国医保收入_2025",
+        "全国医保支出_2025",
+        "全国医保支出增速_2025",
+        "毛利率_2024",
+        "毛利率_2025",
+        "毛利率_26H1",
+        "含撇减模拟毛利率_26H1"
+      ]
+    },
+    {
+      "id": "PR-5",
+      "category": "历史归纳",
+      "reusable_for_industry": true,
+      "statement": "国内创新药企在商业化百亿放量期，销售费用绝对额普遍随扩队上升、销售费率摊薄缓慢：信达生物 2025 全年营收 130.42 亿元（毛利率 86.54%）时销售费率仍达 43.81%，至 2026H1 营收 86.18 亿元（年化约 172 亿元）时总收入口径降至 37.55%（注：2025H1 同期已为 39.9%，产品收入口径由 45.4% 降至 39.5%），且靠研发费率压至 19.54% 挤出 14.54% IFRS 净利率；恒瑞创新药分拆销售费率亦位于 35.9%–51.7% 区间。",
+      "evidence_boundary": "公开财报反映集采、医保放量、团队扩张与行业合规整治等多因素合成结果，医药反腐的独立影响无法单拆；康方 2023 年总收入口径费率受一次性授权首付扭曲，须按纯商业销售净额口径（2026H1 为 43.56%）对照。",
+      "supports": "P2 与 P3 国内自营稳态净利率收紧至 17.0%–20.4%（保底参照 14.45%）及海外归零无正利润底线的结论",
+      "falsification_text": "康方国内销售费率持续滞留 38% 以上导致国内稳态净利跌向 10 亿元以下；反之若在保持 74%+ 毛利率且不牺牲核心研发下商业销售费率提前跌破 33% 并实现全年显著盈利，则抬高国内底盘。",
+      "thresholds": [
+        {
+          "metric": "国内销售费率",
+          "op": ">",
+          "value": 38.0,
+          "unit": "%",
+          "key": "销售费率_26H1",
+          "window": "2027年报"
+        }
+      ],
+      "evidence_keys": [
+        "信达营收_2025",
+        "信达毛利率_2025",
+        "信达销售费率_2025",
+        "信达营收_26H1",
+        "信达销售费率_26H1",
+        "信达研发费率_26H1",
+        "信达IFRS净利率_26H1",
+        "销售费率_26H1",
+        "国内保底_含息",
+        "理性_国内净利率",
+        "极限_国内净利率"
+      ]
+    },
+    {
+      "id": "PR-6",
+      "category": "研究假设",
+      "reusable_for_industry": false,
+      "statement": "康方 2026H1 合并毛利率连降至 74.24%（剔除分销扣减前商业毛利率变动占 -4.18 个百分点，系医保降价、品种结构与折旧爬坡的混合净变动；另有 6,335 万元不明原因存货撇减，若视同成本模拟毛利率为 70.73%）与 3 个月以上贸易应收占比跃至 12.61% 属医保首年过渡承压，稳态下商业毛利率可守住 74%–76% 区间。",
+      "evidence_boundary": "2026 中报附注未单拆销售成本内的折旧额，亦未披露 6,335 万元存货撇减的具体成因（医保降价跌价 vs 临期报废）及各单品销售额与毛利率。",
+      "supports": "P2 与 P3 国内情景 B/C/D 毛利率假设（74% / 75% / 76%）",
+      "falsification_text": "2026 年报不明原因存货撇减继续扩大（全年超 1.2 亿元）或 3 个月以上贸易应收占比攀升至 15% 以上，说明医保降价跌价与渠道回款压力正在侵蚀国内基本盘。",
+      "thresholds": [
+        {
+          "metric": "3个月以上贸易应收占比",
+          "op": ">",
+          "value": 15.0,
+          "unit": "%",
+          "key": "超三月应收占比_26H1",
+          "window": "2026年报"
+        }
+      ],
+      "evidence_keys": [
+        "毛利率_2024",
+        "毛利率_2025",
+        "毛利率_26H1",
+        "分销成本_26H1",
+        "存货撇减_26H1",
+        "含撇减模拟毛利率_26H1",
+        "超三月应收占比_26H1"
+      ]
+    },
+    {
+      "id": "PR-7",
+      "category": "研究假设",
+      "reusable_for_industry": false,
+      "statement": "终局稳态现金转化率按跨公司统一尺子维持主口径 1.00（中报校准净现金 34.38 亿元永远不分、计年税后息 1.23 亿元），前提是 11 万升产能建成后资本开支回落至折旧附近、商业化逐步扭亏后停止高频折价配售且高额 SBC 占比收敛。",
+      "evidence_boundary": "2018–2025 八年累计亏损令历史现金转化原式无定义；2026H1 当期自由现金流为 −1.05 亿元（计入 SBC 1.11 亿元后为 −2.16 亿元），已订约资本承诺反弹 112.9% 至 5.60 亿元，四轮配售累计稀释 11.90%，且公司声明近期不预期分红。",
+      "supports": "P4 现金转化主口径（若降至 0.85/0.70 则现价门槛抬升至 120.87/146.51 亿元）与永远不分现金处理",
+      "falsification_text": "2026–2027 年资本开支继续维持折旧 2 倍以上、商业扭亏前再度大额配售增发或 SBC 占营收持续高于 6%，迫使主口径稳态现金转化率下调至 0.85 及以下，大幅压缩现价到极限的余量。",
+      "thresholds": [
+        {
+          "metric": "CapEx对折旧倍数",
+          "op": ">",
+          "value": 2.0,
+          "unit": "倍",
+          "key": "CapEx对折旧倍数_26H1",
+          "window": "2026年报"
+        },
+        {
+          "metric": "股份支付占总收入",
+          "op": ">",
+          "value": 6.0,
+          "unit": "%",
+          "key": "SBC占比_26H1",
+          "window": "2026年报"
+        }
+      ],
+      "evidence_keys": [
+        "现金转化主口径",
+        "校准净现金C",
+        "备考净现金C",
+        "OCF_26H1",
+        "应付变动合计_26H1",
+        "CapEx_26H1",
+        "CapEx对折旧倍数_26H1",
+        "FCF不扣SBC_26H1",
+        "FCF扣SBC_26H1",
+        "SBC_26H1",
+        "SBC占比_26H1",
+        "资本承诺_26H1",
+        "资本承诺增幅_26H1",
+        "四轮配售累计稀释",
+        "押的含息_q85",
+        "押的含息_q70"
+      ]
+    },
+    {
+      "id": "PR-8",
+      "category": "研究假设",
+      "reusable_for_industry": false,
+      "statement": "统一 10% 尺子下的永续坐标价与现价回报，隐含 2039–2041 年依沃西核心专利、美国 12 年独占期与提成到期后，康方后续管线（卡度尼利全球化、新一代双抗/多抗及双抗 ADC 等）能够成功接棒维持等额利润水平。",
+      "evidence_boundary": "除依沃西与卡度尼利外，其余在研管线尚处临床早中期，未产生可验证的海外商业化现金流；若无接棒，许可协议第 7.3.2 条「四者孰早」与美国 IRA 限价（2040–2042 年）将令 2039–2041 年后海外提成出现断崖。",
+      "supports": "P5 保护期与管线接棒假设，以及永续坐标价（理性 54.79 港元 / 极限 116.28 港元）的长期成立条件",
+      "falsification_text": "至 2029 年报仍无除依沃西之外的新管线签出海外大额授权或产出全球 III 期突破，使公司持续单一依赖依沃西并直面 2039–2041 年专利与提成悬崖。",
+      "thresholds": [
+        {
+          "metric": "非依沃西海外大额授权",
+          "op": "==",
+          "value": 0,
+          "unit": "项",
+          "key": null,
+          "window": "2029年报"
+        }
+      ],
+      "evidence_keys": [
+        "归母净资产_26H1",
+        "市净率",
+        "价格要求稳态ROE",
+        "历史最高ROE",
+        "理性_其他海外及股权",
+        "极限_其他海外及股权"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "window": "2027 年 3 月下旬（2026 年报）",
+      "indicator": "医保首年全年商业销售净额、合并毛利率、存货撇减原因与金额、3 个月以上应收占比、资本承诺现金支出及 H2 自由现金流",
+      "threshold_text": "合并毛利率守住 74% 以上（跌破 70% 触发负向警报）；存货撇减不较 2026H1（6,335 万元）继续恶化；3 个月以上应收占比回落（2026H1 为 12.61%，超 15% 触发警报）；资本开支对折旧倍数回落至 2.0 倍以内",
+      "thresholds": [
+        {
+          "metric": "合并毛利率",
+          "op": "<",
+          "value": 70.0,
+          "unit": "%",
+          "key": "毛利率_26H1",
+          "window": "2026年报"
+        },
+        {
+          "metric": "3个月以上贸易应收占比",
+          "op": ">",
+          "value": 15.0,
+          "unit": "%",
+          "key": "超三月应收占比_26H1",
+          "window": "2026年报"
+        },
+        {
+          "metric": "CapEx对折旧倍数",
+          "op": ">",
+          "value": 2.0,
+          "unit": "倍",
+          "key": "CapEx对折旧倍数_26H1",
+          "window": "2026年报"
+        }
+      ],
+      "direction": "检验国内盈利腿是否塌陷与烧钱稀释节奏（不单独定海外胜负）",
+      "can_change_verdict": false
+    },
+    {
+      "window": "2027 年上半年（HARMONi-3 核心读出与 FDA 沟通）",
+      "indicator": "HARMONi-3 鳞癌独立期中 OS、非鳞癌队列（约 1,000 例）PFS 读出、鳞癌咯血/出血明细，以及 FDA 对一线 BLA 是否免等最终 OS 的定调",
+      "threshold_text": "正向：鳞癌期中 OS 显著阳性或获 FDA 接受一线 BLA 申报，且非鳞癌 PFS 显著阳性、出血风险可控；负向：鳞癌 OS 未达统计显著、非鳞癌失利或出血安全性遭 FDA 严卡导致推迟至 2028 年后甚至拒批",
+      "thresholds": [
+        {
+          "metric": "HARMONi-3 鳞癌期中 OS 风险比",
+          "op": "<=",
+          "value": 0.78,
+          "unit": "HR",
+          "key": null,
+          "window": "2027H1"
+        },
+        {
+          "metric": "HARMONi-3 非鳞癌 PFS 风险比",
+          "op": "<=",
+          "value": 0.75,
+          "unit": "HR",
+          "key": null,
+          "window": "2027H1"
+        }
+      ],
+      "direction": "双向核心改写（决定「两边未分」倒向极限区上沿还是跌向国内保底）",
+      "can_change_verdict": true
+    },
+    {
+      "window": "2027 年内（欧洲专利异议、Summit 商业化与自免放量）",
+      "indicator": "欧洲专利局对 EP3882275B1 匿名异议裁决、阿斯利康或跨国药企与 Summit 商业化协作进展、曼多奇单抗 NMPA 审评与古莫奇首年放量及医保谈判",
+      "threshold_text": "EP3882275B1 维持有效且 Summit 明确欧美商业化落地渠道为正向支撑；欧洲核心专利被撤销或缩窄将收紧欧洲提成久期",
+      "thresholds": [
+        {
+          "metric": "国内商业销售净额增速",
+          "op": "<",
+          "value": 15.0,
+          "unit": "%",
+          "key": "商业销售增速_26H1",
+          "window": "2027年报"
+        }
+      ],
+      "direction": "辅助检验欧洲久期、Summit 销售短板补齐与国内自免第二曲线",
+      "can_change_verdict": false
+    },
+    {
+      "window": "2029 年 1–2 月（全球同类追兵 III 期主完成）",
+      "indicator": "BioNTech/BMS 的 BNT327（ROSETTA Lung-02，单主终点 PFS）与辉瑞/三生的 SSGJ-707（Symbiotic-Lung-01）全球一线肺癌 III 期主完成读出",
+      "threshold_text": "若两大追兵按期或提前读出且疗效/安全性优于或追平依沃西，先发窗口缩至 1.54–2.66 年并压制海外峰值至 110 亿美元以下；若追兵临床折戟或延期，则延长依沃西独占窗",
+      "thresholds": [
+        {
+          "metric": "依沃西商业先发窗口",
+          "op": "<",
+          "value": 1.5,
+          "unit": "年",
+          "key": "先发窗2028_下沿",
+          "window": "2029Q1"
+        }
+      ],
+      "direction": "双向检验先发窗口后的海外份额分流幅度",
+      "can_change_verdict": true
+    },
+    {
+      "window": "随时（股价跨坐标价 / 资本动作与大额 BD 公告）",
+      "indicator": "港股收盘价相对理性坐标价（54.79 港元）与极限坐标价（116.28 港元）位置变动、新一般授权配售公告或卡度尼利/双抗 ADC 海外大额 BD 落地",
+      "threshold_text": "在基本面假设未变前提下，股价跌破 54.79 港元触发向理性区重估，突破 116.28 港元触发向超出极限区重估；商业扭亏前再度大额折价配售触发下调 q 复核",
+      "thresholds": [
+        {
+          "metric": "港股收盘价（下穿理性坐标价）",
+          "op": "<=",
+          "value": 54.79,
+          "unit": "港元",
+          "key": "港股收盘价",
+          "window": "随时"
+        },
+        {
+          "metric": "港股收盘价（上穿极限坐标价）",
+          "op": ">=",
+          "value": 116.28,
+          "unit": "港元",
+          "key": "港股收盘价",
+          "window": "随时"
+        }
+      ],
+      "direction": "价格位置直接换档，或资本与 BD 动作改写底盘与接棒预期",
+      "can_change_verdict": true
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q1",
+      "question": "2026H1 存货撇减骤增至 6,335 万元与 3 个月以上贸易应收占比跃至 12.61% 是医保首年临时备货波动，还是持续恶化信号？",
+      "linked_pillar": "P3",
+      "evidence_needed": "2026 年报附注对存货撇减原因的说明、销售成本内折旧单拆及年末 3 个月以上应收账龄回款数据"
+    },
+    {
+      "id": "Q2",
+      "question": "许可协议第 7.3.2 条「四者孰早」条款在实务上会否令美国提成随 12 年 BPCIA 独占期提前 2 年截断，双方会否签署补充澄清？",
+      "linked_pillar": "P5",
+      "evidence_needed": "Summit 后续 SEC 10-K/8-K 协议修订披露及美国监管独占期与专利延长（PTE）法律口径说明"
+    },
+    {
+      "id": "Q3",
+      "question": "欧洲核心专利 EP3882275B1 匿名异议案裁决结果与 HARMONi-3 鳞癌咯血/出血明细会如何收紧海外上限？",
+      "linked_pillar": "P1",
+      "evidence_needed": "欧洲专利局异议裁决公告、学术会议披露的 HARMONi-3 鳞癌分级出血明细及 FDA 监管沟通定调"
+    },
+    {
+      "id": "Q4",
+      "question": "已订约资本承诺反弹至 5.60 亿元且四轮配售累计稀释 11.90% 后，康方何时真正摆脱外部股权融资依赖并匹配主口径 q=1.00？",
+      "linked_pillar": "P4",
+      "evidence_needed": "2026–2027 年报资本开支回落节奏、计入股份支付后自由现金流转正进度及是否停止新增一般授权配售"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "QT-1",
+      "text": "7.3.1 Royalty Rates. Subject to the terms and conditions of this Agreement, in further consideration for the license and rights granted by Akeso to Summit under this Agreement, Summit shall pay to Akeso a royalty rate of [**]%) on all Net Sales of Licensed Products in the License Territory. ... 7.3.2 ... continuing until the earliest of: (i) twenty (20) years from such date of First Commercial Sale of such Licensed Product in such country (or region, as applicable); (ii) expiration of regulatory exclusivity for such License Product in such country (or region, as applicable), (iii) expiration of the last Valid Claim in an Akeso AK112 Patent in such country (or region, as applicable) Covering the sale, use or Manufacture of the License Product, and (iv) until the entry of a generic or Biosimilar of the applicable Licensed Product in such country (or region, as applicable) (the 'Royalty Term').",
+      "source": "Summit Therapeutics Form S-3 EX-10.1（2022-12-05 许可协议，Section 7.3.1–7.3.2，P43–44）",
+      "date": "2022-12-05"
+    },
+    {
+      "id": "QT-2",
+      "text": "In addition to the payments already made to Akeso, under the License Agreement and Second Amendment, there are additional potential milestone payments of up to $4,555,000 [thousand], as Akeso will be eligible to receive regulatory milestones of up to $1,050,000 [thousand] and commercial milestones of up to $3,505,000 [thousand]. In addition, Akeso will be eligible to receive low double-digit royalties on net sales.",
+      "source": "Summit Therapeutics 2026 Q3 Form 10-Q（Note 4，P10）",
+      "date": "2026-11-04"
+    },
+    {
+      "id": "QT-3",
+      "text": "5.16(f) ...this Section 5.16 confers no right of first refusal, right of first offer, matching right, veto or other right on the Investor, and (ii) the Company shall have no obligation to disclose the identity of any prospective acquiror... Summit and AstraZeneca have executed a non-binding Memorandum of Understanding... the agreement is mutually non-exclusive. There are no additional financial considerations associated with milestones, royalties, revenue-sharing, or profit-sharing.",
+      "source": "Summit Therapeutics Form 8-K（EX-10.1 SPA Section 5.16(f) P32 & EX-99.1）",
+      "date": "2026-09-29"
+    },
+    {
+      "id": "QT-4",
+      "text": "9.1 Supply Terms. ... Akeso shall initially be solely responsible for the manufacture and supply of Summit's requirements of clinical and commercial supply of Supplied Materials (as defined herein) for its use in the Territory... until such time as Summit is able to establish second source suppliers for Supplied Materials or is able to manufacture the Supplied Materials. ... 9.4.1 ... upon Summit's written request, Akeso shall promptly disclose and provide to Summit (or, if applicable to Summit's subcontractors) without charge, all Akeso Licensed Know-How as is reasonably necessary or useful for the manufacture of the Licensed Compound or Licensed Product...",
+      "source": "Summit Therapeutics Form S-3 EX-10.1（2022-12-05 许可协议，Section 9.1 & 9.4.1，P46–47）",
+      "date": "2022-12-05"
+    },
+    {
+      "id": "QT-5",
+      "text": "The CRL indicates that the BLA cannot be approved in its present form, as the FDA determined that substantial evidence of effectiveness is not established in the absence of a statistically significant overall survival (“OS”) improvement. The FDA indicated that the progression-free survival benefit in the absence of a statistically significant OS benefit does not support a positive benefit-risk profile in support of approval.",
+      "source": "Summit Therapeutics Form 8-K（Item 8.01，HARMONi FDA CRL）",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "QT-6",
+      "text": "Median PFS improved by 4.0 months in the ivonescimab arm compared to the pembrolizumab arm, with a hazard ratio of 0.70. The PFS results were consistent across predefined clinical subgroups, including between those patients enrolled in Asia and western countries... At the prespecified interim analysis of OS, ivonescimab plus chemotherapy showed a favorable trend compared to pembrolizumab plus chemotherapy. OS will continue to be followed for additional prespecified analysis. ... serious treatment-emergent adverse events related to ivonescimab or pembrolizumab were 30.6% for the ivonescimab arm, and 23.1% for the pembrolizumab arm. Treatment emergent adverse events related to ivonescimab or pembrolizumab leading to death were 5.1% (n=15) and 4.1% (n=12) in the ivonescimab arm and the pembrolizumab arm, respectively.",
+      "source": "Summit Therapeutics Form 8-K（EX-99.1，HARMONi-3 鳞癌顶线公告）",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "QT-7",
+      "text": "Our current ivonescimab patents cover regions including the United States, Europe and Japan and include compositions of matter and methods of preparation / use. Our current ivonescimab patents expire from 2039 – 2040. ... European Patent Opposition: On June 18, 2025, an unknown third party (the 'Opponent') filed a notice of opposition against the Company's in-licensed EP3882275B1 patent (the ''275 patent') in the European Opposition Division of the European Patent Office ('EPO'). The '275 patent covers Ivonescimab. The notice primarily asserts that the '275 patent lacks inventive step.",
+      "source": "Summit Therapeutics 2025 Form 10-K（Item 1 IP，P9）& 2026 Q3 Form 10-Q（Part II Item 1，P37）",
+      "date": "2026-11-04"
+    },
+    {
+      "id": "QT-8",
+      "text": "As previously disclosed, while two patents in the Keytruda composition of matter patent family expire in May and November of 2029, respectively, the Company expects these patents to be the subject of litigation and, thus, biosimilar competition could begin in December 2028 when the primary compound patent expires. ... Furthermore, the Company expects that Keytruda will be selected in 2027 for government price setting under the IRA, the set price for which would become effective on January 1, 2029; a pending CMS proposed rule may subject Keytruda Qlex (pembrolizumab and berahyaluronidase alfa) to price setting at the same time.",
+      "source": "Merck & Co., Inc. 2025 Form 10-K（Item 1A）& 2026 Q3 Form 10-Q",
+      "date": "2026-11-04"
+    },
+    {
+      "id": "QT-9",
+      "text": "2026年上半年，本集團的商業銷售收入為人民幣1,803.2百萬元，2025年上半年為人民幣1,401.6百萬元，同比增長28.65%……分銷成本與產品銷售有關，指本集團已付或應付客戶的分銷費用。……銷售成本主要包括原材料、直接勞動力成本、股權激勵費用、廠房機器折舊及其他生產費用。",
+      "source": "康方生物《2026 年中期报告》（P24、P71、P80、P84）",
+      "date": "2026H1 中报"
+    },
+    {
+      "id": "QT-10",
+      "text": "Selling and marketing expenses were RMB3,235.9 million, accounting for 37.5% of total revenue, or 39.5% of product revenue for the six months ended 30 June 2026, as compared with RMB2,375.1 million, or 39.9% of total revenue, or 45.4% of product revenue for the six months ended 30 June 2025.",
+      "source": "信达生物《2026 年中期报告》（P7）",
+      "date": "2026H1 中报"
+    },
+    {
+      "id": "QT-11",
+      "text": "The Company has never declared or paid regular cash dividends on its Shares. The Company currently expects to retain all future earnings for use in the operation and expansion of the business and do not anticipate paying cash dividends in the foreseeable future.",
+      "source": "康方生物《2025 年年度报告》（英文版，P107）",
+      "date": "2025 年报"
+    }
+  ],
+  "valuation_anchor": {
+    "price": {
+      "close_yuan": 86.85,
+      "market_cap_yi": 699.65,
+      "pe_ttm": null,
+      "pe_forward": null,
+      "pb": 8.24
+    },
+    "implied": {
+      "unified_r_pct": 10.0,
+      "horizon_years": 10,
+      "ramp_shape": "arithmetic",
+      "multiple_label": "极限",
+      "terminal_total_yi": 102.92,
+      "terminal_main_yi": 101.69,
+      "multiple_vs_e0_main": 0.75,
+      "cagr_total_pct": null,
+      "cagr_main_pct": null,
+      "terminal_price_yuan": 127.76,
+      "hold_irr_pct": 10.0,
+      "e0_total_yi": null,
+      "e0_main_yi": null,
+      "excess_cash_yi": 34.38,
+      "cash_interest_yi": 1.23,
+      "q_primary": 1.0
+    },
+    "three_scenarios": {
+      "floor": {
+        "terminal_total_yi": 15.68,
+        "coord_price_yuan": 13.65,
+        "implied_return_pct": 2.06,
+        "cagr_total_pct": null,
+        "vs_price_pct": -84.28,
+        "coord_pe_ttm": null,
+        "coord_pb": 1.3,
+        "terminal_price_yuan": 19.46,
+        "hold_irr_pct": -10.8
+      },
+      "likely": {
+        "terminal_total_yi_range": [
+          64.71,
+          64.71
+        ],
+        "coord_price_yuan_range": [
+          54.79,
+          54.79
+        ],
+        "implied_return_pct_range": [
+          7.0,
+          7.0
+        ],
+        "cagr_total_pct_range": [
+          null,
+          null
+        ],
+        "vs_price_pct_range": [
+          -36.91,
+          -36.91
+        ],
+        "coord_pe_ttm_range": [
+          null,
+          null
+        ],
+        "coord_pb_range": [
+          5.2,
+          5.2
+        ],
+        "terminal_price_yuan_range": [
+          80.33,
+          80.33
+        ],
+        "hold_irr_pct_range": [
+          4.24,
+          4.24
+        ]
+      },
+      "best": {
+        "terminal_total_yi_range": [
+          138.0,
+          138.0
+        ],
+        "coord_price_yuan_range": [
+          116.28,
+          116.28
+        ],
+        "implied_return_pct_range": [
+          12.39,
+          12.39
+        ],
+        "cagr_total_pct_range": [
+          null,
+          null
+        ],
+        "vs_price_pct_range": [
+          33.89,
+          33.89
+        ],
+        "coord_pe_ttm_range": [
+          null,
+          null
+        ],
+        "coord_pb_range": [
+          11.03,
+          11.03
+        ],
+        "terminal_price_yuan_range": [
+          171.3,
+          171.3
+        ],
+        "hold_irr_pct_range": [
+          13.93,
+          13.93
+        ]
+      }
+    },
+    "yields": {
+      "zero_growth_return_pct": null,
+      "dividend_yield_pct": 0.0,
+      "dividend_buyback_yield_pct": null
+    },
+    "slider_grid": [
+      {
+        "r_pct": 4.0,
+        "implied_terminal_total_yi": 32.95,
+        "implied_terminal_main_yi": 31.72,
+        "multiple_vs_e0_main": 0.24,
+        "coord_price_likely_lo_yuan": 169.98,
+        "coord_price_likely_hi_yuan": 169.98,
+        "coord_price_best_hi_yuan": 361.85
+      },
+      {
+        "r_pct": 4.5,
+        "implied_terminal_total_yi": 37.82,
+        "implied_terminal_main_yi": 36.59,
+        "multiple_vs_e0_main": 0.27,
+        "coord_price_likely_lo_yuan": 148.18,
+        "coord_price_likely_hi_yuan": 148.18,
+        "coord_price_best_hi_yuan": 315.36
+      },
+      {
+        "r_pct": 5.0,
+        "implied_terminal_total_yi": 42.86,
+        "implied_terminal_main_yi": 41.63,
+        "multiple_vs_e0_main": 0.31,
+        "coord_price_likely_lo_yuan": 130.83,
+        "coord_price_likely_hi_yuan": 130.83,
+        "coord_price_best_hi_yuan": 278.36
+      },
+      {
+        "r_pct": 5.5,
+        "implied_terminal_total_yi": 48.07,
+        "implied_terminal_main_yi": 46.84,
+        "multiple_vs_e0_main": 0.35,
+        "coord_price_likely_lo_yuan": 116.7,
+        "coord_price_likely_hi_yuan": 116.7,
+        "coord_price_best_hi_yuan": 248.25
+      },
+      {
+        "r_pct": 6.0,
+        "implied_terminal_total_yi": 53.46,
+        "implied_terminal_main_yi": 52.23,
+        "multiple_vs_e0_main": 0.39,
+        "coord_price_likely_lo_yuan": 105.0,
+        "coord_price_likely_hi_yuan": 105.0,
+        "coord_price_best_hi_yuan": 223.3
+      },
+      {
+        "r_pct": 6.5,
+        "implied_terminal_total_yi": 59.02,
+        "implied_terminal_main_yi": 57.79,
+        "multiple_vs_e0_main": 0.43,
+        "coord_price_likely_lo_yuan": 95.16,
+        "coord_price_likely_hi_yuan": 95.16,
+        "coord_price_best_hi_yuan": 202.32
+      },
+      {
+        "r_pct": 7.0,
+        "implied_terminal_total_yi": 64.76,
+        "implied_terminal_main_yi": 63.53,
+        "multiple_vs_e0_main": 0.47,
+        "coord_price_likely_lo_yuan": 86.78,
+        "coord_price_likely_hi_yuan": 86.78,
+        "coord_price_best_hi_yuan": 184.45
+      },
+      {
+        "r_pct": 7.5,
+        "implied_terminal_total_yi": 70.68,
+        "implied_terminal_main_yi": 69.45,
+        "multiple_vs_e0_main": 0.51,
+        "coord_price_likely_lo_yuan": 79.56,
+        "coord_price_likely_hi_yuan": 79.56,
+        "coord_price_best_hi_yuan": 169.07
+      },
+      {
+        "r_pct": 8.0,
+        "implied_terminal_total_yi": 76.77,
+        "implied_terminal_main_yi": 75.54,
+        "multiple_vs_e0_main": 0.56,
+        "coord_price_likely_lo_yuan": 73.29,
+        "coord_price_likely_hi_yuan": 73.29,
+        "coord_price_best_hi_yuan": 155.7
+      },
+      {
+        "r_pct": 8.5,
+        "implied_terminal_total_yi": 83.04,
+        "implied_terminal_main_yi": 81.81,
+        "multiple_vs_e0_main": 0.6,
+        "coord_price_likely_lo_yuan": 67.79,
+        "coord_price_likely_hi_yuan": 67.79,
+        "coord_price_best_hi_yuan": 143.99
+      },
+      {
+        "r_pct": 9.0,
+        "implied_terminal_total_yi": 89.49,
+        "implied_terminal_main_yi": 88.26,
+        "multiple_vs_e0_main": 0.65,
+        "coord_price_likely_lo_yuan": 62.94,
+        "coord_price_likely_hi_yuan": 62.94,
+        "coord_price_best_hi_yuan": 133.66
+      },
+      {
+        "r_pct": 9.5,
+        "implied_terminal_total_yi": 96.12,
+        "implied_terminal_main_yi": 94.88,
+        "multiple_vs_e0_main": 0.7,
+        "coord_price_likely_lo_yuan": 58.63,
+        "coord_price_likely_hi_yuan": 58.63,
+        "coord_price_best_hi_yuan": 124.48
+      },
+      {
+        "r_pct": 10.0,
+        "implied_terminal_total_yi": 102.92,
+        "implied_terminal_main_yi": 101.69,
+        "multiple_vs_e0_main": 0.75,
+        "coord_price_likely_lo_yuan": 54.79,
+        "coord_price_likely_hi_yuan": 54.79,
+        "coord_price_best_hi_yuan": 116.28
+      },
+      {
+        "r_pct": 10.5,
+        "implied_terminal_total_yi": 109.91,
+        "implied_terminal_main_yi": 108.68,
+        "multiple_vs_e0_main": 0.8,
+        "coord_price_likely_lo_yuan": 51.33,
+        "coord_price_likely_hi_yuan": 51.33,
+        "coord_price_best_hi_yuan": 108.92
+      },
+      {
+        "r_pct": 11.0,
+        "implied_terminal_total_yi": 117.08,
+        "implied_terminal_main_yi": 115.85,
+        "multiple_vs_e0_main": 0.85,
+        "coord_price_likely_lo_yuan": 48.21,
+        "coord_price_likely_hi_yuan": 48.21,
+        "coord_price_best_hi_yuan": 102.28
+      },
+      {
+        "r_pct": 11.5,
+        "implied_terminal_total_yi": 124.43,
+        "implied_terminal_main_yi": 123.2,
+        "multiple_vs_e0_main": 0.9,
+        "coord_price_likely_lo_yuan": 45.39,
+        "coord_price_likely_hi_yuan": 45.39,
+        "coord_price_best_hi_yuan": 96.27
+      },
+      {
+        "r_pct": 12.0,
+        "implied_terminal_total_yi": 131.96,
+        "implied_terminal_main_yi": 130.73,
+        "multiple_vs_e0_main": 0.96,
+        "coord_price_likely_lo_yuan": 42.83,
+        "coord_price_likely_hi_yuan": 42.83,
+        "coord_price_best_hi_yuan": 90.8
+      }
+    ]
+  },
+  "extras": [
+    {
+      "key": "总市值_港元",
+      "value": 817.38,
+      "unit": "亿港元",
+      "meaning": "估值日港股总市值（亿港元）"
+    },
+    {
+      "key": "汇率_港币",
+      "value": 0.85596,
+      "unit": "—",
+      "meaning": "估值日国家外汇管理局港币兑人民币中间价"
+    },
+    {
+      "key": "汇率_美元",
+      "value": 6.7,
+      "unit": "—",
+      "meaning": "终局海外销售额折人民币主口径汇率假设"
+    },
+    {
+      "key": "全部股本",
+      "value": 9.4114,
+      "unit": "亿股",
+      "meaning": "港交所月报全部已发行普通股股本（法定库存股 0）"
+    },
+    {
+      "key": "归母净资产_26H1",
+      "value": 84.86,
+      "unit": "亿元",
+      "meaning": "2026-06-30 归母净资产（商誉为 0，可信与报表一致）"
+    },
+    {
+      "key": "校准净现金C",
+      "value": 34.38,
+      "unit": "亿元",
+      "meaning": "2026-06-30 扣受限资金与客户预收后的校准净现金"
+    },
+    {
+      "key": "备考净现金C",
+      "value": 50.26,
+      "unit": "亿元",
+      "meaning": "计入 2026-10 配售与 11 月购股后的备考净现金"
+    },
+    {
+      "key": "偏紧极限_含息",
+      "value": 99.86,
+      "unit": "亿元",
+      "meaning": "双开关偏紧对照：依沃西海外压至 110 亿美元且其他海外及股权归零时的含息终局"
+    }
+  ]
+}
