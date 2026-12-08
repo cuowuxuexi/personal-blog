@@ -1,0 +1,941 @@
+{
+  "schema_version": "dossier.v2",
+  "generated_from": "R03_底表.json",
+  "identity": {
+    "code": "0700.HK",
+    "hk_code": "0700.HK",
+    "name": "腾讯控股",
+    "industry": "互联网平台",
+    "version": "v1",
+    "valuation_date": "2026-12-07",
+    "decided_date": "2026-12-08"
+  },
+  "verdict": {
+    "position_tag": "极限区",
+    "tolerance_tag": "容错薄",
+    "short_badge": "极限区 · 容错薄",
+    "rewrite_direction": "两边未分",
+    "allocation_note": "无",
+    "one_line_summary": "估值日现价 339.20 港元（总市值 26,155.09 亿元），在统一 10% 尺子、外口袋净上市投资十年释放三成而七成长留、2027 年内口袋纯主业自由现金流归零脉冲、2028 年起稳态转化率 0.95 的主口径下，押的是 2036 年纯主业年利润 3,212.93 亿元（含七成留存息 3,299.99 亿元）；它越过理性 3,000.00 亿元（坐标价 322.82 港元），落在理性与极限 4,000.00 亿元之间的极限区，容错偏薄。改写卡在 2027 年 3 月下旬 2026 年报披露的算力回落斜率、折旧高台与回购是否恢复。",
+    "core_conflict": "静态看，市盈率 11.08 倍、市净率 2.27 倍显得便宜；但把总市值拆成两只口袋后，外口袋 4,174.12 亿元净上市投资在三成释放、七成长留的口径下只值 1,783.90 亿元（约为 C 的 42.7%），剩下 24,371.19 亿元全压在内口袋主业上，还要先扛过 2027 年一年自由现金流归零。于是现价要求纯主业从 2025 年起点 1,885.62 亿元做到 1.70 倍、十年年化 5.5%，比理性高出 7.1%，离极限只差 19.7%。另一头，2026 年补课式算力投入正在叠成 2028–2030 年的滚动折旧高台（中等回落档 2030 年峰值 1,225 亿元，2025 年基数 265.80 亿元），叠加新人工智能拖累（3Q26 单季隐含拖累 152.0 亿元；按年亏五百亿元情景代入，2028 年主业净利率压到约 19.8%，2025 年为 25.1%）；要回到理性档 26.0%，得等 2031–2033 年补课批次相继折满退场。价格押的是退场之后的修复，而退场之前的三年正好是容错最薄的一段。"
+  },
+  "hypothesis": {
+    "version": "H2",
+    "main_proposition": "这是研究者对现价定价条件的拆解假说，不是对市场共识的实测。在统一 10% 尺子与两阶段脉冲口径下，研究者把现价 339.20 港元读成同时押了四件事：一是 2026–2027 年算力补课在 2028 年起回落，自由现金流归零只持续 2027 年一年、2028 年起以 0.95 的转化率回流；二是微信 14.49 亿月活生态、人际社交付费网游与广告加载空间继续撑起 2036 年约 11,500.00 亿元以上的总收入；三是新人工智能亏损在折旧高台期间收口，腾讯云增长来自外部真实付费；四是 4,174.12 亿元净上市投资三成有序释放、七成长留贡献每年 87.06 亿元税后息，且算力高峰过后自由现金流以高比例回到分红回购。四件事都成立，纯主业要做到 3,212.93 亿元，已越过理性 3,000.00 亿元。",
+    "alternative_reading": "这一轮算力军备竞赛演变为多年高强度消耗，2028 年起投入回落不了（慢回落档 2032 年总折旧仍有 1,521 亿元），或新人工智能拖累继续扩大，把 2028–2030 年主业净利率压穿 20%（高峰更厚参照格 2028 年仅 18.26%），自由现金流归零延长到两年（押的纯主业升到 3,497.98 亿元），回购长期停滞、上市股票变现被算力消耗。在这种读法下，生意交出的利润落向底线或压力档，按现价买入的长期年化回报会滑向底线档的 7.01% 甚至压力档的 6.51%。",
+    "pillars": [
+      {
+        "id": "P1",
+        "name": "算力补课回落斜率与 2028–2030 滚动折旧墙",
+        "required": "2026–2027 年补课之后，2028 年起每年转固回落到中等回落档（约千亿元一年）或更低；2027 年内口袋纯主业自由现金流归零只持续一年，2028 年起转化率回到 0.95；2028 年主业净利率守在 19.8% 附近不再下穿，2031 年起补课批次相继折满退场后修复到理性 26.0%。",
+        "current": "2026 年前三季度全口径算力投入占营收 49.1%（常规现金资本开支 26.5%），二、三季度算力预付款流出 1,374.00 亿元，2026-09-30 非流动预付款 1,629.01 亿元，近四季公司口径自由现金流只有 78.00 亿元。管理层在 3Q26 电话会称现金资本开支已在峰值，2026–2027 年按季上下波动后再下降。2025 年末电脑设备平均剩余年限 4.1 年；按 5 年直线逐批折旧，中等回落档 2028 年总折旧 1,026 亿元、2030 年峰值 1,225 亿元。",
+        "bull_case": "管理层口述 2028 年同样算力的采购单价会明显下降、算力效率逐年倍增；若投入按快回落档走，2032 年总折旧降到 804 亿元，归零脉冲只有一年，主业净利率在 2031 年后修复，纯主业有机会走到理性以上。",
+        "risk": "慢回落档 2032 年总折旧仍有 1,521 亿元（2026 年批已退场，2027 年批仍有最后半年尾额），2026–2027 两批到 2033 年才完全退场；若归零脉冲延长到两年，现价押的纯主业升到 3,497.98 亿元；若 2028 年起转化率只有 0.80，升到 3,996.71 亿元，几乎贴着极限 4,000.00 亿元。",
+        "fragile": true
+      },
+      {
+        "id": "P2",
+        "name": "微信 14.49 亿月活生态、人际社交付费网游与广告加载空间",
+        "required": "2036 年集团总收入走到理性 11,500.00 亿元（十年估值路径年化约 +4.3%，按 2025→2036 跨 11 个财年折算约 +3.9%），游戏、广告与金融科技三块底盘维持中高个位数增长，营销服务毛利率在人工智能运营成本消化后回升。",
+        "current": "3Q26 微信及 WeChat 合并月活 14.49 亿；国内游戏收入 476.0 亿元（同比 +11%），增值服务毛利率 64.1%；营销服务收入 430.0 亿元（同比 +19%），但毛利率 52.4%，较 3Q25 的 56.7% 同比降 4.3 个百分点、较 2Q26 的 57.3% 环比降 4.9 个百分点；国际游戏 189.0 亿元（同比 −9%），日均付费增值服务账户 2.53 亿（同比 −5%）。视频号广告加载率按 1Q26 电话会管理层原话仍在行业最低、约 4%–5%（2Q26 称仍远低于短视频行业平均），但缺 2026 年第三方同业一手对比。",
+        "bull_case": "腾讯挣的是付费游戏玩家的钱，人与人互动的社交网游与人和算法玩的免费内容是两条线、边界清晰；视频号加载率低于短视频同业，人工智能广告技术同时抬点击与单价，广告还有可用的加载余量。",
+        "risk": "营销服务增速跌破 10% 且毛利率继续被人工智能运营成本侵蚀；免费短剧与独立人工智能入口分流微信时长；前沿人工智能降低个人开发游戏难度，独立与小团队作品分流长青大作的付费盘。",
+        "fragile": false
+      },
+      {
+        "id": "P3",
+        "name": "新人工智能亏损收口与腾讯云外部真实付费兑现",
+        "required": "新人工智能单季隐含拖累在 2027–2028 年企稳并收窄，不突破约 200 亿元一季；腾讯云与 WorkBuddy 的增长以外部客户真实付费为主体，毛利可见，而不是集团内部采购或低毛利算力转租堆出来的收入。",
+        "current": "3Q26 含与不含新人工智能产品的非公认准则经营利润差 152.0 亿元（两行之差，非公司直接披露的亏损），剔除新人工智能后经营盈利 833.0 亿元；非公认准则研发 324.0 亿元；腾讯云收入同比 +35%；WorkBuddy 近七日年化总收入超过 5.0 亿美元（总收入，非利润）。管理层被问何时盈利时答 No one knows。",
+        "bull_case": "腾讯更像一个产品交付平台：聚合国内开源模型，加上自研的高频小模型，算力与模型契合度不至于被甩开；WorkBuddy 已有付费分层与重度用户按量买 token，推理可在国产芯片上运行，云收入受管制冲击有限。",
+        "risk": "自研前沿模型处在头部厂商最弱一档；微信体量太大，在当前算力单价下难以全量铺开人工智能功能，多数用户用不到、投放不精准；云收入被证实高度依赖集团内部采购或低毛利转租，单季拖累破 200 亿元且没有收口时间表。",
+        "fragile": false
+      },
+      {
+        "id": "P4",
+        "name": "股东回报纪律恢复与 5,054.00 亿元上市持仓变现流向",
+        "required": "4,174.12 亿元净上市投资按三成十年有序释放、七成长留每年贡献 87.06 亿元税后息；算力高峰过后，2028 年起自由现金流以高比例回到分红与回购，回购在 2027 年恢复常态节奏。",
+        "current": "2026-09-30 上市投资公允价值 5,054.00 亿元（2025 年末为 6,727 亿元，九个月下降 1,673 亿元）；已核持仓覆盖 68.1%–70.2%，其中宽松口径战略持股占已核子集 67.8%。三季度公开可核卖出毛额约 199.9 亿元，公告净处置款 84.0 亿元并称用于支持人工智能投资。回购从 2024 年 1,120 亿港元、2025 年 800 亿港元，缩到 2026 年截至 10 月 15 日 324 亿港元，三季报后连续 19 天无回购披露；2026-09-30 账面净现金为 −707.63 亿元（负值即净负债）。",
+        "bull_case": "腾讯在分红上相对大方；2028 年后资本开支回落，自由现金流以 0.95 转化率回流，回购与股息回到高比例回馈，成熟财务股的有序释放给回购补充弹药。",
+        "risk": "2027 年回购继续大幅缩水或停摆，卖股回流被低效算力投入吃掉；约 1,507–1,613 亿元上市持仓找不到对应标的，外口袋价值与释放节奏都看不清。",
+        "fragile": false
+      }
+    ]
+  },
+  "attributions": [
+    {
+      "item": "估值日 2026-12-07 收盘价 339.20 港元、主口径股本 90.0628 亿股、总市值 26,155.09 亿元",
+      "category": "事实",
+      "basis": "港股不复权收盘价双源一致；股本取已发行不含库存股再剔受托人持股；汇率取估值日中间价 0.85616。"
+    },
+    {
+      "item": "统一比较尺子 10%、十年几何爬坡",
+      "category": "用户定",
+      "basis": "全项目统一回报要求，研究者定，不随公司调整；滑块给出 4%–12% 对照。"
+    },
+    {
+      "item": "2025 校准归母 2,141.89 亿元、含息起点 2,009.99 亿元与不含息纯主业起点 W 1,885.62 亿元",
+      "category": "推算",
+      "basis": "报表归母剔除投资公司净损益、减值与资产处置，再剔上市联营分占与股息，最后扣全部现金与上市投资年税后息 124.37 亿元。"
+    },
+    {
+      "item": "2026-09-30 上市投资公允价值 5,054.00 亿元",
+      "category": "事实",
+      "basis": "三季度业绩演示表外披露，含特殊目的载体应占部分；附注 8、9、10 三项合计 5,123.7 亿元，比表外高约 69.7 亿元，公告无调节表。"
+    },
+    {
+      "item": "校准净现金 C 4,174.12 亿元与全额年税后息 I 124.37 亿元",
+      "category": "推算",
+      "basis": "上市投资公允价值加账面净现金（−707.63 亿元，负值即净负债），再扣少数股东份额 172.25 亿元；I 按 2025 年实际息率与 25% 税率折算，不含上市联营分占（已在起点另扣）。"
+    },
+    {
+      "item": "外口袋净上市投资十年释放 30%、长留 70%",
+      "category": "用户定",
+      "basis": "研究者终审定：只按三成有序释放，其余用于后续算力投入与产业股权；释放 0%、50%、100% 的敏感性另列对照。"
+    },
+    {
+      "item": "2027 年内口袋纯主业自由现金流归零一年、2028 年起稳态转化率 0.95",
+      "category": "用户定",
+      "basis": "研究者终审定；转化率参照 2016–2025 十年扣权益结算股份支付后利润变现金比例 0.95。外口袋按计划折现，无重复计价；2026 年前三季度现金资本开支与预付已入 09-30 净负债，四季度尾季缺口是未纳入模型的边界。"
+    },
+    {
+      "item": "三个数：底线 1,885.62 亿元、理性 3,000.00 亿元、极限 4,000.00 亿元（2036 年纯主业年利润）",
+      "category": "用户定",
+      "basis": "底线守住 2025 年纯主业起点；理性为总收入 11,500.00 亿元乘净利率 26.0%，极限为 14,300.00 亿元乘 28.0%，均圆整后由研究者终审定。"
+    },
+    {
+      "item": "现价押的 2036 年纯主业 3,212.93 亿元（含息 3,299.99 亿元）",
+      "category": "模型读数",
+      "basis": "总市值减外口袋现值 1,783.90 亿元后，对内口袋主业估值按两阶段脉冲二分反算。"
+    },
+    {
+      "item": "三档坐标价 234.33 / 322.82 / 398.71 港元与现价回报 7.01% / 9.58% / 11.43%",
+      "category": "模型读数",
+      "basis": "同一套两阶段脉冲在 10% 下正算坐标市值，再令坐标总值等于现价总市值反解回报。"
+    },
+    {
+      "item": "2026–2032 年逐批 5 年直线折旧表（中等回落档 2028 年 1,026 亿元、2030 年峰值 1,225 亿元）",
+      "category": "推算",
+      "basis": "锚定 2025 年报附注 17 电脑设备净值 1,202.99 亿元与 2024、2025 年添置，新批年中入账首年半额；2028 年起每年转固的四档回落斜率是情景假设。"
+    },
+    {
+      "item": "2025 年末电脑设备平均剩余年限 4.1 年",
+      "category": "推算",
+      "basis": "期末净值 1,202.99 亿元除以 2025 年四季度年化折旧 293.85 亿元；附注 17 对电脑类只披露报废净额，未单列处置成本与累计折旧。"
+    },
+    {
+      "item": "3Q26 新人工智能隐含拖累 152.0 亿元",
+      "category": "推算",
+      "basis": "公告剔除新人工智能后的非公认准则经营利润减去演示含新人工智能的同口径利润；是两行之差，不是公司直接披露的亏损额，各季产品清单有变。"
+    },
+    {
+      "item": "上市持仓已核覆盖 68.1%–70.2%",
+      "category": "推算",
+      "basis": "按 2026-09-30 价汇总已核持仓 3,440.9 亿元，叠加外部候选后 3,547.1 亿元；仍有约 1,507–1,613 亿元找不到对应标的。"
+    },
+    {
+      "item": "管理层口述视频号广告加载率约 4%–5%、低于短视频同业",
+      "category": "事实",
+      "basis": "管理层电话会口述（1Q26 首席战略官 James Mitchell 原话称行业最低、约 4%–5%；2Q26 称仍远低于短视频行业平均）；属于事实的是管理层口述本身，缺 2026 年同业同口径第三方一手对比，与同业差距属待验证前提。"
+    },
+    {
+      "item": "三季报后连续 19 天无回购披露",
+      "category": "事实",
+      "basis": "披露易目录 2026-11-18 至 12-07 无回购类披露；停手原因无一手材料。"
+    },
+    {
+      "item": "2028 年起算力投入回落（中等回落档每年约千亿元转固）",
+      "category": "假设",
+      "basis": "管理层口述 2028 年后资本开支下降、采购单价下降，叠加研究者对全球无力长期承担此量级建设的判断；5G 资本开支周期只作外部行业类比，不作承重依据。"
+    }
+  ],
+  "premises": [
+    {
+      "id": "PR1",
+      "category": "物理与制度约束",
+      "reusable_for_industry": true,
+      "statement": "算力补课的 5 年滚动折旧机制：服务器与算力设备转固后按约 5 年直线逐批折旧（2026 年批按已转固节奏首年加权折算、第六年补齐余数，2027 年起各新批年中入账首年半额）。2026 年批在 2031 年底折满、2032 年起退场；2027 年批在 2032 年仍有最后半年尾额，2026–2027 两批到 2033 年才完全退场。2026–2027 两年补课转固是一个量，2026–2030 年多批滚动叠出的千亿折旧高台是另一个量，两者不能混写。",
+      "evidence_boundary": "2025 年报附注 17 只给电脑及其他营运设备 2~10 年的区间，未单列服务器与图形处理器年限；电脑类只披露报废净额；4.1 年是净值除以四季度年化折旧的推算，2026 年前三季度实际折旧 298.82 亿元与 5–6 年寿命相容。1,629.01 亿元非流动预付款的转固节奏未披露。",
+      "supports": "P1；也是后续比较阿里、谷歌、Meta 同一轮算力周期时的统一折旧口径。",
+      "falsification_text": "2026 年报若披露服务器折旧年限明显短于 5 年或出现大额减值，2028–2030 年折旧高台会更高更陡；若明显长于 5 年，高台变低但退场推迟。",
+      "thresholds": [
+        {
+          "metric": "2026 年报披露的服务器与算力设备折旧年限",
+          "op": "<",
+          "value": 5,
+          "unit": "年",
+          "key": null,
+          "window": "2027 年 3 月下旬（2026 年报）"
+        },
+        {
+          "metric": "中等回落档 2030 年滚动折旧峰值",
+          "op": ">",
+          "value": 1225,
+          "unit": "亿元",
+          "key": "中等回落_2030峰值折旧",
+          "window": "2028–2030 年报"
+        }
+      ],
+      "evidence_keys": [
+        "电脑设备平均剩余年限_2025末",
+        "电脑设备净值_2025末",
+        "电脑设备Q425年化折旧",
+        "物业设备折旧_9M26",
+        "中等回落_2028总折旧",
+        "中等回落_2030峰值折旧",
+        "中等回落_2032退场后折旧"
+      ]
+    },
+    {
+      "id": "PR2",
+      "category": "研究假设",
+      "reusable_for_industry": false,
+      "statement": "2028 年起腾讯每年算力转固回落到中等回落档（约千亿元一年）或更低，2027 年自由现金流归零只持续一年。依据是管理层口述的现金资本开支见顶与 2028 年采购单价下降，以及研究者对全球企业无力长期承担此量级建设的判断。",
+      "evidence_boundary": "回落斜率没有任何公司指引数字；5G 资本开支见顶后回落只作外部行业类比，不写成必然规律，也不作承重依据；腾讯是否陷入循环重投，只用它自己 2027–2028 年的资本开支指引与增量回报来验。",
+      "supports": "P1、P4",
+      "falsification_text": "2027 年资本开支指引继续加码、或 2028 年仍无回落线索，归零脉冲延长到两年，现价押的纯主业从 3,212.93 亿元升到 3,497.98 亿元。",
+      "thresholds": [
+        {
+          "metric": "2028 年起每年算力转固（慢回落档下限）",
+          "op": ">=",
+          "value": 1300,
+          "unit": "亿元",
+          "key": null,
+          "window": "2027–2028 年报与资本开支指引"
+        },
+        {
+          "metric": "内口袋纯主业自由现金流归零持续年数",
+          "op": ">=",
+          "value": 2,
+          "unit": "年",
+          "key": null,
+          "window": "2028 年报"
+        }
+      ],
+      "evidence_keys": [
+        "现金CapEx_9M26",
+        "算力预付款流出_Q2Q3",
+        "全口径算力占营收_9M26",
+        "近四季公司FCF",
+        "押的纯主业_两年脉冲q095",
+        "去重2028净利率_中等回落AI500"
+      ]
+    },
+    {
+      "id": "PR3",
+      "category": "物理与制度约束",
+      "reusable_for_industry": true,
+      "statement": "人工智能平台的体量经济与云内外采购边界：用户体量越大，人工智能功能全量铺开的算力账单越大，而多数用户用不到这些功能，投放难以精准；合并报表层虽已抵消集团内部交易，但演示稿单列的云增速未披露是否包含抵消前的集团内部算力结算，且抵消后的对外云收入里，低毛利外租图形处理器与高毛利模型服务的占比及毛利均未拆开，就判断不了云增长赚的是不是高质量外部客户利润。",
+      "evidence_boundary": "腾讯云未拆外部图形处理器转租、模型即服务与集团内部采购的占比及毛利；新人工智能拖累 152.0 亿元是两行利润之差，不是直接披露的亏损；豆包、元宝等第三方监测数据无可回溯原件，只作线索。",
+      "supports": "P3；同一边界后续用于比较阿里云、火山引擎与谷歌云。",
+      "falsification_text": "新人工智能单季拖累突破约 200 亿元且没有收口时间表，或云收入被证实主要来自集团内部采购与低毛利转租。",
+      "thresholds": [
+        {
+          "metric": "新人工智能产品单季隐含拖累",
+          "op": ">",
+          "value": 200,
+          "unit": "亿元",
+          "key": "新AI隐含拖累_3Q26",
+          "window": "2027 年逐季"
+        },
+        {
+          "metric": "腾讯云收入同比增速",
+          "op": "<",
+          "value": 15,
+          "unit": "%",
+          "key": "腾讯云增速_3Q26",
+          "window": "2027 年逐季"
+        }
+      ],
+      "evidence_keys": [
+        "新AI隐含拖累_3Q26",
+        "剔新AI经营盈利_3Q26",
+        "研发费用_3Q26",
+        "腾讯云增速_3Q26",
+        "WorkBuddy年化总收入",
+        "微信合并月活_3Q26",
+        "中国MaaS市场_2026H1"
+      ]
+    },
+    {
+      "id": "PR4",
+      "category": "历史归纳",
+      "reusable_for_industry": true,
+      "statement": "人际社交付费网游与算法免费内容的边界：付费社交网游的底层是人与人互动的社交网络，挣的是愿意付费、粘性强的玩家的钱；短剧与短视频是人和算法玩的免费内容，用户本身就难产生高游戏价值。两者会有侵蚀，但是两条线，侵蚀先落在长视频这类单向内容上。",
+      "evidence_boundary": "3Q26 国内游戏同比 +11%、增值服务毛利率 64.1% 创近三年新高，同期社交网络收入因长视频订阅下滑同比 −1%；国内游戏用户 6.83 亿已近人口渗透顶部。游戏单品集中度与长青数量未披露；前沿人工智能降低个人开发游戏难度的影响还没有可量化数据。",
+      "supports": "P2；后续比较网易及海外游戏平台时复用。",
+      "falsification_text": "国内游戏收入连续两个季度同比转负，或增值服务毛利率回落到 60% 以下，同时独立与小团队人工智能原生游戏在付费榜持续挤占头部长青作品。",
+      "thresholds": [
+        {
+          "metric": "国内游戏收入同比增速（连续两季）",
+          "op": "<",
+          "value": 0,
+          "unit": "%",
+          "key": null,
+          "window": "2027 年逐季"
+        },
+        {
+          "metric": "增值服务分部毛利率",
+          "op": "<",
+          "value": 60,
+          "unit": "%",
+          "key": "VAS毛利率_3Q26",
+          "window": "2027 年逐季"
+        }
+      ],
+      "evidence_keys": [
+        "国内游戏收入_3Q26",
+        "VAS毛利率_3Q26",
+        "社交网络收入_3Q26",
+        "国内游戏大盘_2025",
+        "国内游戏玩家_2025",
+        "网易游戏毛利率_3Q26"
+      ]
+    },
+    {
+      "id": "PR5",
+      "category": "历史归纳",
+      "reusable_for_industry": false,
+      "statement": "算力高峰过后，腾讯扣权益结算股份支付后的利润能以约 0.95 的比例变成可分配现金，这是 2016–2025 十年累计转化率 0.95 的延续。",
+      "evidence_boundary": "十年序列含 2021–2023 年投资减值大年；2025 年权益结算股份支付占营收 3.41%，高于 2% 提示线；算力高峰期的转化率已被 2027 年归零脉冲单独处理，不在此前提内。",
+      "supports": "P1、P4",
+      "falsification_text": "2028–2029 年扣股份支付后的利润变现金比例持续低于 0.90，现价押的纯主业升到 3,443.10 亿元以上。",
+      "thresholds": [
+        {
+          "metric": "2028 年起扣权益结算股份支付后的利润变现金比例",
+          "op": "<",
+          "value": 0.9,
+          "unit": "",
+          "key": "稳态转化率主口径",
+          "window": "2028–2029 年报"
+        }
+      ],
+      "evidence_keys": [
+        "十年扣SBC现金转化q",
+        "稳态转化率主口径",
+        "权益结算SBC_2025",
+        "SBC占营收_2025",
+        "押的纯主业_q090",
+        "押的纯主业_q100"
+      ]
+    },
+    {
+      "id": "PR6",
+      "category": "研究假设",
+      "reusable_for_industry": false,
+      "statement": "外口袋 4,174.12 亿元净上市投资只按三成十年有序释放，其余七成长期战略留存，每年贡献 87.06 亿元等价税后息；外口袋合计只值 1,783.90 亿元。",
+      "evidence_boundary": "约 1,507–1,613 亿元上市持仓找不到对应标的；极兔、智谱、途虎、Swiggy 约 102 亿元股数未取到一手原件；附注三项合计与表外披露差约 69.7 亿元未解；拼多多、Sea、富途、Snap 股数为 2021–2024 年旧申报。",
+      "supports": "P4",
+      "falsification_text": "上市股票净处置连续两年全部流向算力而回购不恢复，三成释放的回馈部分落空；或战略持股被大规模变现，留存七成的假设改写。",
+      "thresholds": [
+        {
+          "metric": "2027 年全年股份回购金额",
+          "op": "<",
+          "value": 324,
+          "unit": "亿港元",
+          "key": "回购金额_2026至1015",
+          "window": "2027 年报"
+        }
+      ],
+      "evidence_keys": [
+        "上市投资公允价值_2026Q3",
+        "校准净现金C",
+        "外口袋总现值_r10",
+        "外口袋留存年息",
+        "已核上市持仓覆盖率",
+        "机械桥接覆盖率",
+        "可核战略持股占比上限",
+        "上市权益附注三项合计"
+      ]
+    },
+    {
+      "id": "PR7",
+      "category": "研究假设",
+      "reusable_for_industry": false,
+      "statement": "外部芯片与算力管制是阶段性、全中国互联网人工智能行业共同面对的约束，只要有钱花就有解决办法；它拉长的是训练节奏，推理与云收入可在国产芯片上运行。",
+      "evidence_boundary": "管理层称推理可在有限的国产芯片上高效运行、云收入不会受到实质冲击；1260H 名单与 2026 年 11 月新规对海外游戏子公司和远程算力的实际影响没有一手证据。",
+      "supports": "P1、P3",
+      "falsification_text": "管制导致腾讯云增速明显失速，或训练迭代长期停滞，使自研高频小模型也追不上同业。",
+      "thresholds": [
+        {
+          "metric": "腾讯云收入同比增速",
+          "op": "<",
+          "value": 15,
+          "unit": "%",
+          "key": "腾讯云增速_3Q26",
+          "window": "2027 年逐季"
+        }
+      ],
+      "evidence_keys": [
+        "腾讯云增速_3Q26",
+        "中国MaaS市场_2026H1"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "window": "2027 年 3 月下旬（2026 年报）",
+      "indicator": "2026 年第四季度现金资本开支与自由现金流；2027 年资本开支指引与 2028 年有无回落线索",
+      "thresholds": [
+        {
+          "metric": "2027 年资本开支指引相对 2026 年",
+          "op": ">",
+          "value": 0,
+          "unit": "%",
+          "key": null,
+          "window": "2027 年 3 月下旬"
+        },
+        {
+          "metric": "内口袋纯主业自由现金流归零持续年数",
+          "op": ">=",
+          "value": 2,
+          "unit": "年",
+          "key": null,
+          "window": "2027 年 3 月下旬"
+        }
+      ],
+      "threshold_text": "正向：现金资本开支见顶回落、2028 年金额有指引，归零脉冲只持续一年；负向：2027 年指引继续加码或无 2028 年线索，归零延长到两年（押的纯主业升到 3,497.98 亿元）。",
+      "direction": "两边都可能：回落有指引则 P1 站稳、容错变厚；继续加码则押的利润向极限逼近、容错更薄。",
+      "can_change_verdict": true
+    },
+    {
+      "window": "2027 年 3 月下旬（2026 年报）",
+      "indicator": "非流动预付款（2026-09-30 为 1,629.01 亿元）附注明细与转固节奏",
+      "thresholds": [
+        {
+          "metric": "非流动预付款项、按金及其他余额",
+          "op": ">",
+          "value": 1629.01,
+          "unit": "亿元",
+          "key": "非流动预付款_2026Q3",
+          "window": "2026-12-31"
+        }
+      ],
+      "threshold_text": "正向：预付款开始结算转固且不再膨胀，折旧爬坡与现金流出能对上；负向：预付款继续攀升而转固迟滞，折旧高台往后推。",
+      "direction": "决定折旧高台是落在 2028–2030 年还是继续后移。",
+      "can_change_verdict": true
+    },
+    {
+      "window": "2027 年 3 月下旬（2026 年报）",
+      "indicator": "服务器与电脑设备折旧年限、有无异常减值",
+      "thresholds": [
+        {
+          "metric": "披露的服务器与算力设备折旧年限",
+          "op": "<",
+          "value": 5,
+          "unit": "年",
+          "key": null,
+          "window": "2026 年报附注"
+        }
+      ],
+      "threshold_text": "正向：折旧年限确认在 5 年左右且无异常减值；负向：年限缩到 5 年以下或出现减值，2028–2030 年折旧高台抬高。",
+      "direction": "改写 P1 的高台高度与退场时点。",
+      "can_change_verdict": true
+    },
+    {
+      "window": "2027 年 3 月下旬起逐季",
+      "indicator": "新人工智能产品单季隐含拖累（3Q26 为 152.0 亿元）",
+      "thresholds": [
+        {
+          "metric": "新人工智能产品单季隐含拖累",
+          "op": ">",
+          "value": 200,
+          "unit": "亿元",
+          "key": "新AI隐含拖累_3Q26",
+          "window": "2027 年逐季"
+        }
+      ],
+      "threshold_text": "正向：单季拖累企稳并收窄，出现转盈时间表；负向：单季拖累破 200 亿元且无收口，2028–2029 年主业净利率被打穿 20%。",
+      "direction": "持续扩大则另一种读法占上风。",
+      "can_change_verdict": true
+    },
+    {
+      "window": "2027 年逐季",
+      "indicator": "营销服务增速与毛利率、视频号加载率、腾讯云与 WorkBuddy 的外部真实付费",
+      "thresholds": [
+        {
+          "metric": "营销服务收入同比增速",
+          "op": "<",
+          "value": 10,
+          "unit": "%",
+          "key": null,
+          "window": "2027 年逐季"
+        },
+        {
+          "metric": "营销服务分部毛利率",
+          "op": "<",
+          "value": 52.4,
+          "unit": "%",
+          "key": "营销服务毛利率_3Q26",
+          "window": "2027 年逐季"
+        }
+      ],
+      "threshold_text": "正向：营销毛利率回升、视频号加载率上行、云与 WorkBuddy 兑现外部真付费；负向：营销增速跌破 10%，云被证实高度依赖低毛利转租或集团内部采购。",
+      "direction": "改写 P2、P3 的收入端与毛利端。",
+      "can_change_verdict": true
+    },
+    {
+      "window": "2027 年 3 月下旬起",
+      "indicator": "回购是否恢复、2026 年度末期股息与 2027 年回购节奏",
+      "thresholds": [
+        {
+          "metric": "2027 年全年股份回购金额",
+          "op": "<",
+          "value": 324,
+          "unit": "亿港元",
+          "key": "回购金额_2026至1015",
+          "window": "2027 年全年"
+        }
+      ],
+      "threshold_text": "正向：三季报后的停手结束，回购与股息明示增加；负向：2027 年回购继续大幅缩水或停摆，减持回流被低效算力消耗。",
+      "direction": "改写 P4 与外口袋三成释放的回馈去向。",
+      "can_change_verdict": true
+    },
+    {
+      "window": "2027–2028 年长期观察",
+      "indicator": "前沿人工智能降低个人开发游戏难度，对长青游戏付费留存、独立团队发行与腾讯自身人工智能游戏工具链的影响",
+      "thresholds": [],
+      "threshold_text": "正向：腾讯借自己的人工智能工具链与社交分发强化长青游戏复利与体验护城河；负向：独立与小团队人工智能原生游戏持续分流头部大作付费盘，而腾讯未能自我革新。",
+      "direction": "长期改写 P2 的游戏底盘；短期不单独触发结论变化，累积到可量化时再定。",
+      "can_change_verdict": true
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q1",
+      "question": "约 1,507–1,613 亿元上市持仓找不到对应标的，附注三项合计 5,123.7 亿元与表外 5,054.00 亿元之间约 69.7 亿元差额如何调节？",
+      "linked_pillar": "P4",
+      "evidence_needed": "2026 年报投资附注逐项明细、港交所权益披露与海外 13F/13D 原件、极兔与智谱等四笔外部候选的一手股数。"
+    },
+    {
+      "id": "Q2",
+      "question": "三季报后连续 19 天无回购披露的原因是什么，2027 年回购预算是多少？",
+      "linked_pillar": "P4",
+      "evidence_needed": "披露易逐日回购原件、2026 年报董事会对回购与末期股息的表述、2027 年首季回购节奏。"
+    },
+    {
+      "id": "Q3",
+      "question": "腾讯云 +35% 的增长里，外部客户真实付费与集团内部采购、算力转租各占多少，毛利各是多少？",
+      "linked_pillar": "P3",
+      "evidence_needed": "分部或云业务分项收入与毛利、模型即服务与 WorkBuddy 付费结构披露，以及与阿里云同口径的外部客户拆分。"
+    },
+    {
+      "id": "Q4",
+      "question": "微信时长与视频号加载率相对同业还有多大空间，新人工智能在微信体量下怎样走到盈利？",
+      "linked_pillar": "P2",
+      "evidence_needed": "微信人均时长的权威第三方序列、2026 年抖音快手与 Meta 同口径加载率对照、管理层对小微与 WorkBuddy 单位成本与盈利时间表的表述。"
+    },
+    {
+      "id": "Q5",
+      "question": "前沿人工智能降低个人开发游戏难度，会怎样重塑长青游戏生态与腾讯的发行和平台位置？",
+      "linked_pillar": "P2",
+      "evidence_needed": "2027–2028 年独立与小团队人工智能原生游戏的付费榜份额、腾讯长青游戏付费留存与流水、腾讯人工智能游戏工具链落地情况。"
+    },
+    {
+      "id": "Q6",
+      "question": "2028 年起算力投入究竟按哪条斜率回落，2026 年四季度尾季缺口有多大？",
+      "linked_pillar": "P1",
+      "evidence_needed": "2026 年报四季度现金资本开支与预付款、2027 年资本开支指引、非流动预付款转固明细。"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "QT1",
+      "text": "Anyway, looking at the cash CapEx level, we think that that is at peak levels, and cash CapEx may bounce up and down around this peak level through the rest of 2026 and 2027 on a quarterly basis, and then we expect it to reduce beyond there.（中文读法：现金资本开支已在峰值，2026 年余下时间与 2027 年按季在峰值附近上下波动，此后预计下降。）",
+      "source": "腾讯 3Q26 业绩电话会，James Mitchell（首席战略官），段首时间戳 [0:27:44]；第三方转写文字稿（StockAnalysis）",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "QT2",
+      "text": "Secondly, the pricing that we actually see in 2026, 2027 is actually elevated. As we go into 2028, even if you need to buy the same thing, you should expect the price should come down quite significantly.（中文读法：2026、2027 年的采购价格偏高，进入 2028 年即使买同样的东西，价格也应明显下降。）",
+      "source": "腾讯 3Q26 业绩电话会，Martin Lau（总裁），段首时间戳 [0:30:35]；第三方转写文字稿（StockAnalysis）",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "QT3",
+      "text": "It is indeed a change in terms of the AI chip availability.（中文读法：2025 年资本开支低于此前指引，确实是人工智能芯片可得性的变化，而非战略或需求预期改变。）",
+      "source": "腾讯 3Q25 业绩电话会，Martin Lau（总裁），段首时间戳 [0:32:51]；第三方转写文字稿（StockAnalysis）",
+      "date": "2025-11-13"
+    },
+    {
+      "id": "QT4",
+      "text": "Non-IFRS operating profit, excluding new AI products’ contributions, increased by 8% year-on-year to RMB83.3 billion.（中文读法：剔除新人工智能产品贡献后的非公认准则经营利润同比增 8%；与演示中含新人工智能的同口径利润相减即得隐含拖累，非公司直接披露的亏损额。）",
+      "source": "腾讯 2026 年第三季度业绩公告（文本版第 307–310 行）",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "QT5",
+      "text": "Over time, we know these products will generate, first of all, usage, then revenue, and then, over time, profit. Exactly when would that happen? No one knows.（中文读法：这些产品会先带来使用量，再带来收入，最终带来利润；确切何时，没人知道。）",
+      "source": "腾讯 3Q26 业绩电话会，Martin Lau（总裁），答大和证券提问，段首时间戳 [1:10:17]；第三方转写文字稿（StockAnalysis）",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "QT6",
+      "text": "WorkBuddy's annualized gross revenue over the last seven days has exceeded $500 million, which is more than 2x of Tencent Meeting, which was launched seven years ago.（中文读法：近七日年化总收入下限，是总收入，不是利润。）",
+      "source": "腾讯 3Q26 业绩电话会，Martin Lau（总裁），段首时间戳 [0:04:58]；第三方转写文字稿（StockAnalysis）",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "QT7",
+      "text": "In terms of the advertising revenue, you know, factually our ad load on Video Accounts is still the lowest in the industry, at 4%-5%. There's, you know, clearly a substantial headroom for us to increase the ad load.（中文读法：视频号广告加载率在 1Q26 仍处行业最低的 4%–5%、仍有明显提升空间；2Q26 电话会 [0:15:25] 续称仍远低于短视频行业平均，但同业对照缺第三方一手数据。）",
+      "source": "腾讯 1Q26 业绩电话会，James Mitchell（首席战略官），段首时间戳 [1:05:32]；第三方转写文字稿（StockAnalysis）",
+      "date": "2026-05-13"
+    },
+    {
+      "id": "QT8",
+      "text": "During the quarter, net divestment proceeds was RMB8.4bn, which we will use to support our AI investments（中文读法：本季投资组合净处置所得用于支持人工智能投资；这是整个组合的净额，不能与已知卖出毛额直接相减。）",
+      "source": "腾讯 3Q26 业绩演示第 25 页",
+      "date": "2026-11-18"
+    }
+  ],
+  "valuation_anchor": {
+    "price": {
+      "close_yuan": 339.2,
+      "market_cap_yi": 26155.09,
+      "pe_ttm": 11.08,
+      "pe_forward": 11.13,
+      "pb": 2.27
+    },
+    "implied": {
+      "unified_r_pct": 10.0,
+      "horizon_years": 10,
+      "ramp_shape": "geometric",
+      "multiple_label": "纯主业",
+      "terminal_total_yi": 3299.99,
+      "terminal_main_yi": 3212.93,
+      "multiple_vs_e0_main": 1.7,
+      "cagr_total_pct": 5.28,
+      "cagr_main_pct": 5.47,
+      "terminal_price_yuan": 407.14,
+      "hold_irr_pct": 10.46,
+      "e0_total_yi": 1972.68,
+      "e0_main_yi": 1885.62,
+      "excess_cash_yi": 4174.12,
+      "cash_interest_yi": 87.06,
+      "q_primary": 0.95
+    },
+    "three_scenarios": {
+      "floor": {
+        "terminal_total_yi": 1972.68,
+        "coord_price_yuan": 234.33,
+        "implied_return_pct": 7.01,
+        "cagr_total_pct": 0.0,
+        "vs_price_pct": -30.92,
+        "coord_pe_ttm": 7.65,
+        "coord_pb": 1.57,
+        "terminal_price_yuan": 243.61,
+        "hold_irr_pct": 4.93
+      },
+      "likely": {
+        "terminal_total_yi_range": [
+          3087.06,
+          3087.06
+        ],
+        "coord_price_yuan_range": [
+          322.82,
+          322.82
+        ],
+        "implied_return_pct_range": [
+          9.58,
+          9.58
+        ],
+        "cagr_total_pct_range": [
+          4.58,
+          4.58
+        ],
+        "vs_price_pct_range": [
+          -4.83,
+          -4.83
+        ],
+        "coord_pe_ttm_range": [
+          10.54,
+          10.54
+        ],
+        "coord_pb_range": [
+          2.16,
+          2.16
+        ],
+        "terminal_price_yuan_range": [
+          380.9,
+          380.9
+        ],
+        "hold_irr_pct_range": [
+          9.73,
+          9.73
+        ]
+      },
+      "best": {
+        "terminal_total_yi_range": [
+          4087.06,
+          4087.06
+        ],
+        "coord_price_yuan_range": [
+          398.71,
+          398.71
+        ],
+        "implied_return_pct_range": [
+          11.43,
+          11.43
+        ],
+        "cagr_total_pct_range": [
+          7.56,
+          7.56
+        ],
+        "vs_price_pct_range": [
+          17.54,
+          17.54
+        ],
+        "coord_pe_ttm_range": [
+          13.02,
+          13.02
+        ],
+        "coord_pb_range": [
+          2.67,
+          2.67
+        ],
+        "terminal_price_yuan_range": [
+          504.1,
+          504.1
+        ],
+        "hold_irr_pct_range": [
+          12.84,
+          12.84
+        ]
+      }
+    },
+    "yields": {
+      "zero_growth_return_pct": 7.01,
+      "dividend_yield_pct": 1.56,
+      "dividend_buyback_yield_pct": 2.63
+    },
+    "slider_grid": [
+      {
+        "r_pct": 4.0,
+        "implied_terminal_total_yi": 978.4,
+        "implied_terminal_main_yi": 891.34,
+        "multiple_vs_e0_main": 0.47,
+        "coord_price_likely_lo_yuan": 886.29,
+        "coord_price_likely_hi_yuan": 886.29,
+        "coord_price_best_hi_yuan": 1136.59
+      },
+      {
+        "r_pct": 4.5,
+        "implied_terminal_total_yi": 1123.92,
+        "implied_terminal_main_yi": 1036.86,
+        "multiple_vs_e0_main": 0.55,
+        "coord_price_likely_lo_yuan": 781.22,
+        "coord_price_likely_hi_yuan": 781.22,
+        "coord_price_best_hi_yuan": 998.3
+      },
+      {
+        "r_pct": 5.0,
+        "implied_terminal_total_yi": 1276.63,
+        "implied_terminal_main_yi": 1189.57,
+        "multiple_vs_e0_main": 0.63,
+        "coord_price_likely_lo_yuan": 697.3,
+        "coord_price_likely_hi_yuan": 697.3,
+        "coord_price_best_hi_yuan": 887.98
+      },
+      {
+        "r_pct": 5.5,
+        "implied_terminal_total_yi": 1436.98,
+        "implied_terminal_main_yi": 1349.92,
+        "multiple_vs_e0_main": 0.72,
+        "coord_price_likely_lo_yuan": 628.75,
+        "coord_price_likely_hi_yuan": 628.75,
+        "coord_price_best_hi_yuan": 797.97
+      },
+      {
+        "r_pct": 6.0,
+        "implied_terminal_total_yi": 1605.42,
+        "implied_terminal_main_yi": 1518.36,
+        "multiple_vs_e0_main": 0.81,
+        "coord_price_likely_lo_yuan": 571.72,
+        "coord_price_likely_hi_yuan": 571.72,
+        "coord_price_best_hi_yuan": 723.21
+      },
+      {
+        "r_pct": 6.5,
+        "implied_terminal_total_yi": 1782.41,
+        "implied_terminal_main_yi": 1695.35,
+        "multiple_vs_e0_main": 0.9,
+        "coord_price_likely_lo_yuan": 523.57,
+        "coord_price_likely_hi_yuan": 523.57,
+        "coord_price_best_hi_yuan": 660.15
+      },
+      {
+        "r_pct": 7.0,
+        "implied_terminal_total_yi": 1968.41,
+        "implied_terminal_main_yi": 1881.35,
+        "multiple_vs_e0_main": 1.0,
+        "coord_price_likely_lo_yuan": 482.37,
+        "coord_price_likely_hi_yuan": 482.37,
+        "coord_price_best_hi_yuan": 606.29
+      },
+      {
+        "r_pct": 7.5,
+        "implied_terminal_total_yi": 2163.87,
+        "implied_terminal_main_yi": 2076.81,
+        "multiple_vs_e0_main": 1.1,
+        "coord_price_likely_lo_yuan": 446.74,
+        "coord_price_likely_hi_yuan": 446.74,
+        "coord_price_best_hi_yuan": 559.78
+      },
+      {
+        "r_pct": 8.0,
+        "implied_terminal_total_yi": 2369.26,
+        "implied_terminal_main_yi": 2282.2,
+        "multiple_vs_e0_main": 1.21,
+        "coord_price_likely_lo_yuan": 415.63,
+        "coord_price_likely_hi_yuan": 415.63,
+        "coord_price_best_hi_yuan": 519.23
+      },
+      {
+        "r_pct": 8.5,
+        "implied_terminal_total_yi": 2585.07,
+        "implied_terminal_main_yi": 2498.01,
+        "multiple_vs_e0_main": 1.32,
+        "coord_price_likely_lo_yuan": 388.25,
+        "coord_price_likely_hi_yuan": 388.25,
+        "coord_price_best_hi_yuan": 483.59
+      },
+      {
+        "r_pct": 9.0,
+        "implied_terminal_total_yi": 2811.79,
+        "implied_terminal_main_yi": 2724.73,
+        "multiple_vs_e0_main": 1.45,
+        "coord_price_likely_lo_yuan": 363.96,
+        "coord_price_likely_hi_yuan": 363.96,
+        "coord_price_best_hi_yuan": 452.03
+      },
+      {
+        "r_pct": 9.5,
+        "implied_terminal_total_yi": 3049.92,
+        "implied_terminal_main_yi": 2962.86,
+        "multiple_vs_e0_main": 1.57,
+        "coord_price_likely_lo_yuan": 342.28,
+        "coord_price_likely_hi_yuan": 342.28,
+        "coord_price_best_hi_yuan": 423.91
+      },
+      {
+        "r_pct": 10.0,
+        "implied_terminal_total_yi": 3299.99,
+        "implied_terminal_main_yi": 3212.93,
+        "multiple_vs_e0_main": 1.7,
+        "coord_price_likely_lo_yuan": 322.82,
+        "coord_price_likely_hi_yuan": 322.82,
+        "coord_price_best_hi_yuan": 398.71
+      },
+      {
+        "r_pct": 10.5,
+        "implied_terminal_total_yi": 3562.52,
+        "implied_terminal_main_yi": 3475.46,
+        "multiple_vs_e0_main": 1.84,
+        "coord_price_likely_lo_yuan": 305.26,
+        "coord_price_likely_hi_yuan": 305.26,
+        "coord_price_best_hi_yuan": 376.0
+      },
+      {
+        "r_pct": 11.0,
+        "implied_terminal_total_yi": 3838.07,
+        "implied_terminal_main_yi": 3751.01,
+        "multiple_vs_e0_main": 1.99,
+        "coord_price_likely_lo_yuan": 289.33,
+        "coord_price_likely_hi_yuan": 289.33,
+        "coord_price_best_hi_yuan": 355.45
+      },
+      {
+        "r_pct": 11.5,
+        "implied_terminal_total_yi": 4127.21,
+        "implied_terminal_main_yi": 4040.15,
+        "multiple_vs_e0_main": 2.14,
+        "coord_price_likely_lo_yuan": 274.83,
+        "coord_price_likely_hi_yuan": 274.83,
+        "coord_price_best_hi_yuan": 336.76
+      },
+      {
+        "r_pct": 12.0,
+        "implied_terminal_total_yi": 4430.51,
+        "implied_terminal_main_yi": 4343.45,
+        "multiple_vs_e0_main": 2.3,
+        "coord_price_likely_lo_yuan": 261.57,
+        "coord_price_likely_hi_yuan": 261.57,
+        "coord_price_best_hi_yuan": 319.71
+      }
+    ]
+  },
+  "extras": [
+    {
+      "key": "总市值_港元",
+      "value": 30549.3,
+      "unit": "亿港元",
+      "meaning": "估值日港币总市值"
+    },
+    {
+      "key": "汇率_港元",
+      "value": 0.85616,
+      "unit": "元/港元",
+      "meaning": "估值日港元兑人民币汇率中间价"
+    },
+    {
+      "key": "主口径股本",
+      "value": 90.0628,
+      "unit": "亿股",
+      "meaning": "估值日主口径股本（已发行不含库存股减受托人持股）"
+    },
+    {
+      "key": "外口袋释放现值_r10",
+      "value": 913.3,
+      "unit": "亿元",
+      "meaning": "净上市投资三成 10 年等额释放及递减余额生息在 10% 下的现值"
+    },
+    {
+      "key": "外口袋总现值_r10",
+      "value": 1783.9,
+      "unit": "亿元",
+      "meaning": "外部净上市投资口袋在 10% 下的合计现值"
+    },
+    {
+      "key": "内口袋主业估值_r10",
+      "value": 24371.19,
+      "unit": "亿元",
+      "meaning": "扣除 10% 外口袋现值后内口袋纯主业承担的总市值"
+    },
+    {
+      "key": "全额现金年税后息I",
+      "value": 124.37,
+      "unit": "亿元",
+      "meaning": "校准净现金池 C 按 2025 实际息率（169.09÷4,256.21）与 25% 税率折算的年等价税后息（不含上市联营分占，后者已在起点 E0_a 另扣）"
+    },
+    {
+      "key": "压力_含息",
+      "value": 1787.06,
+      "unit": "亿元",
+      "meaning": "压力参照档含七成留存息年利润"
+    },
+    {
+      "key": "压力_坐标价",
+      "value": 218.97,
+      "unit": "港元",
+      "meaning": "压力参照档在统一 10% 尺子下的每股港元坐标价"
+    },
+    {
+      "key": "押的纯主业_q100",
+      "value": 3007.43,
+      "unit": "亿元",
+      "meaning": "2027 归零脉冲下 2028 起满分转化（`q=1.00`）押的纯主业终局"
+    },
+    {
+      "key": "中等回落_2030峰值折旧",
+      "value": 1225.0,
+      "unit": "亿元",
+      "meaning": "5 年逐批折旧中等回落档 2030 年滚动折旧平台峰值"
+    },
+    {
+      "key": "新AI隐含拖累_3Q26",
+      "value": 152.0,
+      "unit": "亿元",
+      "meaning": "2026Q3 含与不含新 AI 产品的 Non-IFRS 经营利润差额（非公司直接披露亏损额）"
+    }
+  ]
+}

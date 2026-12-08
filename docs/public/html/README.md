@@ -89,5 +89,6 @@ docs/public/html/report-<slug>/
 | `report-688235-sh/` | 百济神州研报（七页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-9926-hk/` | 康方生物研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-1801-hk/` | 信达生物研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
+| `report-0700-hk/` | 腾讯控股研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 
 最后更新：2026-11-22
