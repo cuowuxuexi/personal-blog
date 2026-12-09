@@ -92,5 +92,6 @@ docs/public/html/report-<slug>/
 | `report-0700-hk/` | 腾讯控股研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-3690-hk/` | 美团研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-pdd-o/` | 拼多多研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
+| `report-9988-hk/` | 阿里巴巴研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 
 最后更新：2026-11-22
