@@ -1,6 +1,6 @@
 (function () {
-  var WIDTH_KEY = 'my002714-r08:width';
-  var DATA = window["MY_REPORT"] || {};
+  var WIDTH_KEY = 'muyuan002714-v2:width';
+  var DATA = window["MUYUAN002714_V2"] || {};
 
   // 版宽切换：只存版宽
   function applyWidth(w) {
