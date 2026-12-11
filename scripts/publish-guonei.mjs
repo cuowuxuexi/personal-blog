@@ -16,6 +16,7 @@ import {
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 const SITE_PATH = /^(docs\/|panel\/|content-catalog\/|scripts\/|package\.json|pnpm-lock\.yaml)/
+const BUILD_IMPACT_PATH = /^(docs\/|content-catalog\/|package\.json|pnpm-lock\.yaml|scripts\/write-build-metadata\.mjs)/
 
 /** 工作区里没提交、因而这次不会上线的站点文件（只用于提示）。 */
 export function uncommittedSitePaths(porcelain) {
@@ -28,6 +29,24 @@ export function uncommittedSitePaths(porcelain) {
     if (SITE_PATH.test(rel)) paths.push(rel)
   }
   return paths
+}
+
+/** 会影响 vitepress 构建产物的未提交路径（非空时必须走干净 worktree 隔离构建）。 */
+export function uncommittedBuildPaths(porcelain) {
+  return uncommittedSitePaths(porcelain).filter((rel) => BUILD_IMPACT_PATH.test(rel))
+}
+
+/** 临时 worktree 与主仓 lockfile 一致且主仓 node_modules 存在时，可直接挂目录联接省去 pnpm install。 */
+export function canReuseNodeModules(repoRoot, treeDir) {
+  const srcNm = path.join(repoRoot, 'node_modules')
+  const lockA = path.join(repoRoot, 'pnpm-lock.yaml')
+  const lockB = path.join(treeDir, 'pnpm-lock.yaml')
+  if (!fs.existsSync(srcNm) || !fs.existsSync(lockA) || !fs.existsSync(lockB)) return false
+  try {
+    return fs.readFileSync(lockA, 'utf8') === fs.readFileSync(lockB, 'utf8')
+  } catch {
+    return false
+  }
 }
 
 function run(command, args, { cwd = REPO_ROOT, timeout = 300000, env = process.env } = {}) {
@@ -89,19 +108,46 @@ async function main() {
     throw new Error('未配置国内站上传：请设置 PANEL_GUONEI_KEY，或把 id_ed25519_servers 放到本机 .ssh')
   }
 
-  const pending = uncommittedSitePaths(git(['status', '--porcelain']))
+  const porcelain = git(['status', '--porcelain'])
+  const pending = uncommittedSitePaths(porcelain)
   if (pending.length) {
     console.log(`提示：以下 ${pending.length} 个没提交的站点文件不会上线（从提交 ${sha.slice(0, 7)} 构建）`)
     for (const rel of pending.slice(0, 10)) console.log(`  ${rel}`)
     if (pending.length > 10) console.log('  …')
   }
 
+  const localDistDir = path.join(REPO_ROOT, 'docs', '.vitepress', 'dist')
+  const buildDirty = uncommittedBuildPaths(porcelain)
+  if (process.env.SHIP_REUSE_DIST === '1' && buildDirty.length === 0 && fs.existsSync(path.join(localDistDir, 'index.html'))) {
+    await run(process.execPath, [path.join(REPO_ROOT, 'scripts', 'write-build-metadata.mjs'), localDistDir], {
+      cwd: REPO_ROOT,
+      env: { ...process.env, PANEL_BUILD_SHA: sha },
+    })
+    const expectedBaselineSha = await fetchExpectedBaselineSha()
+    const result = await uploadDist({
+      distDir: localDistDir,
+      config,
+      run,
+      sha,
+      expectedBaselineSha,
+    })
+    console.log(`cuowo.cn 已上传 ${result.mode} sha=${sha}（复用本地 dist）`)
+    return
+  }
+
   const tree = fs.mkdtempSync(path.join(os.tmpdir(), `guonei-${sha.slice(0, 7)}-`))
   fs.rmSync(tree, { recursive: true, force: true })
   git(['worktree', 'add', '--detach', tree, sha])
+  const treeNm = path.join(tree, 'node_modules')
+  let linkedNodeModules = false
   try {
     const distDir = path.join(tree, 'docs', '.vitepress', 'dist')
-    await runPnpm(['install', '--frozen-lockfile', '--prefer-offline'], process.env, tree)
+    if (canReuseNodeModules(REPO_ROOT, tree)) {
+      fs.symlinkSync(path.join(REPO_ROOT, 'node_modules'), treeNm, process.platform === 'win32' ? 'junction' : 'dir')
+      linkedNodeModules = true
+    } else {
+      await runPnpm(['install', '--frozen-lockfile', '--prefer-offline'], process.env, tree)
+    }
     await runPnpm(['docs:build'], { ...process.env, VITEPRESS_BASE: '/' }, tree)
     await run(process.execPath, [path.join(tree, 'scripts', 'write-build-metadata.mjs'), distDir], {
       cwd: tree,
@@ -118,8 +164,12 @@ async function main() {
     })
     console.log(`cuowo.cn 已上传 ${result.mode} sha=${sha}`)
   } finally {
-    // node_modules 层级深，git 在 Windows 上删不掉长路径，先由 Node 删
-    fs.rmSync(path.join(tree, 'node_modules'), { recursive: true, force: true })
+    if (linkedNodeModules) {
+      try { fs.unlinkSync(treeNm) } catch {}
+    } else {
+      // node_modules 层级深，git 在 Windows 上删不掉长路径，先由 Node 删
+      fs.rmSync(treeNm, { recursive: true, force: true })
+    }
     try {
       git(['worktree', 'remove', '--force', tree])
     } catch {

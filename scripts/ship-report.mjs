@@ -72,12 +72,12 @@ function git(args, { keepLeading = false } = {}) {
   return keepLeading ? out.trimEnd() : out.trim()
 }
 
-function step(title, command, args) {
+function step(title, command, args, env = process.env) {
   process.stdout.write(`\n▶ ${title}\n`)
   const isWin = process.platform === 'win32'
   const r = isWin
-    ? spawnSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', [command, ...args].join(' ')], { cwd: REPO_ROOT, stdio: 'inherit' })
-    : spawnSync(command, args, { cwd: REPO_ROOT, stdio: 'inherit' })
+    ? spawnSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', [command, ...args].join(' ')], { cwd: REPO_ROOT, env, stdio: 'inherit' })
+    : spawnSync(command, args, { cwd: REPO_ROOT, env, stdio: 'inherit' })
   if (r.status !== 0) throw new Error(`${title} 失败（退出码 ${r.status}）`)
 }
 
@@ -109,9 +109,10 @@ async function verifyOnline({ sha, slug, company }) {
   return title
 }
 
-function pushAndPublish() {
+function pushAndPublish({ reuseDist = false } = {}) {
   step('推送 main', 'git', ['push', 'origin', 'main'])
-  step('上传 cuowo.cn', process.execPath, [path.join('scripts', 'publish-guonei.mjs')])
+  const env = reuseDist ? { ...process.env, SHIP_REUSE_DIST: '1' } : process.env
+  step('上传 cuowo.cn', process.execPath, [path.join('scripts', 'publish-guonei.mjs')], env)
 }
 
 async function main() {
@@ -175,7 +176,7 @@ async function main() {
   git(['commit', '-m', `feat: ${isNew ? '落地' : '更新'}${r.company}研报`])
   const sha = git(['rev-parse', 'HEAD'])
   process.stdout.write(`\n已提交 ${sha.slice(0, 7)}（只含 ${rel}/ 与 ${README_REL}）\n`)
-  pushAndPublish()
+  pushAndPublish({ reuseDist: true })
   const title = await verifyOnline({ sha, slug: r.slug, company: r.company })
   process.stdout.write(`\n线上核对通过：${ORIGIN}/html/${r.slug}/ 「${title}」\n`)
 }
