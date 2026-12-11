@@ -96,5 +96,6 @@ docs/public/html/report-<slug>/
 | `report-9618-hk/` | 京东研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-300498-sz/` | 温氏股份研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-cost-o/` | 好市多研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
+| `report-000876-sz/` | 新希望研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 
 最后更新：2026-11-22
