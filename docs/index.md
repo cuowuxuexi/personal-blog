@@ -10,6 +10,8 @@ outline: false
 
 <SiteMasthead />
 
+<TopicShelf :limit="3" featured />
+
 <VideoShelf :limit="3" featured />
 
 <ResearchDesk />

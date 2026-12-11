@@ -188,6 +188,7 @@ export function currentTitlesForFile(catalog, publicHref) {
 export function checkHtmlSource(html, options = {}) {
   const failures = []
   const catalog = options.catalog
+  const repoRoot = options.repoRoot || ''
   const label = options.label || 'html'
   const publicHref = options.publicHref || ''
   const currentTitles = options.currentTitles || currentTitlesForFile(catalog, publicHref)
@@ -247,7 +248,11 @@ export function checkHtmlSource(html, options = {}) {
       continue
     }
     if (pathname.startsWith('/')) {
-      if (!catalog.links.has(pathname) && !standaloneHtmlFile(pathname)) {
+      if (
+        !catalog.links.has(pathname)
+        && !standaloneHtmlFile(pathname)
+        && !(repoRoot && isKnownSitePath(repoRoot, catalog, pathname))
+      ) {
         failures.push(`${label}: unknown site path ${pathname}`)
       }
     }
@@ -398,6 +403,7 @@ export function checkStandaloneHtml(repoRoot = REPO_ROOT) {
     failures.push(
       ...checkHtmlSource(html, {
         catalog,
+        repoRoot,
         publicHref,
         label: rel,
         currentTitles: currentTitlesForFile(catalog, publicHref),

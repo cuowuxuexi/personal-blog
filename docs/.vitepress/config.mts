@@ -10,6 +10,7 @@ import {
 import { normalizeDisplayMath } from './normalize-math.mjs'
 import { normalizeWeeklyEntryHeadings } from './normalize-weekly-headings.mjs'
 import { loadReports, siteTokenCss } from './research-reports.mjs'
+import { loadTopics } from './topics.mjs'
 import { loadVideos } from './videos.mjs'
 import { emitStandaloneCoverPages, serveStandaloneHtmlPlugin, standaloneHtmlFile } from './standalone-html.mjs'
 
@@ -24,12 +25,13 @@ import { emitStandaloneCoverPages, serveStandaloneHtmlPlugin, standaloneHtmlFile
 const hermesDiaryNav = hermesSidebarItems(loadHermesDiaryPostsFromFs())
 const { cssVars } = loadReports()
 const siteTokens = siteTokenCss(cssVars)
+const hasTopics = loadTopics().length > 0
 const hasVideos = loadVideos().length > 0
 const themeColor = cssVars.find(([name]) => name === '--primary')?.[1] || '#1d4ed8'
 const siteBase = (process.env.VITEPRESS_BASE || '/').replace(/\/?$/, '/')
 
 function pageClassFor(relativePath: string): string {
-  if (['index.md', '投资/index.md', '归档.md', '视频/index.md'].includes(relativePath)) return 'site-list'
+  if (['index.md', '投资/index.md', '归档.md', '专题/index.md', '视频/index.md'].includes(relativePath)) return 'site-list'
   if (relativePath.startsWith('投资哲学/') || relativePath === '关于.md') return 'site-article'
   if (['投资/投研/', '投资/周记/', 'AI与生活/', '大问题/'].some((p) => relativePath.startsWith(p))) {
     return 'site-archive'
@@ -98,6 +100,7 @@ export default defineConfig({
 
     nav: [
       { text: '研报', link: '/', activeMatch: '^/(投资/)?$' },
+      ...(hasTopics ? [{ text: '专题', link: '/专题/', activeMatch: '^/专题/' }] : []),
       ...(hasVideos ? [{ text: '视频', link: '/视频/', activeMatch: '^/视频/' }] : []),
       { text: '方法', link: '/投资哲学/', activeMatch: '^/投资哲学/' },
       { text: '归档', link: '/归档', activeMatch: '^/(归档$|投资/投研/|投资/周记/|AI与生活/|大问题/)' },

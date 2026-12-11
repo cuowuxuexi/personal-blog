@@ -12,6 +12,7 @@ import ResearchCount from './components/ResearchCount.vue'
 import ResearchDirectory from './components/ResearchDirectory.vue'
 import ResearchDesk from './components/ResearchDesk.vue'
 import SiteMasthead from './components/SiteMasthead.vue'
+import TopicShelf from './components/TopicShelf.vue'
 import VideoShelf from './components/VideoShelf.vue'
 import ArchiveIndex from './components/ArchiveIndex.vue'
 import WeeklyEntry from './components/WeeklyEntry.vue'
@@ -35,6 +36,7 @@ export default {
     app.component('ResearchDirectory', ResearchDirectory)
     app.component('ResearchDesk', ResearchDesk)
     app.component('SiteMasthead', SiteMasthead)
+    app.component('TopicShelf', TopicShelf)
     app.component('VideoShelf', VideoShelf)
     app.component('ArchiveIndex', ArchiveIndex)
     app.component('WeeklyEntry', WeeklyEntry)

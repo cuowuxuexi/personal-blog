@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>公众号版 · 履约重力与收入密度：从山姆、宜家到美团小象，算清中国现代食杂零售的终局天花板</title>
+<style>
+  body { margin: 0; background: #eceef1; }
+  .toolbar { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 12px 20px; background: #ffffff; border-bottom: 1px solid #d8dadd; font: 13px/1.6 system-ui, "Microsoft YaHei", sans-serif; color: #475569; }
+  .toolbar button { padding: 8px 18px; border: 0; border-radius: 6px; background: #b45309; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .toolbar button:hover { opacity: .9; }
+  .paper { max-width: 677px; margin: 28px auto 48px; padding: 32px 22px; background: #ffffff; box-shadow: 0 2px 18px rgba(0,0,0,.06); }
+</style>
+<script>
+var usingLocalPreview = false;
+function fallbackLocal(img) {
+  if (!img || img.dataset.fb) return;
+  img.dataset.fb = '1';
+  if (img.dataset.localSrc) {
+    img.src = img.dataset.localSrc;
+    usingLocalPreview = true;
+  }
+}
+document.addEventListener('DOMContentLoaded', function () {
+  var imgs = document.querySelectorAll('#article img[data-local-src]');
+  for (var i = 0; i < imgs.length; i++) {
+    if (imgs[i].complete && imgs[i].naturalWidth === 0) fallbackLocal(imgs[i]);
+  }
+});
+</script>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="copyArticle(this)">复制全文到公众号</button>
+  <span id="img-status">点击复制 → 打开 mp.weixin.qq.com 新建图文 → 正文里 Ctrl+V（请先将博客上传上线，图片会自动从 blog.cuowo.win 转存）。<br />
+  <strong>建议主标题</strong>：履约重力与收入密度：从山姆、宜家到美团小象，算清中国现代食杂零售的终局天花板<br />
+  <strong>备选标题</strong>：我在山姆每单只买两百块，它怎么干出 8 家 35 亿超级大店？<br />
+  <strong>建议摘要</strong>：一场五回合深度对谈：拆开 200 元日常单与 35 亿超级母仓的数学账、宜家同城关七店的反差、县域代购破亿真假，一路算清中国前置仓、硬折扣与多多买菜的终局天花板。</span>
+</div>
+
+<div class="paper">
+<!-- ↓↓↓ 以下 #article 为复制区：全部内联样式，公众号安全，零绿色 ↓↓↓ -->
+<section id="article" style="margin:0;padding:0;font-family:'SourceHanSerifCN','Noto Serif SC','Songti SC','STSong','PingFang SC','Microsoft YaHei',serif;font-size:15.5px;line-height:28px;color:#1e293b;background-color:transparent;">
+
+  <p style="margin:0 0 10px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:1.5px;color:#b45309;">零售与本地生活 · 五回合深度对谈</p>
+
+  <h1 style="margin:0 0 14px;font-size:24px;line-height:34px;font-weight:700;color:#0f172a;">履约重力与收入密度：从山姆、宜家到美团小象，算清中国现代食杂零售的终局天花板</h1>
+
+  <p style="margin:0 0 18px;font-size:14px;line-height:24px;color:#475569;">从山姆云仓、宜家同城关店与县域代购出发，一路追问到“还有没有第二家山姆”、社区硬折扣、美团小象超市与拼多多社区团购的真实天花板。</p>
+
+  <p style="margin:0 0 20px;padding:0;"><img src="https://blog.cuowo.win/images/topics/sams-and-china-grocery/cover.jpg" data-online-src="https://blog.cuowo.win/images/topics/sams-and-china-grocery/cover.jpg" data-local-src="../docs/public/images/topics/sams-and-china-grocery/cover.jpg" onerror="fallbackLocal(this)" alt="中国现代食杂零售剖面" style="display:block;width:100%;height:auto;border:1px solid #dce3ec;margin:0;" /></p>
+
+  <section style="margin:0 0 20px;padding:14px 16px;background-color:#faf6f0;border-left:3px solid #b83b28;font-size:14.5px;line-height:26px;color:#334155;">
+    <p style="margin:0 0 8px;">这场对谈起于看完好市多与沃尔玛财报后的一个生活反差：沃尔玛 FY2026 年报披露中国净销售飙到 246.23 亿美元（+23.3%），管理层明言 2025 年中国预计有 8 家山姆单店年销突破 5 亿美元（约 35 亿+ 人民币），且线上占一半以上、线上线下双盈利。</p>
+    <p style="margin:0;">可回到普通两三口小家庭的日常体验，在山姆买一单不过两百来块。顺着这个反差一路追问下去，竟然把中国现代零售最底层的牌一张张全掀了出来。</p>
+  </section>
+
+  <section style="margin:0 0 28px;padding:14px 16px;border:1px solid #e7c9a6;background-color:#fffcf7;">
+    <p style="margin:0 0 4px;font-size:12px;line-height:18px;font-weight:700;color:#b83b28;">贯穿全篇的一条自明公理</p>
+    <p style="margin:0;font-size:15px;line-height:26px;color:#0f172a;">零售能不能赚到钱，本质上只取决于一件事：<strong>你能不能用足够低的履约与损耗成本，高频吃进一家人稳定、可预测的日常预算。</strong></p>
+  </section>
+
+  <!-- ROUND 1 -->
+  <section style="margin:32px 0 0;padding:22px 0 0;border-top:2px solid #0f172a;">
+    <p style="margin:0 0 4px;font-size:12px;line-height:18px;font-weight:700;color:#b83b28;">ROUND 01 / 05</p>
+    <h2 style="margin:0 0 16px;font-size:19px;line-height:28px;font-weight:700;color:#0f172a;">日常才买两百块，山姆凭什么干出 35 亿大店和 6% 净利率？</h2>
+
+    <section style="margin:0 0 18px;padding:14px 16px;background-color:#f8fafc;border:1px solid #dce3ec;border-left:3px solid #1e293b;">
+      <p style="margin:0 0 6px;"><span style="display:inline-block;padding:1px 8px;background-color:#1e293b;color:#ffffff;font-size:12px;line-height:18px;font-weight:700;">追问</span></p>
+      <p style="margin:0 0 10px;font-size:15.5px;line-height:26px;font-weight:700;color:#0f172a;">普通小家庭平时在山姆买一单也就两百块左右，鸡蛋、牛奶在蛋价上涨时明显比不少商超更便宜、更稳。可怎么它就能在中国跑出 8 家年销 35 亿+ 的超级大店，还传出 5%–6% 的高利润率？同一座城市里，同样面向中产的宜家怎么反而连年关店？</p>
+      <p style="margin:0;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:13.5px;line-height:23px;color:#475569;"><strong style="color:#b45309;">问题背后的问题：</strong>普通消费者的日常体感并不夸张，财务与单店产出却高得离谱。山姆的高盈利究竟是中产消费红利，还是藏了一套别人没算清的履约数学？传统沃尔玛大卖场为什么没复制出同样的奇迹？</p>
+    </section>
+
+    <p style="margin:0 0 10px;"><span style="display:inline-block;padding:1px 8px;background-color:#b45309;color:#ffffff;font-size:12px;line-height:18px;font-weight:700;">拆解</span></p>
+    <p style="margin:0 0 14px;">传统零售一直有个死结：开郊区大仓租金便宜，但家庭一个月才开车去囤一两次货，频次低；开社区前置仓离家近、频次高，可每送一单骑手加分拣就要花六七块钱，客单四五十块时配送费直接吃掉近两成收入，怎么干都亏。</p>
+    <p style="margin:0 0 14px;">山姆在中国用一套<strong>“母仓 + 8 到 15 个云仓”</strong>，一次性把这两件事全破了。沃尔玛中国总裁朱晓静在 2025 年投资者大会上用了句极精准的原话：<em>“we actually get to sweat our club assets twice”</em>——把同一座母仓资产周转两遍。</p>
+
+    <h3 style="margin:20px 0 10px;padding-left:10px;border-left:3px solid #b45309;font-size:16.5px;line-height:24px;font-weight:700;color:#0f172a;">1. 两百元小单与 36 亿超级母仓，账本严丝合缝</h3>
+    <p style="margin:0 0 14px;">平时买一单两百来块，对应的正是山姆<strong>云仓极速达的日常补货</strong>——业内测算山姆云仓均单约 230 元，满 99 元免 15kg 运费（2026 年并未下调；2026 年 8 月降到 49 元免运的是沃尔玛大卖场，不是山姆）。周末开车进大仓才是家庭囤货场景（媒体常用约 1,000 元，艾媒 2025 调研众数在 301–1,000 元，近八成会员每两周至少到店一次）。</p>
+    <p style="margin:0 0 14px;">拿一座年销 <strong>36 亿元（5 亿美元）</strong> 的超级母仓（如商业观察家披露 2024 年不含税年销 33.5 亿元的全国店王天津梅江店）拆开算，线上线下各占 50%，即各 18 亿、<strong>各日均 493 万元</strong>：</p>
+    <p style="margin:0 0 10px;padding:10px 12px;background-color:#f8fafc;border:1px solid #e2e8f0;font-size:14px;line-height:24px;">
+      • <strong>线上 18 亿</strong>：按客单 220 元算，全店日均 2.24 万单；挂 <strong>12–15 个云仓</strong>，每仓仅需 <strong>1,494–1,868 单/天</strong>（吻合天津梅江 7 云仓日均 1.3 万单、联商成熟仓 1,700 单实证）。<br />
+      • <strong>线下 18 亿</strong>：按混合客单 700–850 元算，全店每日仅需 <strong>5,802–7,045 笔结账</strong>（约 1.2–1.4 万人次进店，命中梅江店日均 1.5 万人次实证）。<br />
+      • <strong>会员年消费</strong>：2025 年媒体口径 1,400 亿 ÷ 1,070 万付费主卡 = <strong>1.31 万元/主卡</strong>（含 1 张免费亲友副卡）。若前 20% 卓越会员贡献 55% 营收（人均 3.6 万），其余 <strong>80% 普通主卡年均仅 7,360 元</strong>——折合每月 3 次 200 元小单加副卡分摊。
+    </p>
+    <p style="margin:0 0 14px;">最狠的数学在履约端：<strong>同样花 6–9 元让骑手送一单，客单 230 元时配送只占 3%–4%</strong>；云仓只放 1,000 个最高动销爆品、90% 自动补货、2 分钟拣包、损耗约 1.5%、获客成本近零。业内一致测算山姆云仓每天跑 <strong>400 单就打平</strong>，现在仓均早就跑过千单，所以才能实现线上线下双盈利。</p>
+
+    <h3 style="margin:20px 0 10px;padding-left:10px;border-left:3px solid #b45309;font-size:16.5px;line-height:24px;font-weight:700;color:#0f172a;">2. 税后净利率 5%–6.5% 的三路交叉闭环</h3>
+    <p style="margin:0 0 14px;">沃尔玛 10-K 从不单拆山姆中国利润，但三路证据高度闭环：① FY2026 10-K 披露中国净销售 246.23 亿美元、<strong>中国现金所得税 3.82 亿美元</strong>，按 25% 税率侧面对应中国整体税前约 15.3 亿美元（~6.2%）；扣除微亏至微利的 279 家传统大卖场（占收入 20%–25%），反推出山姆税前利润率约 <strong>7.5%–8.6%</strong>、税后净利率约 <strong>5.6%–6.5%</strong>；②《晚点》报道 2024 年约 1,000 亿销售下，除去近 20 亿会员费还实现 <strong>50–70 亿商品销售利润</strong>（税后约 5.3%–6.8%）；③《商业观察家》援引接近人士称净利率 <strong>5%–6%</strong>（另有渠道称 7%，卖方保守按 4%）。</p>
+    <p style="margin:0 0 14px;">之所以比美国山姆（FY26 营业利润率 2.6%，含低毛利汽油）高一倍多，靠的是<strong>单店体量叠云仓复用 + 竞争真空 + 12–18 个月长约波谷锁料</strong>（2026 夏蛋价批发涨超 30% 时，山姆靠限购硬扛近四个月 18.9 元原价才微调 15% 至 21.8 元，用蛋奶烤鸡锁死低价锚，靠 20%–30% 毛利的烘焙和自有品牌赚钱）+ <strong>城投国企代建独栋、山姆低租入驻</strong>。</p>
+    <p style="margin:0 0 14px;">而沃尔玛 <strong>279 家大卖场</strong>（较 2019 年 420 家关停 141 家）不收年费、客单低，硬铺独立云仓算不过账，所以走的是<strong>大店店仓一体 + 20 余家 500㎡ 沃尔玛社区店（店即仓）</strong>，全面上线美团并将免配降至 49 元，与山姆错位抢非会员大众。</p>
+
+    <h3 style="margin:20px 0 10px;padding-left:10px;border-left:3px solid #b45309;font-size:16.5px;line-height:24px;font-weight:700;color:#0f172a;">3. 同城冰火：山姆卖爆的地方，宜家却关店卖楼</h3>
+    <p style="margin:0 0 14px;">宜家中国人民币零售额从 <strong>FY2019 峰值 157.7 亿跌到 FY2024 的 111.5 亿</strong>，英格卡 FY25 国别税表（含内部往来）显示中国区<strong>税前亏损 4.10 亿欧元</strong>、累计亏 −12.03 亿欧元。<strong>2026 年 2 月 2 日，宜家官网宣布一次性停运 7 家大店</strong>（上海宝山、广州番禺、天津中北、南通、徐州、宁波、哈尔滨），并挂牌卖楼。</p>
+    <p style="margin:0 0 14px;padding:10px 14px;background-color:#faf6f0;border-left:3px solid #b45309;font-size:14.5px;line-height:25px;">最扎心的同城反差：宜家关停的<strong>广州番禺</strong>（山姆前五店王）、<strong>天津</strong>（第一店王梅江店 + 26 年 11 月新开红桥店）、<strong>南通</strong>（首店 11 亿+ 且 26 年 8 月签二店）、<strong>上海和宁波</strong>，全是山姆加密爆卖之地。</p>
+    <p style="margin:0 0 14px;">这不是中产消失了，而是四层结构碾压：山姆卖<strong>每周进肚的高频刚需食杂 + 云仓即时化 + 收编中国食品供应链定制</strong>；宜家卖<strong>绑死新房周期的低频耐用品（二手房占比已升至 52%）+ 大件重货难履约 + 被国内源头工厂与源氏木语（年销 286 亿）用 1/3 价格打穿</strong>，免费展厅最终沦为“逛完回家上网搜同款”。</p>
+  </section>
+
+  <!-- ROUND 2 -->
+  <section style="margin:32px 0 0;padding:22px 0 0;border-top:2px solid #0f172a;">
+    <p style="margin:0 0 4px;font-size:12px;line-height:18px;font-weight:700;color:#b83b28;">ROUND 02 / 05</p>
+    <h2 style="margin:0 0 16px;font-size:19px;line-height:28px;font-weight:700;color:#0f172a;">县城代购真能年销破亿吗？山姆为什么吃不下中国九成县城？</h2>
+
+    <section style="margin:0 0 18px;padding:14px 16px;background-color:#f8fafc;border:1px solid #dce3ec;border-left:3px solid #1e293b;">
+      <p style="margin:0 0 6px;"><span style="display:inline-block;padding:1px 8px;background-color:#1e293b;color:#ffffff;font-size:12px;line-height:18px;font-weight:700;">追问</span></p>
+      <p style="margin:0 0 10px;font-size:15.5px;line-height:26px;font-weight:700;color:#0f172a;">既然山姆这么赚钱，而且没有山姆的县城活跃着大量代购，头部年流水据称达几千万甚至破亿，山姆也常封卡退卡。那山姆到底能下沉到什么程度？昆山、晋江、义乌这些县城都开了，它能不能开遍全中国？</p>
+      <p style="margin:0;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:13.5px;line-height:23px;color:#475569;"><strong style="color:#b45309;">问题背后的问题：</strong>连县城都在抢山姆货，山姆中国的开店天花板是不是全中国？还是有一道看不见的收入密度红线锁死了它的疆域？代购到底是大生意，还是门槛缝里漏出来的溢流？</p>
+    </section>
+
+    <p style="margin:0 0 10px;"><span style="display:inline-block;padding:1px 8px;background-color:#b45309;color:#ffffff;font-size:12px;line-height:18px;font-weight:700;">拆解</span></p>
+    <p style="margin:0 0 14px;">截至 2026 年 11 月 19 日，山姆中国在营 <strong>73 家店</strong>，确实开了 4 个县级市（昆山、晋江、张家港、江阴），义乌也预计 2027 年 4 月开业。但把 20 个下沉城市和未开店人口大市的统计局一手公报摆到一张图上，真相立刻自明——<strong>山姆下沉是“假下沉、真掐尖”。</strong></p>
+
+    <p style="margin:18px 0 6px;padding:0;"><img src="https://blog.cuowo.win/images/topics/sams-and-china-grocery/chart1-city-threshold.png" data-online-src="https://blog.cuowo.win/images/topics/sams-and-china-grocery/chart1-city-threshold.png" data-local-src="../docs/public/images/topics/sams-and-china-grocery/chart1-city-threshold.png" onerror="fallbackLocal(this)" alt="山姆20城人口与城镇人均可支配收入散点图" style="display:block;width:100%;height:auto;border:1px solid #dce3ec;" /></p>
+    <p style="margin:0 0 16px;font-size:12.5px;line-height:20px;color:#64748b;text-align:center;">图 1：山姆选址真实红线是“城镇人均可支配收入 5.5–6 万元+”，而非户籍人口总量。</p>
+
+    <p style="margin:0 0 14px;">昆山、江阴、张家港、义乌、晋江的<strong>城镇人均可支配收入全部高达 6.8 万到 9.7 万元</strong>，比大量省会城市还富。反过来，<strong>901 万人口的徐州（城镇 4.69 万）、708 万人口的洛阳（4.79 万）、667 万人口的盐城（5.08 万）</strong>一家山姆大店都开不进去。中国约 <strong>85%–90%</strong> 的普通三四线和县城未来十年都养不起山姆母仓，山姆中国物理上限大约就在 <strong>100–130 家大店</strong>。</p>
+    <p style="margin:0 0 14px;">至于流传的<strong>“县城山姆代购年流水破亿”</strong>，核查全部主流深度媒体后<strong>未找到一例可复算账本的个体破亿实证</strong>。市场口口相传的大数字混了三笔账：① 武汉二批总代自述持 200 张卓越卡（年卡费 13.6 万），按每卡月刷 2.5 万吃满 500 元 2% 返利反推年采购约 6,000 万（满额假设，未核账）；② 湖北“甄选岛”盘 1.5 万㎡仓、40 天开 103 店→自称 200 店（2025 年 10 月停招商），这是<strong>多品牌加盟批发商</strong>（混拼山姆、胖东来、奥乐齐、Costco），创始人反而主动把山姆占比往 20% 以下压；③ 真实县城 300㎡ 山姆严选店（湖北监利样本，山姆占 60%），47 天销 58 万（客单 84.6 元、年化约 <strong>450 万</strong>），毛利近 20%，扣房租、4 人、冷藏车运费、折旧与损耗后<strong>月营业利润仅约 2.1 万元</strong>。</p>
+    <p style="margin:0 0 14px;">底层代购的件加价已卷至 <strong>2–5 元</strong>甚至 0 加价只吃 2% 返利（民生银行一手细则：卓越卡自身 2% 月封顶 500 元，民生联名卡山姆消费 2% 月封顶 <strong>200 元</strong>而非媒体误传的 300 元），个人兼职月净利普遍一两千元。叠山姆 2025–2026 持续升级风控（App 拦异地代下单、限单日单量、2026 年 10 月锁死亲友卡 365 天限绑 2 次、深圳生效判赔 120 万、北京密云分装改期罚 5 万），<strong>代购成不了规模对手，它只是帮市场免费测了一遍：无山姆县城确有高质食杂的真实饥渴。</strong></p>
+  </section>
+
+  <!-- ROUND 3 -->
+  <section style="margin:32px 0 0;padding:22px 0 0;border-top:2px solid #0f172a;">
+    <p style="margin:0 0 4px;font-size:12px;line-height:18px;font-weight:700;color:#b83b28;">ROUND 03 / 05</p>
+    <h2 style="margin:0 0 16px;font-size:19px;line-height:28px;font-weight:700;color:#0f172a;">如果这样看，中国除了山姆以外，还有第二家超市能走出山姆这样的业态吗？</h2>
+
+    <section style="margin:0 0 18px;padding:14px 16px;background-color:#f8fafc;border:1px solid #dce3ec;border-left:3px solid #1e293b;">
+      <p style="margin:0 0 6px;"><span style="display:inline-block;padding:1px 8px;background-color:#1e293b;color:#ffffff;font-size:12px;line-height:18px;font-weight:700;">追问</span></p>
+      <p style="margin:0 0 10px;font-size:15.5px;line-height:26px;font-weight:700;color:#0f172a;">如果这样子看的话，中国除了山姆以外，还有第二家超市能走出山姆这样的业态出来吗？</p>
+      <p style="margin:0;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:13.5px;line-height:23px;color:#475569;"><strong style="color:#b45309;">问题背后的问题：</strong>山姆 5%–6.5% 的超高净利率，到底是“仓储会员店这个好赛道”的红利（后来者能抄作业），还是已经被山姆用先发锁卡和云仓网络焊死的寡头红利？</p>
+    </section>
+
+    <p style="margin:0 0 10px;"><span style="display:inline-block;padding:1px 8px;background-color:#b45309;color:#ffffff;font-size:12px;line-height:18px;font-weight:700;">拆解</span></p>
+    <p style="margin:0 0 14px;">直接给结论：<strong>如果指照搬“收年费郊区大仓 + 高频云仓”的原版山姆业态——未来五年中国大概率不会跑出第二家同量级玩家。</strong>先看截至 2026 年底的真实战场：</p>
+    <p style="margin:0 0 14px;padding:10px 12px;background-color:#f8fafc;border:1px solid #e2e8f0;font-size:14px;line-height:24px;">
+      • <strong>盒马 X 会员店</strong>：巅峰 10 家，<strong>2025 年 8 月 31 日关闭最后一家上海森兰店，线下彻底清零（0 家）</strong>，退回盒马鲜生与超盒算 NB。<br />
+      • <strong>大润发 M 会员店</strong>：巅峰 7 家，2026 年中缩至 <strong>6 家</strong>，部分翻回普通大卖场。<br />
+      • <strong>麦德龙中国</strong>：虽有近百家店，但底盘偏 B 端餐饮采购、不办卡也能进，始终未建成山姆式 C 端心智。<br />
+      • <strong>全球老大 Costco（开市客）</strong>：截至 2026 年底中国大陆停在 <strong>7 家店</strong>（2024 年 5 月后空窗超两年，2030 财年才规划至 16 家且短期不进北方），续卡率仅 <strong>60% 左右</strong>（全球近 90%），2026 年 7 月才联手京东做全国快递，至今无山姆式小时达云仓网。
+    </p>
+    <p style="margin:0 0 14px;">四道硬墙彻底焊死了窗口期：① <strong>付费会员天然排他</strong>（家庭极少愿意为买同类食材交第二份年费，山姆熬了 21 年到今天 73 店、超 1,070 万主卡已经把顶层家庭先锁住）；② <strong>城投低租代建 + 500+ 小时达云仓的本土变异</strong>，连全球 79% 自持物业的 Costco 都学不动；③ <strong>12–18 个月供应链正循环砸钱买不来</strong>，靠短期补贴抄爆品一停就亏；④ <strong>富庶城市池子本就有限</strong>。（当然山姆自身亦有隐患：2025 年中引入好丽友、卫龙等大众品牌并下架部分尖货曾引发会员反弹，破千万会员后同样面临精选心智稀释的拉力。）</p>
+    <p style="margin:0 0 14px;">但山姆只吃了中国金字塔尖 10%–15% 的家庭。剩下 85% 不想交年费、小家庭吃不完大包装、或住在普通三四线的人，正在被<strong>借用山姆内核（极窄 SKU + 强自有品牌 + 买断直采）、彻底换掉山姆外壳</strong>的三条新路线承接：</p>
+    <p style="margin:0 0 14px;padding:10px 12px;background-color:#faf6f0;border-left:3px solid #b45309;font-size:14px;line-height:24px;">
+      1. <strong>社区硬折扣小店</strong>：<strong>超盒算 NB</strong>（近 700 店，六成在三四线/县域，600㎡、60% 自有品牌）、<strong>奥乐齐</strong>（131–140 店，90% 自有品牌）、美团<strong>快乐猴</strong>（年底约 100 店）——不要年费、不要大包装、<strong>砍掉每单 6–8 元骑手费</strong>。<br />
+      2. <strong>高密度大前置仓</strong>：<strong>美团小象超市</strong>（官方 85 城，拟 7.17 亿美元并购叮咚）、<strong>朴朴超市</strong>（10 余城 400+ 大仓）——靠 8,000 SKU 与 30 分钟送达吃懒人与应急刚需。<br />
+      3. <strong>胖东来式强服务商超</strong>：<strong>胖东来</strong>与<strong>永辉调改店</strong>（338 家，满 6 月店日销涨 71%，但集团 26Q3 扣非仍微亏 −0.33 亿；强依赖本土土壤与创始人文化，跨省复制难）。
+    </p>
+  </section>
+
+  <!-- ROUND 4 -->
+  <section style="margin:32px 0 0;padding:22px 0 0;border-top:2px solid #0f172a;">
+    <p style="margin:0 0 4px;font-size:12px;line-height:18px;font-weight:700;color:#b83b28;">ROUND 04 / 05</p>
+    <h2 style="margin:0 0 16px;font-size:19px;line-height:28px;font-weight:700;color:#0f172a;">社区硬折扣与高密度前置仓，天花板到底有多大？</h2>
+
+    <section style="margin:0 0 18px;padding:14px 16px;background-color:#f8fafc;border:1px solid #dce3ec;border-left:3px solid #1e293b;">
+      <p style="margin:0 0 6px;"><span style="display:inline-block;padding:1px 8px;background-color:#1e293b;color:#ffffff;font-size:12px;line-height:18px;font-weight:700;">追问</span></p>
+      <p style="margin:0 0 10px;font-size:15.5px;line-height:26px;font-weight:700;color:#0f172a;">那按这个规模去算，中国这类社区硬折扣与高密度前置仓的天花板大概是多大？美团小象超市能不能成为“三四线城市的山姆”？</p>
+      <p style="margin:0;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:13.5px;line-height:23px;color:#475569;"><strong style="color:#b45309;">问题背后的问题：</strong>剥掉 260 元年费和郊区大仓后，面向大众的这两种新业态，究竟是能再造千亿利润的超级金矿，还是营收看着很大、利润却被物理重力封顶的辛苦生意？</p>
+    </section>
+
+    <p style="margin:0 0 10px;"><span style="display:inline-block;padding:1px 8px;background-color:#b45309;color:#ffffff;font-size:12px;line-height:18px;font-weight:700;">拆解</span></p>
+    <p style="margin:0 0 14px;">先钉死总盘：国家统计局底盘里，去掉近 6 万亿下馆子外卖，真正能进超市、菜场、前置仓的<strong>“家庭在家吃喝 + 居家日百”总盘子大约在 8 万亿–10 万亿元</strong>（未来十年扩至 10–12 万亿）。</p>
+    <p style="margin:0 0 14px;">先算清小象为什么成不了“三四线山姆”：没有 260 元年费垫底与大单锁客，三四线客单一旦掉到 45–55 元，哪怕把单仓固定成本压到 5,000 元/天、靠外卖骑手闲时极致复用压到 5.7 元/单，履约率仍飙到 20%–25%，客单 45 元每天要跑 2,564 单才打平！<strong>三四线纯前置仓必须把客单硬守在 65–75 元以上才过盈亏线</strong>——这也是小象把免配门槛强提至 35–49 元的原因，叮咚 20-F 实证纯前置仓履约率高达 21.9%（26Q3 降至 19.5%）、GAAP 净利率仅 1.0%–1.3%，美团 CFO 自己也把小象长期目标锚死在<strong>可持续低个位数利润率</strong>。</p>
+
+    <p style="margin:18px 0 6px;padding:0;"><img src="https://blog.cuowo.win/images/topics/sams-and-china-grocery/chart2-xiaoxiang-ue.png" data-online-src="https://blog.cuowo.win/images/topics/sams-and-china-grocery/chart2-xiaoxiang-ue.png" data-local-src="../docs/public/images/topics/sams-and-china-grocery/chart2-xiaoxiang-ue.png" onerror="fallbackLocal(this)" alt="小象超市三四线单仓盈亏平衡日单量矩阵与履约费用率对比" style="display:block;width:100%;height:auto;border:1px solid #dce3ec;" /></p>
+    <p style="margin:0 0 16px;font-size:12.5px;line-height:20px;color:#64748b;text-align:center;">图 2：客单 55 元以下是三四线纯前置仓的物理死亡禁区；无年费下必须靠 65–75 元+ 客单消化履约重力。</p>
+
+    <p style="margin:0 0 14px;">再通过“总盘渗透率”与“物理网点上限”双轨交叉，算出十年稳态天花板：</p>
+    <p style="margin:0 0 14px;"><strong>① 高密度大前置仓（不含山姆云仓）：行业天花板 5,000 亿–8,000 亿元。</strong> 全中国一二线及前 50–85 富庶二三线核心区容得下约 6,000–10,000 个有效大仓，仓均 6,000–7,500 万/年；格局高度收敛为 1.5–2.5 家寡头，第一名（如美团小象并表叮咚拿 40%–50%）营收天花板 <strong>2,000 亿–3,500 亿</strong>，按 1.5%–3.0% 净利率，稳态年利润约 <strong>30 亿–90 亿元（中枢 40–60 亿）</strong>。</p>
+    <p style="margin:0 0 14px;"><strong>② 社区硬折扣小店（超盒算 NB / 奥乐齐 / 快乐猴）：行业天花板 1.0 万亿–1.5 万亿元（前置仓两倍）。</strong> 德国硬折扣占 40%–42%、日本 31%、中国仅 ~8%，扣除中国菜场、外卖和拼多多强分流后成熟渗透率打折到 12%–18%；按 8 亿有效城镇人口每 2–3 万人养 1 家店算，全国容量约 <strong>2.5 万–4.0 万家店</strong>（店均拉平 2,500–3,500 万/年）。但线下开店加加盟格局分散，第一名全国巨头做到 5,000–8,000 店（营收 <strong>1,250 亿–2,400 亿</strong>），按 1.5%–3.0% 净利率，稳态年利润约 <strong>20 亿–70 亿元（中枢 35–50 亿）</strong>。</p>
+
+    <p style="margin:18px 0 6px;padding:0;"><img src="https://blog.cuowo.win/images/topics/sams-and-china-grocery/chart3-ceiling-inversion.png" data-online-src="https://blog.cuowo.win/images/topics/sams-and-china-grocery/chart3-ceiling-inversion.png" data-local-src="../docs/public/images/topics/sams-and-china-grocery/chart3-ceiling-inversion.png" onerror="fallbackLocal(this)" alt="中国现代食杂零售三业态十年天花板营收与利润倒挂图" style="display:block;width:100%;height:auto;border:1px solid #dce3ec;" /></p>
+    <p style="margin:0 0 16px;font-size:12.5px;line-height:20px;color:#64748b;text-align:center;">图 3：营收盘子与龙头利润池剧烈倒挂——盘子越大的赛道，单家龙头留下的利润反而越薄。</p>
+
+    <p style="margin:0 0 14px;">反差极其震撼：山姆中国只需开到 100–130 家大店（营收 2,200–3,100 亿 × 5.5%–6% 净利率），一家就能独吞 <strong>120 亿–180 亿元净利润</strong>；哪怕一家巨头同时把前置仓做成全国第一、再把社区硬折扣做成头部，两块加起来的稳态利润中枢（60–90 亿）依然比不上山姆中国一家。</p>
+  </section>
+
+  <!-- ROUND 5 -->
+  <section style="margin:32px 0 0;padding:22px 0 0;border-top:2px solid #0f172a;">
+    <p style="margin:0 0 4px;font-size:12px;line-height:18px;font-weight:700;color:#b83b28;">ROUND 05 / 05</p>
+    <h2 style="margin:0 0 16px;font-size:19px;line-height:28px;font-weight:700;color:#0f172a;">难以想象，去年烧了那么多钱的闪购，美团第二曲线天花板竟只堪堪赶上多多买菜？</h2>
+
+    <section style="margin:0 0 18px;padding:14px 16px;background-color:#f8fafc;border:1px solid #dce3ec;border-left:3px solid #1e293b;">
+      <p style="margin:0 0 6px;"><span style="display:inline-block;padding:1px 8px;background-color:#1e293b;color:#ffffff;font-size:12px;line-height:18px;font-weight:700;">追问</span></p>
+      <p style="margin:0 0 10px;font-size:15.5px;line-height:26px;font-weight:700;color:#0f172a;">难以想象，去年烧了那么多钱的闪购，而且当前美团重点在经营的第二曲线，其天花板竟然也就堪堪赶上拼多多的社区团购。</p>
+      <p style="margin:0;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:13.5px;line-height:23px;color:#475569;"><strong style="color:#b45309;">问题背后的问题：</strong>如果重资产建千仓、30 分钟送上门的买菜业务做到全国第一，利润反而追不上又慢又土的次日自提，那巨头去年砸几百亿打闪购大战究竟在抢什么？投资人是不是把两笔完全不同的账混成了一笔？</p>
+    </section>
+
+    <p style="margin:0 0 10px;"><span style="display:inline-block;padding:1px 8px;background-color:#b45309;color:#ffffff;font-size:12px;line-height:18px;font-weight:700;">拆解</span></p>
+    <p style="margin:0 0 14px;">这一声感慨同时点中了<strong>一个残酷真相</strong>和<strong>一个极易混淆的口径边界</strong>：</p>
+    <p style="margin:0 0 14px;"><strong>第一，单论“卖菜食杂”，你的震撼完全准确。</strong>美团优选 2025 年底撤出后，拼多多<strong>多多买菜市占跃至约 62%</strong>，2025 年 GMV 逼近 3,000 亿（2026 冲向 3,500–4,000 亿）。靠共享网格仓 + 超 200 万夫妻店自提，它硬把每单履约从前置仓的 6–8 元砍到<strong>仅约 2 元</strong>，又熬死全国对手拿到垄断格局，收获期市场预期每年能赚数十亿至近百亿。反观 30 分钟上门的前置仓，给城市消费者提供了贵 3 倍的极致服务，对手却多、消费者又不肯为多出的 5 块钱履约单独付高溢价，做到全国第一也就堪堪赶上多多买菜。</p>
+    <p style="margin:0 0 14px;"><strong>第二，去年烧几百亿打的，根本不是小象这四五十亿利润！</strong> 千万别把记在新业务里的<strong>1P 自营小象超市</strong>，和记在核心本地商业里的<strong>3P 平台美团闪购</strong>混成一件事：</p>
+    <p style="margin:0 0 14px;padding:10px 12px;background-color:#faf6f0;border-left:3px solid #b83b28;font-size:14px;line-height:25px;">
+      • <strong>美团真正的第二曲线是轻资产 3P 闪购</strong>：卖的是全品类 30 分钟送万物（药店、数码 3C、名酒、美妆、宠物、便利店 + 第三方老板自己出钱开的 5 万→10 万个美团闪电仓）。2025 初日单已破 1,800 万、全年 GTV 奔向 4,000 亿，背后是 2036 年 2.5–4 万亿广义即时零售大盘——<strong>不背库存、不扛生鲜损耗、靠抽佣广告变现</strong>，利润质量比自营卖菜厚得多。<br />
+      • <strong>去年闪购大战的本质是高频防守战</strong>：阿里砸几百亿做淘宝闪购，是用高频外卖和即时零售给淘宝主站拉日活、顺带切美团 300 亿单外卖基本盘；美团硬接，守的是自己 500–700 亿利润量级的核心本地商业大本营。
+    </p>
+    <p style="margin:0 0 14px;">两本账一切开，美团这两年的动作就全通了：砍掉失血的美团优选止血；把 <strong>1P 小象（85 城）</strong>锚定成不亏钱、稳赚 1%–3% 的<strong>“高频买菜防御盾牌”</strong>（防对手借买菜偷袭外卖和闪购）；在低客单三四线换派<strong>快乐猴社区硬折扣 + 闪电仓</strong>；真正用来赚厚利润的第二曲线，押在轻资产 <strong>3P 美团闪购</strong> 与 <strong>海外 Keeta 外卖</strong> 上。</p>
+  </section>
+
+  <!-- Closing -->
+  <section style="margin:32px 0 0;padding:22px 0 0;border-top:2px solid #0f172a;">
+    <h2 style="margin:0 0 14px;font-size:18px;line-height:26px;font-weight:700;color:#0f172a;">留给 2027 年的四条硬观察信号</h2>
+    <p style="margin:0 0 10px;padding:10px 12px;border-left:3px solid #b83b28;background-color:#fffdfb;font-size:14px;line-height:24px;"><strong style="color:#b83b28;">1. 叮咚买菜反垄断审批（2027 年 2 月长停期）</strong>：7.17 亿美元收购获批则直补华东千仓密度与自有食品工厂；受阻则付 0.75 亿美元终止费。</p>
+    <p style="margin:0 0 10px;padding:10px 12px;border-left:3px solid #b83b28;background-color:#fffdfb;font-size:14px;line-height:24px;"><strong style="color:#b83b28;">2. 美团新业务亏损会否二次反弹（2027 年 3 月年报）</strong>：2026Q3 单季亏损已收窄至 −13.1 亿，盯小象 85 城+ 与快乐猴扩店期是否严守 ROI、客单与盈利城数继续双升。</p>
+    <p style="margin:0 0 10px;padding:10px 12px;border-left:3px solid #b83b28;background-color:#fffdfb;font-size:14px;line-height:24px;"><strong style="color:#b83b28;">3. 快乐猴 vs 超盒算 NB 下沉卡位</strong>：超盒算 NB 已近 700 店且六成在三四线/县域，看 2027 上半年快乐猴调顺 100 店模型后能否提速。</p>
+    <p style="margin:0 0 18px;padding:10px 12px;border-left:3px solid #b83b28;background-color:#fffdfb;font-size:14px;line-height:24px;"><strong style="color:#b83b28;">4. 山姆 73→80+ 店后的选品口碑与续费</strong>：只要山姆守住 5.5–6 万城镇收入红线不乱下沉，广大普通二三线与县域食杂升级仍是本土玩家的持久拉锯场。</p>
+
+    <p style="margin:20px 0 0;padding:14px 0 0;border-top:1px solid #dcdde1;font-size:12.5px;line-height:21px;color:#64748b;">
+      口径说明：文中沃尔玛/美团/叮咚/永辉/英格卡财报数据与 20 城统计公报均为一手披露；山姆中国自然年销售（1,005 亿→1,400 亿）、付费会员（1,070 万）、净利率 5%–6% 及朴朴/超盒算 NB/多多买菜部分运营数据综合自《商业观察家》《晚点》《财经》《中国企业家》与联商网公开调查；36 亿母仓拆分、小象盈亏红线矩阵及三业态十年天花板为基于实证锚点的模型推演，仅作商业分析，不构成投资建议。<br />
+      本文完整交互专题页同步发布于个人博客 cuowo.cn（点击文末「阅读原文」直达）。
+    </p>
+  </section>
+
+</section>
+<!-- ↑↑↑ 复制区结束 ↑↑↑ -->
+</div>
+
+<script>
+function copyArticle(btn) {
+  var srcEl = document.getElementById('article');
+  var clone = srcEl.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.style.position = 'fixed';
+  clone.style.left = '-99999px';
+  clone.style.top = '0';
+  clone.style.width = '677px';
+  var imgs = clone.querySelectorAll('img');
+  for (var i = 0; i < imgs.length; i++) {
+    var im = imgs[i];
+    if (im.dataset.onlineSrc) im.setAttribute('src', im.dataset.onlineSrc);
+    im.removeAttribute('onerror');
+    im.removeAttribute('data-online-src');
+    im.removeAttribute('data-local-src');
+    im.removeAttribute('data-fb');
+  }
+  document.body.appendChild(clone);
+  var range = document.createRange();
+  range.selectNodeContents(clone);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  sel.removeAllRanges();
+  document.body.removeChild(clone);
+  btn.textContent = ok
+    ? (usingLocalPreview ? '已复制公网图版 ✓（需先上传博客再粘贴到微信）' : '已复制 ✓ 去 mp.weixin.qq.com 粘贴')
+    : '复制失败，请在白色区域全选后 Ctrl+C';
+  setTimeout(function () { btn.textContent = '复制全文到公众号'; }, 4000);
+}
+</script>
+
+</body>
+</html>

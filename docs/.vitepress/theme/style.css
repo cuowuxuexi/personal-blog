@@ -4571,6 +4571,32 @@
   color: var(--vp-c-brand-1);
 }
 
+.research-desk .topic-shelf__thumb {
+  aspect-ratio: 3 / 2;
+}
+
+.research-desk .topic-shelf__summary {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--vp-c-text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.research-desk .topic-shelf__card-sum {
+  margin: 0 0 8px !important;
+  font-size: 13px !important;
+  line-height: 1.68 !important;
+  color: var(--vp-c-text-2) !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 /* vp-doc 的链接悬停下划线在这些链接上不要 */
 .research-desk .site-masthead a,
 .research-desk .research-desk-root a,

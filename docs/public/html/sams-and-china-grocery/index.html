@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>履约重力与收入密度：从山姆、宜家到美团小象，算清中国现代食杂零售的终局天花板 · 误君在脑海里放烟花</title>
+  <meta name="description" content="一场从山姆云仓、宜家关店、县域代购一路追问到社区硬折扣、美团小象超市与拼多多社区团购终局的五回合深度对谈。" />
+  <link rel="stylesheet" href="/fonts/source-han-serif/result.css" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --paper-warm: #faf6f0;
+      --fg: #0f172a;
+      --fg-2: #1e293b;
+      --fg-muted: #475569;
+      --fg-subtle: #64748b;
+      --border: #dce3ec;
+      --border-strong: #cbd5e1;
+      --accent: #b83b28;
+      --accent-amber: #b45309;
+      --accent-soft: #faf3ea;
+      --accent-border: #e7c9a6;
+      --ink-blue: #1d4ed8;
+      --font-serif: "SourceHanSerifCN", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "FiraCode", "JetBrains Mono", Consolas, monospace;
+      --prose-max: 760px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.85;
+      font-feature-settings: "tnum" 1;
+    }
+    body[data-width="narrow"] { --prose-max: 640px; }
+    body[data-width="medium"] { --prose-max: 760px; }
+    body[data-width="wide"]   { --prose-max: 900px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 246, 249, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .back-link {
+      font-size: 13px;
+      color: var(--fg-muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .back-link:hover { color: var(--accent); border-color: var(--accent-border); }
+    .topic-badge {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--fg-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topic-badge span { color: var(--accent-amber); margin-right: 6px; }
+    .width-control {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--fg-subtle);
+    }
+    .width-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg-muted);
+      padding: 3px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .width-btn.active {
+      background: var(--fg);
+      color: #ffffff;
+      border-color: var(--fg);
+    }
+
+    /* Layout shell */
+    .shell {
+      max-width: 1180px;
+      margin: 28px auto 72px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Left Rail */
+    .rail {
+      position: sticky;
+      top: 72px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 18px 16px;
+    }
+    .rail-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rail-nav { display: flex; flex-direction: column; gap: 8px; }
+    .rail-link {
+      display: block;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--fg-muted);
+      text-decoration: none;
+      padding: 5px 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .rail-link:hover, .rail-link.active {
+      color: var(--fg);
+      border-left-color: var(--accent);
+      background: var(--paper-warm);
+    }
+    .rail-meta {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--fg-subtle);
+    }
+    .rail-meta strong { display: block; color: var(--fg-2); margin-bottom: 4px; }
+    .rail-mobile { display: none; margin-bottom: 16px; }
+    .rail-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 13.5px;
+    }
+
+    /* Main Canvas */
+    .canvas {
+      max-width: var(--prose-max);
+      width: 100%;
+    }
+    .paper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 40px 44px 48px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Hero */
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      margin: 0 0 10px;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 31px;
+      line-height: 1.38;
+      font-weight: 700;
+      color: var(--fg);
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--fg-muted);
+      margin: 0 0 22px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      color: var(--fg-subtle);
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-meta .tag {
+      padding: 1px 8px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+    .cover-wrap { margin: 0 0 26px; }
+    .cover-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+    }
+    .cover-cap {
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--fg-subtle);
+      text-align: center;
+    }
+
+    /* Intro & Axiom */
+    .intro-box {
+      padding: 18px 22px;
+      background: var(--paper-warm);
+      border-left: 3.5px solid var(--accent);
+      margin: 0 0 28px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--fg-2);
+    }
+    .intro-box p { margin: 0 0 10px; }
+    .intro-box p:last-child { margin-bottom: 0; }
+    .axiom-bar {
+      margin: 0 0 36px;
+      padding: 16px 20px;
+      border: 1px solid var(--accent-border);
+      background: #fffcf7;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--fg);
+    }
+    .axiom-bar .lbl {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    /* Dialogue Rounds */
+    .round {
+      margin: 0 0 44px;
+      padding-top: 28px;
+      border-top: 2px solid var(--fg);
+    }
+    .round-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .round-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--fg);
+      margin: 0 0 18px;
+    }
+
+    /* Question card (preserving live voice + question behind question) */
+    .q-block {
+      margin: 0 0 22px;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--fg-2);
+    }
+    .q-speaker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      background: var(--fg-2);
+      padding: 1px 8px;
+      margin-bottom: 8px;
+    }
+    .q-voice {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.7;
+      font-weight: 600;
+      color: var(--fg);
+      margin: 0 0 10px;
+    }
+    .q-behind {
+      margin: 0;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--fg-muted);
+    }
+    .q-behind strong { color: var(--accent-amber); }
+
+    /* Answer prose */
+    .a-block { font-size: 15.5px; line-height: 1.9; color: var(--fg-2); }
+    .a-speaker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      background: var(--accent-amber);
+      padding: 1px 8px;
+      margin-bottom: 10px;
+    }
+    .a-block p { margin: 0 0 15px; }
+    .a-block h3 {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      line-height: 1.5;
+      font-weight: 700;
+      color: var(--fg);
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent-amber);
+    }
+    .a-block ul, .a-block ol { margin: 0 0 16px; padding-left: 22px; }
+    .a-block li { margin-bottom: 8px; }
+    .a-block strong { color: var(--fg); }
+
+    .quote-note {
+      margin: 16px 0;
+      padding: 12px 16px;
+      background: var(--paper-warm);
+      border-left: 3px solid var(--accent-amber);
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--fg-2);
+    }
+
+    /* Tables */
+    .tbl-wrap {
+      overflow-x: auto;
+      margin: 18px 0 20px;
+      border: 1px solid var(--border);
+    }
+    table.data-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      background: var(--card);
+    }
+    table.data-tbl th {
+      background: #f8fafc;
+      color: var(--fg-2);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    table.data-tbl td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--fg-2);
+    }
+    table.data-tbl tr:last-child td { border-bottom: 0; }
+    table.data-tbl tr.hl td { background: #fff9f0; font-weight: 600; }
+
+    /* Figures */
+    .fig {
+      margin: 22px 0 24px;
+    }
+    .fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .fig figcaption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--fg-subtle);
+    }
+
+    /* Closing Checklist & Sources */
+    .closing {
+      margin-top: 40px;
+      padding-top: 26px;
+      border-top: 2px solid var(--fg);
+    }
+    .closing h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 0 0 14px;
+      color: var(--fg);
+    }
+    .watch-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 0 0 28px;
+    }
+    .watch-item {
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: #fffdfb;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+    .watch-item strong { color: var(--accent); }
+    .method-note {
+      padding: 16px 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--fg-muted);
+    }
+    .method-note h3 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--fg-2);
+    }
+    .method-note p { margin: 0 0 6px; }
+    .method-note p:last-child { margin: 0; }
+
+    .foot-links {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--fg-subtle);
+    }
+    .foot-links a { color: var(--fg-2); text-decoration: none; border-bottom: 1px solid var(--border-strong); }
+    .foot-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; gap: 0; margin-top: 16px; padding: 0 14px; }
+      .rail { display: none; }
+      .rail-mobile { display: block; }
+      .paper { padding: 24px 18px 32px; }
+      .hero-title { font-size: 24px; }
+      .round-title { font-size: 19px; }
+      .width-control { display: none; }
+    }
+  </style>
+</head>
+<body data-width="medium">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-link" href="/专题/">← 返回专题</a>
+        <div class="topic-badge"><span>零售专题</span>履约重力与收入密度：中国现代食杂零售的终局天花板</div>
+      </div>
+      <div class="width-control" aria-label="版宽调节">
+        <span>版宽</span>
+        <button class="width-btn" data-w="narrow" type="button">窄</button>
+        <button class="width-btn active" data-w="medium" type="button">中</button>
+        <button class="width-btn" data-w="wide" type="button">宽</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="对谈导览">
+      <div class="rail-title">五回合对谈导览</div>
+      <nav class="rail-nav">
+        <a class="rail-link" href="#intro">引子 · 底层公理</a>
+        <a class="rail-link" href="#r1">一、200 元小单怎么叠出 35 亿大店与 6% 净利率？（附宜家同城反差）</a>
+        <a class="rail-link" href="#r2">二、县城代购真能破亿吗？山姆为何吃不下九成县城？</a>
+        <a class="rail-link" href="#r3">三、中国除了山姆，还有第二家能走出山姆业态吗？</a>
+        <a class="rail-link" href="#r4">四、社区硬折扣与高密度前置仓，天花板到底多大？</a>
+        <a class="rail-link" href="#r5">五、烧了几百亿的闪购，天花板竟只堪堪赶上多多买菜？</a>
+        <a class="rail-link" href="#closing">2027 硬观察与口径说明</a>
+      </nav>
+      <div class="rail-meta">
+        <strong>专题信息</strong>
+        成稿日期：2026-12-11<br />
+        关联行业：零售 · 本地生活<br />
+        关联研报：<a href="/html/report-cost-o/index.html" style="color:#475569;">好市多</a> · <a href="/html/report-3690-hk/index.html" style="color:#475569;">美团</a> · <a href="/html/report-pdd-o/index.html" style="color:#475569;">拼多多</a>
+      </div>
+    </aside>
+
+    <main class="canvas">
+      <div class="rail-mobile">
+        <select class="rail-select" aria-label="快速跳转章节" onchange="if(this.value)location.hash=this.value">
+          <option value="#intro">引子 · 底层公理</option>
+          <option value="#r1">一、200 元小单怎么叠出 35 亿超级大店与 6% 净利率？</option>
+          <option value="#r2">二、县城代购真能破亿吗？山姆为何吃不下九成县城？</option>
+          <option value="#r3">三、中国除了山姆，还有第二家能走出山姆业态吗？</option>
+          <option value="#r4">四、社区硬折扣与高密度前置仓，天花板到底多大？</option>
+          <option value="#r5">五、烧了几百亿的闪购，天花板竟只堪堪赶上多多买菜？</option>
+          <option value="#closing">2027 硬观察与口径说明</option>
+        </select>
+      </div>
+
+      <article class="paper">
+        <header id="intro">
+          <p class="hero-kicker">RETAIL DEEP DIVE · 行业专题对谈</p>
+          <h1 class="hero-title">履约重力与收入密度：从山姆、宜家到美团小象，算清中国现代食杂零售的终局天花板</h1>
+          <p class="hero-sub">一场从山姆云仓、宜家同城关店、县域代购神话，一路追问到“还有没有第二家山姆”、社区硬折扣、美团小象超市与拼多多社区团购终局的五回合真实对谈。</p>
+          <div class="hero-meta">
+            <span class="tag">零售与即时食杂</span>
+            <span>2026-12-11</span>
+            <span>阅读约 14 分钟</span>
+            <span>数据截止 2026 年 12 月</span>
+          </div>
+          <figure class="cover-wrap">
+            <img src="/images/topics/sams-and-china-grocery/cover.jpg" alt="中国现代食杂零售剖面：左侧郊区山姆仓储母仓连接多个前置云仓与骑手，右侧低线城市社区硬折扣小店紧邻传统菜市场" />
+            <figcaption class="cover-cap">同一张中国家庭餐桌的两种履约世界：郊区大仓配卫星云仓的高客单体系 vs 低线社区硬折扣与传统菜场。</figcaption>
+          </figure>
+
+          <div class="intro-box">
+            <p>这场对谈起于看完好市多与沃尔玛财报后的一个生活反差：沃尔玛 FY2026 年报披露中国净销售飙到 246.23 亿美元（+23.3%），管理层在投资者大会上明言 2025 年中国预计有 8 家山姆单店年销突破 5 亿美元（约 35 亿+ 人民币），且线上占一半以上、线上线下双盈利。</p>
+            <p>可回到普通两三口小家庭的日常体验，在山姆买一单不过两百来块；鸡蛋、牛奶在涨价季确实比不少超市更稳更便宜，但也远不至于让人觉得“全城都在疯狂扫货”。顺着这个反差一路追问下去，竟然把中国现代零售最底层的牌一张张全掀了出来。</p>
+          </div>
+
+          <div class="axiom-bar">
+            <span class="lbl">贯穿全篇的一条自明公理</span>
+            零售能不能赚到钱，本质上只取决于一件事：<strong>你能不能用足够低的履约与损耗成本，高频吃进一家人稳定、可预测的日常预算。</strong>顺着这一条往下推，山姆、宜家、代购、Costco、美团小象、超盒算 NB 和多多买菜，就像多米诺骨牌一样环环相扣。
+          </div>
+        </header>
+
+        <!-- Round 1 -->
+        <section id="r1" class="round">
+          <div class="round-num">ROUND 01 / 05</div>
+          <h2 class="round-title">日常才买两百块，山姆凭什么干出 35 亿大店和 6% 净利率？</h2>
+
+          <div class="q-block">
+            <span class="q-speaker">追问</span>
+            <p class="q-voice">普通小家庭平时在山姆买一单也就两百块左右，鸡蛋、牛奶在蛋价上涨时明显比不少商超更便宜、更稳。可怎么它就能在中国跑出 8 家年销 35 亿+ 的超级大店，还传出 5%–6% 的高利润率？同一座城市里，同样面向中产的宜家怎么反而连年关店？</p>
+            <p class="q-behind"><strong>问题背后的问题：</strong>普通消费者的日常体感并不夸张，可财务与单店产出却高得离谱。山姆在中国的高盈利，究竟是“中产消费大爆发”的运气，还是藏了一套别人没算清的履约数学？传统沃尔玛大卖场为什么没复制出同样的奇迹？</p>
+          </div>
+
+          <div class="a-block">
+            <span class="a-speaker">拆解</span>
+            <p>传统零售一直有个解不开的死结：开郊区大仓租金便宜，但家庭一个月才开车去囤一两次货，频次低，大店平时闲着；开社区前置仓离家近、频次高，可每送一单骑手加分拣就要花六七块钱，客单四五十块时配送费直接吃掉近两成收入，怎么算都亏。</p>
+            <p>山姆在中国用一套<strong>“母仓 + 8 到 15 个云仓”</strong>，一次性把这两件事全破了。沃尔玛中国总裁朱晓静在 2025 年投资者大会上用了句极精准的原话：<em>“we actually get to sweat our club assets twice”</em>——把同一座母仓资产周转两遍。</p>
+
+            <h3>1. 两百元小单与 36 亿超级母仓，账本严丝合缝</h3>
+            <p>你每次花两百来块，对应的正是山姆<strong>云仓极速达的日常补货场景</strong>——业内测算山姆云仓均单约 230 元，满 99 元免 15kg 运费（2026 年并未下调；2026 年 8 月降到 49 元免运费的是沃尔玛大卖场，不是山姆）。而周末开车进大仓才是家庭囤货场景（媒体常用约 1,000 元，艾媒 2025 年调研众数落在 301–1,000 元，近八成会员每两周至少到店一次）。</p>
+            <p>拿一座年销 <strong>36 亿元（5 亿美元）</strong> 的超级母仓（如商业观察家披露 2024 年不含税年销 33.5 亿元的全国店王天津梅江店）做一道最朴素的除法，线上线下各占 50%，也就是各 18 亿、<strong>各日均 493 万元</strong>：</p>
+
+            <div class="tbl-wrap">
+              <table class="data-tbl">
+                <thead>
+                  <tr>
+                    <th>场景拆解</th>
+                    <th>36 亿母仓日均目标</th>
+                    <th>实证客单区间</th>
+                    <th>所需单量 / 结账笔数</th>
+                    <th>与草根实证的对照</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>线上云仓（50%）</strong></td>
+                    <td>493 万元 / 天</td>
+                    <td>200–230 元（按 220 元测算）</td>
+                    <td>全店日均 2.24 万单；挂 <strong>12–15 个云仓</strong>，每仓仅需 <strong>1,494–1,868 单/天</strong></td>
+                    <td>天津梅江 2022 年仅 7 个云仓日单就达 1.3 万（单仓 1,857 单）；联商称成熟仓达 1,700 单</td>
+                  </tr>
+                  <tr>
+                    <td><strong>线下大仓（50%）</strong></td>
+                    <td>493 万元 / 天</td>
+                    <td>混合 700–850 元（含囤货与大单）</td>
+                    <td>每日仅需 <strong>5,802–7,045 笔结账</strong>（按 2 人同行约 1.2–1.4 万人次）</td>
+                    <td>天津梅江报道日均客流约 1.5 万人次，完全闭合</td>
+                  </tr>
+                  <tr class="hl">
+                    <td><strong>会员年消费结构</strong></td>
+                    <td colspan="2">2025 年媒体口径 1,400 亿 ÷ 1,070 万主卡 = <strong>1.31 万元/主卡</strong>（含 1 张免费亲友副卡）</td>
+                    <td colspan="2">若前 20% 卓越会员贡献 55% 营收（人均 3.6 万），其余 <strong>80% 普通主卡年均仅 7,360 元</strong>——折合每月 3 次 200 元小单加副卡分摊</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>最狠的数学在履约端：<strong>同样花 6–9 元让骑手送一单，客单 230 元时配送费只占客单的 3%–4%</strong>；云仓只放 1,000 个最高动销的超级爆品、90% 靠系统自动补货、2 分钟完成拣货打包、损耗压到约 1.5%、获客成本近零。业内一致测算山姆云仓每天跑 <strong>400 单就打平</strong>，现在仓均早就跑过千单——这就是为什么全行业纯前置仓血亏，唯独山姆云仓能线上线下双盈利。</p>
+
+            <h3>2. 税后净利率 5%–6.5% 的三路交叉闭环，与沃尔玛大卖场错位</h3>
+            <p>沃尔玛 10-K 从不单拆山姆中国利润，但三路独立证据把真实区间锁得很死：① 沃尔玛 FY2026 10-K 披露中国净销售 246.23 亿美元、<strong>中国现金所得税 3.82 亿美元</strong>，按 25% 税率侧面对应沃尔玛中国整体税前约 15.3 亿美元（税前利润率 ~6.2%）；由于 279 家传统大卖场（占中国收入约 20%–25%）处于微亏至微利区间，反推出山姆单独税前利润率约 <strong>7.5%–8.6%</strong>、税后净利率约 <strong>5.6%–6.5%</strong>；②《晚点 LatePost》2025 年 6 月报道，2024 年山姆约 1,000 亿销售下，除去近 20 亿会员费还实现 <strong>50–70 亿商品销售利润</strong>（合计税前 7%–9%、税后约 5.3%–6.8%）；③《商业观察家》2025 年 11 月援引接近人士称净利润率在 <strong>5%–6%</strong>（另有渠道称 7%，卖方保守按 4% 测算）。</p>
+            <p>为什么比美国山姆自己（FY26 营业利润率 2.6%，含低毛利汽油）高出一倍多？靠的是<strong>中国单店体量叠云仓二次周转 + 国内缺乏同级仓储对手 + 12–18 个月长约波谷锁料</strong>（2026 年夏季蛋价批发涨超 30% 时，山姆靠限购硬扛近四个月 18.9 元原价才微调 15% 至 21.8 元，用蛋奶烤鸡锁死低价锚，再用 20%–30% 毛利的烘焙和自有品牌赚钱）+ <strong>地方城投国企代建独栋、山姆轻资产低租入驻</strong>。</p>
+            <p>至于沃尔玛那 <strong>279 家传统大卖场</strong>（官方 FY26 末数据，较 2019 年 420 家关掉 141 家），它们并没有像山姆那样铺独立暗仓云仓——没有年费、客单低，硬铺独立云仓算不过账。官方 455 个云仓是中国整体口径，主体在山姆；大卖场走的是<strong>大店店仓一体（缩至约 3,000㎡）+ 20 余家 500㎡ 沃尔玛社区店（店即仓）</strong>，全面上线美团并将免配门槛降到 49 元，专门去抢不办会员卡的大众小家庭与单身人群，和山姆独立主体结算、彻底错位。</p>
+
+            <h3>3. 同城冰火：为什么山姆卖爆的地方，宜家却关店卖楼？</h3>
+            <p>宜家中国是检验山姆本质最好的镜子。宜家中国人民币零售额从 <strong>FY2019 峰值 157.7 亿跌到 FY2024 的 111.5 亿</strong>，英格卡集团 FY25 国别税表（含内部往来）显示中国区录得<strong>税前亏损 4.10 亿欧元</strong>、累计未分配亏损达 −12.03 亿欧元。<strong>2026 年 2 月 2 日，宜家官网宣布一次性停运 7 家大型商场</strong>（上海宝山、广州番禺、天津中北、南通、徐州、宁波、哈尔滨），随后挂牌抛售 8 处停运物业。</p>
+            <div class="quote-note">
+              最扎心的同城对照：宜家关停的<strong>广州番禺</strong>（山姆前五店王）、<strong>天津</strong>（第一店王梅江店所在城，2026 年 11 月刚开天津红桥第 73 店）、<strong>南通</strong>（首店年销 11 亿+ 且 2026 年 8 月刚签二店）、<strong>上海和宁波</strong>，全都是山姆高歌猛进的福地。
+            </div>
+            <p>这直接戳破了“中产消费塌了”的笼统说法。同样是郊区大店、赚中产钱，两者的分野非常冷酷：山姆卖的是<strong>每周进肚的高频刚需食杂 + 云仓即时化 + 把中国极强的食品制造收编为定制护城河</strong>；宜家卖的是<strong>强绑定新房交付的低频耐用品</strong>（住建部数据二手房成交占比已从 2020 年 27% 升至 2026 前 8 月 52%）<strong>+ 大件重货根本做不了云仓 + 价格带被国内源头工厂与国货以 1/3 价格彻底打穿</strong>（易观统计源氏木语年销达 286 亿，宜家跌出前十）。没有会员费锁客，免费展厅最终沦为“周末逛完吃个冰淇淋，回家上网搜同款”。</p>
+          </div>
+        </section>
+
+        <!-- Round 2 -->
+        <section id="r2" class="round">
+          <div class="round-num">ROUND 02 / 05</div>
+          <h2 class="round-title">县城代购真能年销破亿吗？山姆为什么吃不下中国九成县城？</h2>
+
+          <div class="q-block">
+            <span class="q-speaker">追问</span>
+            <p class="q-voice">既然山姆这么赚钱，而且听说没有山姆的县城里活跃着大量山姆代购，头部年流水甚至能做到几千万、破亿，山姆平时也常封卡退卡。那山姆到底能下沉到什么程度？昆山、晋江、义乌这些县城都开了，它能不能开遍全中国？</p>
+            <p class="q-behind"><strong>问题背后的问题：</strong>如果连县城都在疯狂抢山姆货，那山姆中国的开店空间是不是星辰大海？还是说有一道看不见的收入密度硬门槛，把它的疆域永久锁死在少数富庶区域里？代购到底是一门大生意，还是门槛缝里漏出来的泡沫？</p>
+          </div>
+
+          <div class="a-block">
+            <span class="a-speaker">拆解</span>
+            <p>截至 2026 年 11 月 19 日，山姆中国在营 <strong>73 家店</strong>，确实开进了 4 个县级市（昆山、晋江、张家港、江阴），第 5 个县级市义乌也预计 2027 年 4 月开业。可只要把这批下沉样本和普通三线大市的统计局一手公报拉到一张图上，真相立刻自明——<strong>山姆下沉是“假下沉、真掐尖”。</strong></p>
+
+            <figure class="fig">
+              <img src="/images/topics/sams-and-china-grocery/chart1-city-threshold.png" alt="山姆 20 城常住人口与城镇人均可支配收入散点图及宜家同城关店对照" />
+              <figcaption>图 1：把 20 个下沉城市与未开店人口大市放进同一坐标系，山姆的真实红线是“城镇人均可支配收入 5.5–6 万元+”，而非户籍人口总量。</figcaption>
+            </figure>
+
+            <p>你看这组公报硬数据：昆山、江阴、张家港、义乌、晋江根本不是普通意义上的县城，它们的<strong>城镇人均可支配收入全部高达 6.8 万到 9.7 万元</strong>，人均 GDP 动辄十几万近三十万，比大量省会城市还富。反过来，真正人口庞大但收入普通的北方与苏北三线大市——比如 <strong>901 万人口的徐州（城镇收入 4.69 万）、708 万人口的洛阳（4.79 万）、667 万人口的盐城（5.08 万）</strong>——一家山姆大店都开不进去。连烟台牟平区商务局 2026 年 8 月在政协书面答复里都明写，山姆硬指标要“覆盖 50 万+ 潜在会员或 10 公里百万人口”，看重的是高收入家庭密度而非行政级别。</p>
+            <p><strong>结论自然推出来：中国约 85%–90% 的普通三四线城市与县城，未来十年跨不过 5.5–6 万城镇收入这道硬门槛，根本供养不起山姆母仓。</strong>山姆中国长期的物理上限，大致也就落在 <strong>100–130 家大店</strong>。</p>
+
+            <h3>再拆穿“县城山姆代购年流水破亿”的神话</h3>
+            <p>正因为山姆进不去，县城里那批吃得起好东西的体制内、小老板和回流年轻人依然馋山姆，才冒出了跨城 50–300 公里开冷藏车拉货的代购和县城“山姆严选店”。但地毯式核查所有主流深度媒体后，<strong>找不到任何一例有账可核的“个体山姆代购年流水破亿”实证</strong>。市场上口口相传的大数字，其实混了三笔完全不同的账：</p>
+
+            <div class="tbl-wrap">
+              <table class="data-tbl">
+                <thead>
+                  <tr>
+                    <th>市场流传口径</th>
+                    <th>核查后的真实底账</th>
+                    <th>算不算“个体山姆代购破亿”？</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>持卡 200 张、月入 10 万</strong></td>
+                    <td>武汉二批总代自述持 200 张卓越卡（年卡费 13.6 万）；按每卡月刷 2.5 万吃满 500 元 2% 返利算术反推，隐含年采购货值约 6,000 万</td>
+                    <td>满额返利算术假设，未核账，非审计流水</td>
+                  </tr>
+                  <tr>
+                    <td><strong>40 天开 103 店、百辆货车</strong></td>
+                    <td>湖北“甄选岛”在武汉盘 1.5 万㎡仓、备货 3,000 万，一年扩张到自称 200 家加盟店（2025 年 10 月停招商）</td>
+                    <td><strong>不是个体</strong>，是多城加盟批发商；货盘混拼山姆、胖东来、奥乐齐、Costco，创始人还主动把山姆占比从 &gt;50% 往 <strong>20% 以下</strong>压</td>
+                  </tr>
+                  <tr>
+                    <td><strong>县城 300㎡ 严选店实账</strong></td>
+                    <td>《中国企业家》走访湖北监利店：47 天销 58 万（客单 84.6 元、年化约 <strong>450 万</strong>，山姆仅占 60%），毛利近 20%，扣房租、4 人工资、冷藏车运费、折旧与损耗后<strong>月净利约 2.1 万元</strong></td>
+                    <td>普通县城实体店的真实天花板：年销几百万、月赚两万</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>底层代购的卷度比想象中惨得多：件加价已从早年 6–12 元一路压到 2024–2025 年常见 <strong>2–5 元</strong>，甚至出现“不加一分钱只吃 2% 返利”（顺便纠偏一个媒体常错的细节：民生银行官方细则显示，卓越卡自身 2% 月封顶 500 元，民生联名卡山姆消费 2% 月封顶 <strong>200 元</strong>而非媒体误传的 300 元），大量中小个人代购月净利也就几百到两千多块。</p>
+            <p>再加上 2024 年底厕所分装舆情后山姆风控全面升级——App 拦异地代下单、限单日单量、2026 年 10 月锁死亲友副卡每实名身份 365 天仅限激活 2 次；法律端深圳中院 2026 年 4 月公布生效典型案例，判蹭标代购网店<strong>赔偿 120 万元</strong>，北京密云分装改生产日期（货值仅 2,579 元）被<strong>罚 5 万元</strong>。虽然多卡绕行打不绝，但<strong>代购天生无法品牌化、规模化，它唯一的作用是当了一块免费的“需求温度计”：证明山姆去不了的县城，对高质食杂的饥渴真实存在。</strong></p>
+          </div>
+        </section>
+
+        <!-- Round 3 -->
+        <section id="r3" class="round">
+          <div class="round-num">ROUND 03 / 05</div>
+          <h2 class="round-title">如果这样看，中国除了山姆以外，还有第二家超市能走出山姆这样的业态吗？</h2>
+
+          <div class="q-block">
+            <span class="q-speaker">追问</span>
+            <p class="q-voice">如果这样子看的话，中国除了山姆以外，还有第二家超市能走出山姆这样的业态出来吗？</p>
+            <p class="q-behind"><strong>问题背后的问题：</strong>山姆中国 5%–6.5% 的超高净利率，到底是“仓储会员店”这个好业态本身带来的（后面谁抄作业都能分一杯羹），还是已经被山姆用先发锁卡、500 个云仓和城投关系把大门焊死的寡头红利？</p>
+          </div>
+
+          <div class="a-block">
+            <span class="a-speaker">拆解</span>
+            <p>直接给结论：<strong>如果指照搬“收年费的郊区大仓 + 高频云仓”这套原版山姆业态——未来五年中国大概率不会跑出第二家同量级的玩家。</strong>这不是猜测，而是过去几年全行业真金白银实测出来的战场结果。</p>
+
+            <h3>先看截至 2026 年底的真实战场</h3>
+            <ul>
+              <li><strong>盒马 X 会员店（曾经声势最猛的本土挑战者）</strong>：巅峰 10 家店（2023 年底），连续收缩后于 <strong>2025 年 8 月 31 日关闭最后一家上海森兰店，线下门店彻底清零（0 家）</strong>，全面退出仓储会员店，退回盒马鲜生与超盒算 NB。</li>
+              <li><strong>大润发 M 会员店</strong>：巅峰开到 7 家，2026 年中收缩至 <strong>6 家</strong>，部分门店翻回普通大卖场。</li>
+              <li><strong>麦德龙中国</strong>：虽维持近百家店，但底盘仍是 B 端餐饮和单位大宗采购、不办卡也能进，C 端心智始终没拉到山姆量级。</li>
+              <li><strong>连全球霸主 Costco（开市客）都被甩开一个身位</strong>：截至 2026 年底中国大陆停在 <strong>7 家店</strong>（2024 年 5 月南京店后空窗超两年），到 2030 财年才规划扩至 16 家且短期明确不进北方；管理层沟通会承认，中国会员续卡率只在 <strong>60% 左右</strong>徘徊（全球近 90%），2026 年 7 月才联手京东上线官方旗舰店做全国快递，始终没有山姆式独立小时达云仓网。</li>
+            </ul>
+
+            <h3>四道焊死后来者的硬墙</h3>
+            <ol>
+              <li><strong>付费会员天生是先发寡头排他生意</strong>：一个中产家庭愿意交 260 元买一张山姆卡，但极少愿意为了买同样的牛肉、鲜奶、烘焙再交第二份年费、周末跑第二个郊区大仓。山姆 1996 年入华熬了 21 年才拿第一个 100 万会员，如今 73 家店、超 1,070 万主卡把顶层家庭先锁住了。后来者开出前 10 家店时采购体量只有零头，拿不到山姆的定制底价，一收年费就没人办卡、不收年费又没利润垫，直接死循环。</li>
+              <li><strong>“轻资产城投代建 + 500+ 小时达云仓”的本土变异，连 Costco 自己都学不动</strong>：Costco 全球约 79% 自持物业，在中国拿地审批极慢；山姆让地方城投建好独栋自己低租入驻，一年稳开 10 店，再花七八年啃下小时达云仓补货体系。没有云仓把低频大仓变高频日常，续卡率就很难爬上去。</li>
+              <li><strong>12–18 个月供应链正循环砸钱买不来</strong>：1,400 亿规模压在 3,000–4,000 个 SKU 上，工厂才肯改产线、做独家配方、波谷锁料。靠短期“移山价”补贴抄山姆爆品，补贴一停就失血。</li>
+              <li><strong>中国能养活仓储大仓的富庶城市容量本就有限</strong>：池子就这么大，除了上海江浙局部容得下 Costco 做个稳健老二，全国很难再切出第二个 70 店、千亿级的仓储会员大盘。（当然山姆自己也有隐患：2025 年中引入好丽友、卫龙等大众品牌并下架部分尖货曾引发老会员强烈反弹，说明破千万会员后同样面临“规模扩张稀释精选心智”的长期拉力。）</li>
+            </ol>
+
+            <h3>但山姆之外，中国超市正在换一副外壳吃下另外 85% 的家庭</h3>
+            <p>山姆把传统综合大卖场（摆两万个平庸标品、靠收进场费赚钱）彻底送走了，但它只服务金字塔尖 10%–15% 的家庭。剩下 85% 不想交年费、小家庭吃不完大包装、或住在普通三四线的居民，正在被<strong>三种借用山姆内核（窄 SKU + 强自有品牌 + 买断直采）、彻底换掉山姆外壳</strong>的新业态承接：</p>
+
+            <div class="tbl-wrap">
+              <table class="data-tbl">
+                <thead>
+                  <tr>
+                    <th>新路线</th>
+                    <th>2026 代表玩家</th>
+                    <th>怎么换掉山姆的“壳”</th>
+                    <th>核心天花板与硬伤</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>社区硬折扣小店</strong></td>
+                    <td><strong>超盒算 NB</strong>（近 700 店，六成在三四线/县域）、<strong>奥乐齐</strong>（131–140 店，90% 自有品牌）、美团<strong>快乐猴</strong>（年底约 100 店）</td>
+                    <td>不要年费、不要大包装、<strong>砍掉每单 6–8 元骑手配送费</strong>；500–1,000㎡ 开到家门口与县城，1,500–2,000 SKU</td>
+                    <td>毛利仅 15%–20%，净利率薄（1.5%–3%），代工厂容易同质化价格战</td>
+                  </tr>
+                  <tr>
+                    <td><strong>高密度大前置仓</strong></td>
+                    <td><strong>美团小象超市</strong>（官方 85 城，拟 7.17 亿美元并购叮咚）、<strong>朴朴超市</strong>（10 余城 400+ 大仓）</td>
+                    <td>800–1,000㎡ 大仓放 8,000 SKU，靠 30 分钟极速达 + 外卖骑手网络吃懒人与应急刚需</td>
+                    <td>背着每单 6–8 元刚性履约成本，客单低于 65 元就难赚钱，注定是 <strong>1.5%–3%</strong> 薄利生意</td>
+                  </tr>
+                  <tr>
+                    <td><strong>胖东来式强服务商超</strong></td>
+                    <td><strong>胖东来</strong>、<strong>永辉调改店</strong>（338 家，123 家满 6 月店日销 25.2 万→43.0 万，+71%）</td>
+                    <td>砍进场费、高薪激励员工、用现制熟食烘焙体验把人拉回大卖场</td>
+                    <td>强依赖创始人文化与局部土壤，跨省标准化极难（永辉 26Q3 集团扣非仍微亏 −0.33 亿；于东来已停对外帮扶）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Round 4 -->
+        <section id="r4" class="round">
+          <div class="round-num">ROUND 04 / 05</div>
+          <h2 class="round-title">社区硬折扣与高密度前置仓，天花板到底有多大？</h2>
+
+          <div class="q-block">
+            <span class="q-speaker">追问</span>
+            <p class="q-voice">那按这个规模去算，中国这类社区硬折扣与高密度前置仓的天花板大概是多大？美团小象超市能不能成为“三四线城市的山姆”？</p>
+            <p class="q-behind"><strong>问题背后的问题：</strong>剥掉 260 元年费和郊区大仓的庇护之后，面向大众的这两种新业态，究竟是能再造千亿利润的超级金矿，还是营收看着很大、利润却被物理重力牢牢封顶的辛苦生意？</p>
+          </div>
+
+          <div class="a-block">
+            <span class="a-speaker">拆解</span>
+            <p>先钉死总盘子：国家统计局底盘里，中国社零虽有 50 万亿、食品烟酒支出 12 万亿（其中近 6 万亿是下馆子外卖），真正能进超市、菜场、前置仓的<strong>“家庭在家吃喝 + 居家日百”总盘子大约在 8 万亿–10 万亿元</strong>（未来十年温和扩至 10 万亿–12 万亿）。</p>
+
+            <h3>先算清小象为什么成不了“三四线山姆”</h3>
+            <p>没有 260 元年费（既少了约 2% 纯利垫底，又没法靠沉没成本逼用户一次凑单 200 元），纯前置仓一旦下沉普通三四线，物理公式立刻翻脸。我们给足小象“下沉低租低人工”红利（三四线标准大仓日固定成本仅按 5,000 元 = 15 万/月计，毛利 25%、损耗 3.5%、后台营销 4.5%），对比两档单均变动履约（中性 7.3 元 vs 靠外卖骑手闲时极致复用压到 5.7 元）：</p>
+
+            <figure class="fig">
+              <img src="/images/topics/sams-and-china-grocery/chart2-xiaoxiang-ue.png" alt="无 260 元年费下美团小象三四线单仓盈亏平衡日单量矩阵与各业态履约费用率对比" />
+              <figcaption>图 2：客单 55 元以下是三四线纯前置仓的物理死亡禁区；只有把客单稳在 65–75 元以上，小象前置仓才能跨过盈亏线。</figcaption>
+            </figure>
+
+            <p>数字极其冷酷：客单如果掉到 <strong>45–50 元</strong>，哪怕骑手极致复用压到 5.7 元/单，仓端履约率仍高达 21%–25%，一天要跑 2,500+ 单才打平，在菜场密布的三四线 3 公里内几乎不可能持续。这也是为什么小象 2025–2026 年宁愿得罪低价羊毛党，也要硬把免配门槛提高到 <strong>35–39 元（部分 49 元）</strong> 并关停自提点。叮咚买菜 SEC 2025 20-F 经审计的纯前置仓履约率高达 <strong>21.9%</strong>（2026Q3 降至 19.5%）、GAAP 净利率仅 <strong>1.0%–1.3%</strong>，美团 CFO 自己也在电话会里把小象长期目标极其清醒地锚死在<strong>“可持续低个位数利润率”</strong>。</p>
+
+            <h3>再用两条独立路线交叉算清十年天花板</h3>
+            <ul>
+              <li><strong>高密度大前置仓（小象/叮咚/朴朴，不含山姆云仓）：行业天花板约 5,000 亿–8,000 亿元。</strong>  
+                自下而上看，能撑起盈利大仓的集中在一二线及前 50–85 座富庶二三线/强县核心城区，全中国容得下的有效大仓上限约 <strong>6,000–10,000 个</strong>，按全国综合仓均年销 6,000–7,500 万计（参照朴朴成熟大仓约 7,500 万、二三线仓 3,000–4,000 万），总盘 4,500 亿–7,500 亿；自上而下看，占核心城区家庭 4 万亿食杂预算的 15%–20%，正好也是 6,000 亿–8,000 亿。格局会高度收敛为 1.5–2.5 家寡头，第一名（如美团小象并表叮咚拿 40%–50%）营收天花板 <strong>2,000 亿–3,500 亿</strong>，按 1.5%–3.0% 净利率，稳态年利润约 <strong>30 亿–90 亿元（中枢 40–60 亿）</strong>。</li>
+              <li><strong>社区硬折扣小店（超盒算 NB / 奥乐齐 / 快乐猴）：行业天花板约 1.0 万亿–1.5 万亿元（前置仓的两倍）。</strong>  
+                德国硬折扣渗透率高达 40%–42%、日本 31%、中国目前仅约 8%；但中国有极发达的菜市场、30 分钟即时零售和 2 元履约的拼多多，成熟渗透率应打折至德国的 1/3 到 1/2（约占 9–10 万亿盘子的 12%–18%），对应 1.1 万亿–1.8 万亿。自下而上按 8 亿有效城镇人口、每 2–3 万人养 1 家 600–800㎡ 社区店算，物理容量约 <strong>2.5 万–4.0 万家店</strong>，全国拉平单店年销 2,500–3,500 万（奥乐齐沪苏核心店约 4,000–5,000 万，下沉县城会回落），对应 6,250 亿–1.4 万亿。但线下开店加加盟格局较分散，第一名全国巨头做到 <strong>5,000–8,000 店</strong>（营收 <strong>1,250 亿–2,400 亿</strong>），按 1.5%–3.0% 净利率，稳态年利润约 <strong>20 亿–70 亿元（中枢 35–50 亿）</strong>。</li>
+            </ul>
+
+            <figure class="fig">
+              <img src="/images/topics/sams-and-china-grocery/chart3-ceiling-inversion.png" alt="中国现代食杂零售三业态十年天花板营收与龙头利润池倒挂图" />
+              <figcaption>图 3：营收盘子与龙头利润池的剧烈倒挂——社区硬折扣与前置仓合起来盘子是山姆的 6–8 倍，但单家龙头净利全比不上山姆中国一家。</figcaption>
+            </figure>
+
+            <p>把三张终局并排摆在一起，反差极震撼：山姆中国只需开到 100–130 家大店（营收 2,200–3,100 亿 × 5.5%–6% 净利率），一家就能独吞 <strong>120 亿–180 亿元净利润</strong>；而哪怕一家巨头同时把前置仓做成全国第一、再把社区硬折扣做成头部，两块加起来的稳态利润中枢（60–90 亿）依然追不上山姆一家。这就是零售业里“挑富人收年费”与“服务大众赚微利”的物理鸿沟。</p>
+          </div>
+        </section>
+
+        <!-- Round 5 -->
+        <section id="r5" class="round">
+          <div class="round-num">ROUND 05 / 05</div>
+          <h2 class="round-title">难以想象，去年烧了那么多钱的闪购，美团第二曲线天花板竟只堪堪赶上多多买菜？</h2>
+
+          <div class="q-block">
+            <span class="q-speaker">追问</span>
+            <p class="q-voice">难以想象，去年烧了那么多钱的闪购，而且当前美团重点在经营的第二曲线，其天花板竟然也就堪堪赶上拼多多的社区团购。</p>
+            <p class="q-behind"><strong>问题背后的问题：</strong>如果重资产建千仓、30 分钟送上门的买菜业务做到全国第一，赚的钱竟然还追不上又慢又土的次日自提，那巨头去年砸几百亿打闪购大战究竟在抢什么？投资人又是不是把两笔完全不同的账混成了一笔？</p>
+          </div>
+
+          <div class="a-block">
+            <span class="a-speaker">拆解</span>
+            <p>这一声感慨其实同时点中了<strong>一个极易混淆的口径边界</strong>，和一个<strong>绝大多数人没看透的残酷商业真相</strong>。</p>
+
+            <h3>第一层真相：单论“卖菜食杂”，你的震撼完全准确，甚至更扎心</h3>
+            <p>如果把平台闪购剥开，只拿“1P 自营小象超市（含叮咚）”去跟拼多多的“多多买菜”比，下面这张账本对比会让人倒吸一口凉气：</p>
+
+            <div class="tbl-wrap">
+              <table class="data-tbl">
+                <thead>
+                  <tr>
+                    <th>对比维度</th>
+                    <th>拼多多 · 多多买菜（次日/后天自提）</th>
+                    <th>美团 · 小象超市含叮咚（30 分钟前置仓）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>竞争格局（2026）</strong></td>
+                    <td>美团优选 2025 年底撤出后<strong>一家独大，市占约 62%</strong></td>
+                    <td>面临山姆、朴朴、超盒算 NB、永辉调改、菜场多面夹击</td>
+                  </tr>
+                  <tr>
+                    <td><strong>GMV 量级</strong></td>
+                    <td>2025 年逼近 <strong>3,000 亿</strong>，2026 冲向 3,500–4,000 亿</td>
+                    <td>终局做到行业第一约 <strong>2,000–3,500 亿元</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>单均履约成本</strong></td>
+                    <td>共享网格仓 + 超 200 万夫妻店自提，<strong>仅约 2 元/单</strong></td>
+                    <td>冷链大仓 + 分拣 + 骑手 30 分钟上门，<strong>变动约 6–8 元/单</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>资产与损耗</strong></td>
+                    <td>预售集单，几乎无前置仓高额房租与滞销损耗</td>
+                    <td>重资产建千级冷链大仓，硬扛约 3% 生鲜损耗</td>
+                  </tr>
+                  <tr class="hl">
+                    <td><strong>稳态利润量级</strong></td>
+                    <td>垄断收获期市场预期<strong>每年数十亿至近百亿元</strong></td>
+                    <td>净利率锁死 1.5%–3.0%，中枢约 <strong>40–60 亿元</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>为什么“又慢又土”的社区团购，赚起钱来反而不输“又快又高级”的前置仓？<strong>因为多多买菜把时间放宽到次日自提，硬把每单履约从 7 块钱砍到 2 块钱，又熬死所有全国对手拿到 62% 垄断格局；而前置仓给城市消费者提供了贵 3 倍的 30 分钟极致服务，对手却多、消费者又不肯为这多出来的 5 块钱履约费单独付高溢价。</strong></p>
+
+            <h3>第二层纠偏：去年烧几百亿打的，根本不是小象这四五十亿利润</h3>
+            <p>千万不能把<strong>“1P 自营小象超市”</strong>等同于<strong>“美团闪购（整个即时零售第二曲线）”</strong>——它们在美团财报里根本不在同一张表上：</p>
+            <ul>
+              <li><strong>美团真正的第二曲线是轻资产 3P 平台“美团闪购”</strong>：它卖的不只是菜，而是全品类 30 分钟送万物（药店、数码 3C、名酒、美妆、宠物、鲜花、便利店，加上第三方商家出钱开的 <strong>5 万→10 万个美团闪电仓</strong>）。2025 年初日单就破 1,800 万单、全年 GTV 奔向 4,000 亿，背后是 2036 年 <strong>2.5 万亿–4 万亿元</strong>的广义即时零售大盘。它记在<strong>核心本地商业</strong>里，不背库存、不扛生鲜损耗，靠抽佣 + 广告 + 配送费变现，利润质量远比自营卖菜厚得多。</li>
+              <li><strong>巨头 2025 年烧钱的真实算盘，是拿高频打低频的生死防守</strong>：阿里砸几百亿做淘宝闪购，本意也不是靠卖菜赚 2% 净利，而是用高频外卖与即时零售给淘宝主站拉日活、防主站电商被拼多多和抖音掏空，顺带切美团 300 亿单外卖的核心基本盘；美团被迫硬接，守的是自己 <strong>500–700 亿利润量级的核心本地商业大本营</strong>。</li>
+            </ul>
+
+            <p>把这两本账切开，美团这两年所有的战略动作瞬间严丝合缝：<strong>2025 年底果断砍掉失血多年的美团优选</strong>（在 2 元次日自提赛道认输止血）；<strong>把 1P 自营小象（85 城）定位成不亏钱、稳赚 1%–3% 现金流的“高频入口盾牌”</strong>（把每周买菜的高频入口锁在美团里，防止对手借买菜偷袭外卖和 3P 闪购）；<strong>在低客单普通三四线改派快乐猴社区硬折扣（砍掉骑手费对打超盒算 NB）加闪电仓补位</strong>；而真正用来赚厚利润的增长极，押在轻资产的 <strong>3P 美团闪购</strong> 与 <strong>海外 Keeta 外卖</strong> 上。</p>
+            <p>对长期研究者而言，这把尺子极其清醒：别拿山姆中国 6% 的净利率去给小象和快乐猴拍高倍数，只要它们守住盈亏平衡以上、不二次失血，同时帮美团把 3P 闪购和外卖核心盘子牢牢锁死，这笔战略账就已经成立了。</p>
+          </div>
+        </section>
+
+        <!-- Closing -->
+        <section id="closing" class="closing">
+          <h2>留给 2027 年的四条硬观察信号</h2>
+          <div class="watch-list">
+            <div class="watch-item"><strong>1. 叮咚买菜反垄断审批落地（2027 年 2 月长停期窗）</strong>：美团 7.17 亿美元收购若获 SAMR 放行，将直接补齐华东千仓密度与自有食品工厂、推动履约率向 17%–18% 收敛；若受阻则支付 0.75 亿美元终止费，华东继续双雄耗血。</div>
+            <div class="watch-item"><strong>2. 美团新业务亏损会否“二次反弹”（2027 年 3 月年报）</strong>：2026Q3 新业务单季亏损已收窄至 −13.1 亿；核心检验小象铺到 85 城+ 与快乐猴拓店的同时，亏损是否继续收口、客单价与盈利城数是否继续双升。</div>
+            <div class="watch-item"><strong>3. 快乐猴 vs 超盒算 NB 的下沉硬折扣卡位战</strong>：超盒算 NB 已逼近 700 店且六成在三四线及县域，快乐猴年底先稳住 100 家调顺单店模型；看 2027 上半年快乐猴能否跑通盈利并重启加速。</div>
+            <div class="watch-item"><strong>4. 山姆 73→80+ 店后的选品口碑与续费表现</strong>：观察 2027 年义乌等强县新店表现，以及会员破千万后“大众选品稀释争议”会否复发——只要山姆守住 5.5–6 万城镇收入红线不乱下沉，广大普通二三线与县域的食杂升级仍将是本土玩家的持久拉锯场。</div>
+          </div>
+
+          <div class="method-note">
+            <h3>数据口径与来源分级说明</h3>
+            <p><strong>一手财报与监管文件</strong>：沃尔玛 FY2026 10-K（中国净销售 246.23 亿美元、现金所得税 3.82 亿美元、美国山姆 OPM 2.6%）、FY26Q4 门店单位表（中国大卖场 279 家、山姆 63 家）、2025 ICM 与 Bernstein 会议逐字稿（朱晓静/McLay）；美团 2026Q3 业绩公告与 1Q26/3Q26 电话会（小象 85 城 + 9 家线下旗舰、新业务商品销售 268.7 亿、CFO 低个位数利润率目标）；叮咚买菜 FY2025 20-F 与 2026Q3 6-K；永辉 2025 年报、2026 三季报与上交所问询回复；英格卡 FY25 国别税表与宜家中国官网七店停运公告；20 城统计局 2024/2025 公报及深圳中院典型案例、民生银行官网权益细则。</p>
+            <p><strong>第三方媒体调查与行业估算</strong>：山姆中国自然年销售（1,005 亿→1,400 亿）、付费主卡（1,070 万）、2024 店王榜、净利率 5%–6% 及 2024 商品利润 50–70 亿来自《商业观察家》《晚点 LatePost》等主流财经调查（非 10-K 单列）；云仓客单 230 元及 8.7% 全仓成本引自业内人士张陈勇测算；朴朴、超盒算 NB、快乐猴、奥乐齐及多多买菜部分体量/履约数据综合自《财经》《21CBR》《中国企业家》《每日人物》、联商网与券商测算。</p>
+            <p><strong>模型推演边界</strong>：36 亿超级母仓订单分解、小象三四线盈亏红线矩阵及三业态十年天花板均为基于上述实证锚点的敏感性模型推演，仅用于厘清商业逻辑与盈利边界，不构成精准盈利预测或任何投资建议。</p>
+          </div>
+
+          <div class="foot-links">
+            <span>返回：<a href="/专题/">全部专题</a> · <a href="/">研报首页</a></span>
+            <span>误君在脑海里放烟花 · 2026-12-11</span>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      if (location.protocol === 'file:') {
+        document.querySelectorAll('img[src^="/images/"]').forEach(img => {
+          img.src = '../..' + img.getAttribute('src');
+        });
+      }
+      const btns = document.querySelectorAll('.width-btn');
+      const saved = localStorage.getItem('topic-prose-width');
+      if (saved && ['narrow', 'medium', 'wide'].includes(saved)) {
+        document.body.setAttribute('data-width', saved);
+        btns.forEach(b => b.classList.toggle('active', b.dataset.w === saved));
+      }
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const w = btn.dataset.w;
+          document.body.setAttribute('data-width', w);
+          localStorage.setItem('topic-prose-width', w);
+          btns.forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      const links = [...document.querySelectorAll('.rail-link')];
+      const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {
+        let cur = targets[0];
+        for (const el of targets) {
+          if (el.getBoundingClientRect().top <= 120) cur = el;
+        }
+        if (cur) {
+          links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id));
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
