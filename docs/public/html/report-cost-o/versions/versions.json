@@ -1,0 +1,26 @@
+[
+ {
+  "版本": "v1",
+  "上架日": "2026-12-11",
+  "轮次": "R04",
+  "目录": "v1",
+  "文件": {
+   "assets/01_飞轮与现金去向.jpg": "4b32b5e1838fe760fde81e8b2ee2e693277a70e357aa383fef7c0984ca70c354",
+   "assets/02_三道硬闸门与分子封顶.jpg": "e620224c322ef4cebaaf654b6533c93111fe9a33c4c32776f9d7f317973d28a0",
+   "assets/03_五十倍双轨路径对照.jpg": "20f6a9427a7ace832ac9f1526caa077121e5b7056a1bc412ac879cf3304f13d3",
+   "assets/data.json": "ce956e039680451b4fd9554566b633f715376d5b2faf9011b536f1d178c8395c",
+   "assets/dossier.json": "5be3c89e1e4d2605656b89c990bc956faf0845284a5b00691aa45d30d7cb36e5",
+   "assets/report-data.js": "b7a2cce20856341eabd76f0fa00652380c5b8e13531efffa2e421e2ff44cfb08",
+   "assets/report-qa.js": "e9e0305406c656227997b1dbdd1b839818c199bd59748faab4af69d53bfc7cda",
+   "assets/report.css": "6764bda053499fa5d4834a87e3a7ff63286d05bcec4f708a6a8206a6dfde9e63",
+   "assets/report.js": "4ebc7ec496769b4ecc8cb274324838ac5a0c85b04cf183303db685de25978608",
+   "assets/report.md": "fd7b6a214ef7518d890406277e2dc0e0bbc4b33c61d94fb008d8921df6e1ed53",
+   "index.html": "af4acb1bcd22270ead6195a4e160b6bcbd211a43659e5b2f9ca1e69e72776621",
+   "ledger.html": "b1279faac0f282b3723f3ac47942cc907ef460967b5889426791ca1371d34c9d",
+   "report.html": "85828d7a5a7a71a231836c3a109696509fd754e7e377db76a9480869c91156d1",
+   "updates.html": "c79ea02a7410ef9b551850cbdd72909a6b75d790fcf95fda5ef94baa3bdf4364"
+  },
+  "提示条": true,
+  "被取代日": "2026-12-11"
+ }
+]

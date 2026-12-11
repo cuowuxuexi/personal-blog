@@ -1,6 +1,6 @@
 (function () {
-  var WIDTH_KEY = 'cost_r04_v2_width';
-  var DATA = window["COST_R04_DATA"] || {};
+  var WIDTH_KEY = 'cost_r05_v2_width';
+  var DATA = window["COST_R05_DATA"] || {};
 
   // 版宽切换：只存版宽
   function applyWidth(w) {
