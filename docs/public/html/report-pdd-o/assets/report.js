@@ -1,6 +1,6 @@
 (function () {
-  var WIDTH_KEY = 'pdd_r03_v2_width';
-  var DATA = window["PDD_R03_DATA"] || {};
+  var WIDTH_KEY = 'pdd_v2_width';
+  var DATA = window["PDD_V2_DATA"] || {};
 
   // 版宽切换：只存版宽
   function applyWidth(w) {

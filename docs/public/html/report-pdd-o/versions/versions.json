@@ -1,0 +1,26 @@
+[
+ {
+  "版本": "v1",
+  "上架日": "2026-12-09",
+  "轮次": "R03_终审与研报",
+  "目录": "v1",
+  "文件": {
+   "assets/data.json": "33df33a7707c94afa1fd4f6703b7d72405b9e91c118691ac7ce69b58437775c7",
+   "assets/dossier.json": "47c7b2602983dd472f9004e832cae9b3b46b1a9a0106a9c4b84f05fe1d8a26d2",
+   "assets/pdd_cash_channel.jpg": "91803b8a10e9bbc437f6630a84d105e011e476cdde4e9ce84c64c7273a7d35c3",
+   "assets/pdd_tariff_dual_track.jpg": "672e255e399c246012fbf9008c051f797e457a946e8536c1465026d1ea56c2da",
+   "assets/pdd_three_ledgers_two_locks.jpg": "6ef58d9cd34a084f86ca8ec8ffc9d09ffeee169a9237212a72cfe6ffa49499bc",
+   "assets/report-data.js": "5204ace13100526ecefe35f32d7436f940650939c0881624a98509557d185e53",
+   "assets/report-qa.js": "e9e0305406c656227997b1dbdd1b839818c199bd59748faab4af69d53bfc7cda",
+   "assets/report.css": "6764bda053499fa5d4834a87e3a7ff63286d05bcec4f708a6a8206a6dfde9e63",
+   "assets/report.js": "b07b95d8faa5718a8249e5b579e2ba29755e650d02564c6e46cbf6cd6bd7c3c1",
+   "assets/report.md": "578391d80f303a635f82bd81af51d43a10d74b7d8ed973b843d5cc3d2e3f6aba",
+   "index.html": "85db0bdbe6c5e439de102db28186205219d98088bcc2798b9e345f1ab12f08ea",
+   "ledger.html": "7688490e2a14767ba5dcf92b1dee2a466cbe69e3ee6dec73cc0513325ca29b11",
+   "report.html": "a1cd2866231bc43dadd9bd941affa33fdfdf35ef1fa0a442bf81e98994d104cb",
+   "updates.html": "fc9ab07fa5a2adba442d2969bd70313cb1e1300e4e3e6e6dd9a0025869cf0ae7"
+  },
+  "提示条": true,
+  "被取代日": "2026-12-15"
+ }
+]
