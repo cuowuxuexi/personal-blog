@@ -102,6 +102,7 @@ docs/public/html/report-<slug>/
 | `report-1448-hk/` | 福寿园研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-tme-n/` | 腾讯音乐研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `report-amzn-o/` | 亚马逊研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
+| `report-9992-hk/` | 泡泡玛特研报（四页）；行业见 `blog-meta.json`；`/投资/` 研报段入口 |
 | `sams-and-china-grocery/` | 履约重力与收入密度：从山姆、宜家到美团小象，算清中国现代食杂零售的终局天花板（5 轮对谈实录）；`/专题/` 入口 |
 
 最后更新：2026-12-11
